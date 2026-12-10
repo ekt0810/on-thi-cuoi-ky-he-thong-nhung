@@ -1,0 +1,331 @@
+[
+  {
+    "id": "background-24",
+    "title": "Bài 2.4 · Lấp các khoảng CPU rỗi",
+    "series": "GIẢI ĐỀ TỪNG BƯỚC",
+    "source": "Scheduling · Bài 2.4 Q1–Q2 · PDF 61–62, 66",
+    "question": "Một yêu cầu cần 12 đơn vị CPU. Vì sao đáp ứng mất 67?",
+    "cover_scene": 2,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Chép riêng công việc định kỳ",
+        "headers": [
+          "Tác vụ",
+          "Xử lý C",
+          "Chu kỳ T"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "τ₁",
+              "5",
+              "30"
+            ]
+          ],
+          [
+            2,
+            [
+              "τ₂",
+              "10",
+              "50"
+            ]
+          ],
+          [
+            3,
+            [
+              "τ₃",
+              "25",
+              "75"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bắt đầu bằng ba tác vụ định kỳ cùng phát hành ở mốc không. Ưu tiên cố định theo chu kỳ ngắn trước. Tác vụ một dùng năm đơn vị mỗi ba mươi đơn vị thời gian.",
+            "caption": "Một CPU có ngắt. RM ưu tiên chu kỳ ngắn hơn."
+          },
+          {
+            "show": 2,
+            "text": "Tác vụ hai cần mười trên năm mươi. Hãy chừa riêng một hàng giấy cho những yêu cầu không định kỳ sẽ xuất hiện sau.",
+            "caption": "τ₂ có C = 10, T = 50."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ ba cần hai mươi lăm trên bảy mươi lăm. Chu kỳ chung nhỏ nhất là một trăm năm mươi. Trong khoảng này, tổng lượng xử lý định kỳ là một trăm lẻ năm.",
+            "caption": "H = 150. Nhu cầu = 5×5 + 3×10 + 2×25 = 105."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Xác định cửa sổ phục vụ nền",
+        "note_from": 4,
+        "lanes": [
+          "CPU trống"
+        ],
+        "range": [
+          0,
+          150
+        ],
+        "ticks": [
+          0,
+          30,
+          45,
+          65,
+          90,
+          115,
+          125,
+          150
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            45,
+            50,
+            "",
+            0
+          ],
+          [
+            2,
+            0,
+            65,
+            75,
+            "",
+            0
+          ],
+          [
+            3,
+            0,
+            115,
+            120,
+            "",
+            0
+          ],
+          [
+            4,
+            0,
+            125,
+            150,
+            "Rỗi",
+            0
+          ]
+        ],
+        "axis": "Đơn vị thời gian",
+        "note": "Các khoảng [45,50), [65,75), [115,120), [125,150).",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lúc đầu tác vụ một chạy năm, tác vụ hai chạy mười, rồi đến tác vụ ba. Tại ba mươi, tác vụ một quay lại và chiếm quyền. Tác vụ ba đến bốn mươi lăm mới xong. Cửa sổ rỗi đầu tiên chỉ dài năm đơn vị.",
+            "caption": "[45,50) là cửa sổ đầu tiên để chạy việc nền."
+          },
+          {
+            "show": 2,
+            "text": "Tiếp tục dựng lịch định kỳ. Cửa sổ thứ hai là từ sáu mươi lăm đến bảy mươi lăm, dài mười đơn vị.",
+            "caption": "[65,75) dài 10."
+          },
+          {
+            "show": 3,
+            "text": "Cửa sổ thứ ba từ một trăm mười lăm đến một trăm hai mươi, dài năm.",
+            "caption": "[115,120) dài 5."
+          },
+          {
+            "show": 4,
+            "text": "Cửa sổ cuối dài hai mươi lăm. Cộng bốn độ dài được bốn mươi lăm. Một trăm lẻ năm bận cộng bốn mươi lăm rỗi vừa kín chu kỳ.",
+            "caption": "[125,150) dài 25. Tổng thời gian còn cho việc nền là 45."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Phóng to hai lần phục vụ đầu",
+        "lanes": [
+          "CPU nền"
+        ],
+        "range": [
+          45,
+          75
+        ],
+        "ticks": [
+          45,
+          50,
+          55,
+          60,
+          65,
+          72,
+          75
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            45,
+            50,
+            "τ₄ · 5",
+            0
+          ],
+          [
+            2,
+            0,
+            65,
+            72,
+            "τ₄ · 7",
+            0
+          ],
+          [
+            3,
+            0,
+            72,
+            75,
+            "τ₅ · 3",
+            2
+          ]
+        ],
+        "axis": "Đơn vị thời gian",
+        "note": "Thứ tự đến: τ₄ tại 5, τ₅ tại 40, τ₆ tại 105. Phục vụ nền theo FIFO.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Xét việc nền theo thứ tự đến. Yêu cầu bốn tới ở năm và cần mười hai. Được phục vụ năm đơn vị trước khi cửa sổ thứ nhất đóng, nên nó còn bảy.",
+            "caption": "τ₄: r = 5, C = 12. Sau [45,50) còn 7."
+          },
+          {
+            "show": 2,
+            "text": "Ta đặt bảy đơn vị còn lại vào đầu cửa sổ thứ hai. Bắt đầu ở sáu mươi lăm, hoàn tất ở bảy mươi hai. Hãy lấy mốc hoàn tất trừ mốc đến.",
+            "caption": "τ₄ chạy tiếp [65,72), hoàn tất ở 72."
+          },
+          {
+            "show": 3,
+            "text": "Còn ba đơn vị tới mốc bảy mươi lăm. Yêu cầu năm đã tới từ mốc bốn mươi, cần bảy đơn vị. Nó nhận được ba, còn thiếu bốn. Tự tính thời gian đáp ứng của yêu cầu bốn.",
+            "caption": "τ₅ chạy [72,75), còn 4. R₄ bằng bao nhiêu?",
+            "pause": 4
+          }
+        ],
+        "prompt": "τ₄ tới ở 5, hoàn tất ở 72. Tính R₄."
+      },
+      {
+        "kind": "lanes",
+        "title": "Phóng to hai cửa sổ cuối",
+        "lanes": [
+          "CPU nền"
+        ],
+        "range": [
+          115,
+          145
+        ],
+        "ticks": [
+          115,
+          119,
+          125,
+          130,
+          135,
+          140,
+          145
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            115,
+            119,
+            "τ₅",
+            2
+          ],
+          [
+            2,
+            0,
+            119,
+            120,
+            "τ₆",
+            1
+          ],
+          [
+            3,
+            0,
+            125,
+            144,
+            "τ₆ · 19",
+            1
+          ]
+        ],
+        "axis": "Đơn vị thời gian",
+        "note": "Giữa 120 và 125, CPU dành cho công việc định kỳ.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đáp số vừa rồi là sáu mươi bảy. Giờ tới cửa sổ thứ ba. Yêu cầu năm dùng bốn đơn vị còn thiếu và xong ở một trăm mười chín.",
+            "caption": "R₄ = 72 − 5 = 67. τ₅ hoàn tất ở 119."
+          },
+          {
+            "show": 2,
+            "text": "Yêu cầu sáu đến ở một trăm lẻ năm, cần hai mươi. Nó lấy được đúng một đơn vị trước mốc một trăm hai mươi.",
+            "caption": "τ₆ chạy [119,120), còn 19."
+          },
+          {
+            "show": 3,
+            "text": "Cửa sổ cuối mở ở một trăm hai mươi lăm. Thêm mười chín đơn vị thì hoàn tất ở một trăm bốn mươi bốn. Phần từ đó tới một trăm năm mươi còn trống.",
+            "caption": "τ₆ chạy tiếp [125,144). Sau đó còn 6 đơn vị rỗi."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Đối chiếu đáp án theo từng yêu cầu",
+        "headers": [
+          "Yêu cầu",
+          "Hoàn tất − lúc đến",
+          "Thời gian đáp ứng"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "τ₄",
+              "72 − 5",
+              "67"
+            ]
+          ],
+          [
+            2,
+            [
+              "τ₅",
+              "119 − 40",
+              "79"
+            ]
+          ],
+          [
+            3,
+            [
+              "τ₆",
+              "144 − 105",
+              "39"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đừng nhầm mười hai đơn vị thực thi với sáu mươi bảy đơn vị đáp ứng. Độ trễ trước khi có cửa sổ đầu tiên cũng nằm trong thời gian đáp ứng.",
+            "caption": "τ₄: C = 12 nhưng R = 67."
+          },
+          {
+            "show": 2,
+            "text": "Yêu cầu năm xong ở một trăm mười chín, tới ở bốn mươi, nên đáp ứng bảy mươi chín.",
+            "caption": "τ₅: R = 79."
+          },
+          {
+            "show": 3,
+            "text": "Yêu cầu sáu đáp ứng ba mươi chín. Để tự soát đáp án, cộng nhu cầu của ba yêu cầu: mười hai, bảy, hai mươi, được ba mươi chín. Trừ khỏi bốn mươi lăm đơn vị còn cho việc nền, đúng là còn sáu.",
+            "caption": "τ₆: R = 39. Kiểm tổng: 45 − (12 + 7 + 20) = 6."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

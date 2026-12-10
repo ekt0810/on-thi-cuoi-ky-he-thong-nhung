@@ -1,0 +1,324 @@
+[
+  {
+    "id": "mutex-inheritance",
+    "title": "Ai đang làm tác vụ cao phải chờ?",
+    "series": "KHÓA VÀ LẬP LỊCH",
+    "source": "Scheduling · PDF 79–80 · Ví dụ tự soạn",
+    "question": "Một khóa dùng chung. Thời gian chờ đổi từ 7 ms xuống bao nhiêu?",
+    "cover_scene": 1,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Ba tác vụ, một khóa dùng chung",
+        "headers": [
+          "Tác vụ / ưu tiên",
+          "Lúc sẵn sàng",
+          "Việc phải làm"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "L · thấp",
+              "0 ms",
+              "Giữ khóa, chạy 4 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "H · cao",
+              "1 ms",
+              "Lấy khóa, chạy 2 ms"
+            ]
+          ],
+          [
+            3,
+            [
+              "M · trung bình",
+              "2 ms",
+              "Chạy 4 ms, không cần khóa"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hãy coi khóa là quyền duy nhất được ghi vào một bộ đệm. Tác vụ thấp lấy được khóa ở mốc không. Nó cần bốn mili giây xử lý mới nhả được.",
+            "caption": "L lấy mutex tại 0. L cần đủ 4 ms CPU trong đoạn giữ khóa."
+          },
+          {
+            "show": 2,
+            "text": "Tác vụ cao tới ở mốc một. Nó cũng cần khóa này rồi mới chạy thêm hai mili giây.",
+            "caption": "H tới ở 1 ms và cần cùng mutex."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ trung bình tới ở mốc hai, chạy bốn mili giây và không đụng đến bộ đệm. Có một lõi, ưu tiên cố định và cho phép ngắt. Bỏ qua chi phí lấy khóa và chuyển tác vụ.",
+            "caption": "Một lõi, H > M > L. Bỏ qua chi phí khóa và chuyển ngữ cảnh."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "H bị chặn, M vẫn có thể chạy",
+        "holds": [[1, 1, [2, 6, 8], "H chờ khóa", 3]],
+        "note_from": 2,
+        "lanes": [
+          "CPU",
+          "H chờ khóa"
+        ],
+        "range": [
+          0,
+          10
+        ],
+        "ticks": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            2,
+            "L",
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            6,
+            "M",
+            2
+          ],
+          [
+            3,
+            0,
+            6,
+            8,
+            "L",
+            0
+          ],
+          [
+            4,
+            0,
+            8,
+            10,
+            "H",
+            1
+          ]
+        ],
+        "axis": "Thời gian (ms)",
+        "note": "L vẫn giữ khóa trong cả khoảng M đang chạy.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Từ không đến hai, tác vụ thấp tích lũy hai mili giây xử lý. Ở mốc một, tác vụ cao thử lấy khóa rồi bị chặn ngay. Bộ xử lý trở lại tác vụ thấp.",
+            "caption": "[0,2): L dùng CPU. H yêu cầu khóa ở 1 và bị chặn."
+          },
+          {
+            "show": 2,
+            "text": "Đúng mốc hai, tác vụ trung bình sẵn sàng. Nó có ưu tiên cao hơn tác vụ thấp nên chạy tới sáu. Trong bốn mili giây đó, chủ khóa chưa thể tiến thêm.",
+            "caption": "[2,6): M chạy. L vẫn giữ mutex."
+          },
+          {
+            "show": 3,
+            "text": "Từ sáu đến tám, tác vụ thấp chạy nốt hai mili giây rồi nhả khóa. Tác vụ cao đã phải chờ từ một đến tám.",
+            "caption": "[6,8): L làm xong 4 ms CPU và nhả khóa ở 8."
+          },
+          {
+            "show": 4,
+            "text": "Tác vụ cao lúc này mới chạy được và hoàn tất ở mốc mười. Nhìn cả hai hàng. Trong lúc tác vụ cao chờ, tác vụ trung bình đã chạy trọn lượt dù chẳng dùng khóa.",
+            "caption": "[8,10): H chạy. Đoạn chờ của H kéo dài 7 ms."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Nếu L được thừa kế ưu tiên của H?",
+        "rows": [
+          [
+            "Tại t = 1",
+            "H chờ mutex do L giữ"
+          ],
+          [
+            "Tại t = 2",
+            "L mang ưu tiên hiệu dụng của H"
+          ],
+          [
+            "Tự tính",
+            "L nhả khóa ở mốc nào?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Xóa lịch vừa vẽ và giữ nguyên dữ kiện. Lần này khóa hỗ trợ thừa kế ưu tiên. Ngay khi tác vụ cao bị chặn, chủ khóa được nâng tạm tới mức ưu tiên của nó.",
+            "caption": "Bật kế thừa ưu tiên. L tạm nhận mức ưu tiên của H."
+          },
+          {
+            "show": 2,
+            "text": "Tại mốc hai, tác vụ trung bình lại sẵn sàng. Hãy so ưu tiên hiệu dụng của chủ khóa với tác vụ trung bình.",
+            "caption": "Ở 2 ms, so ưu tiên hiệu dụng của L với M."
+          },
+          {
+            "show": 3,
+            "text": "Bạn hãy thử vẽ nốt trên giấy. Nếu tác vụ trung bình phải chờ, chủ khóa sẽ nhả ở mốc nào?",
+            "caption": "L cần đủ 4 ms CPU. Hãy tự điền mốc nhả khóa.",
+            "pause": 5
+          }
+        ],
+        "prompt": "L nhả mutex tại mốc nào?"
+      },
+      {
+        "kind": "lanes",
+        "title": "Nâng ưu tiên cho đúng chủ khóa",
+        "lanes": [
+          "CPU",
+          "H chờ khóa"
+        ],
+        "range": [
+          0,
+          10
+        ],
+        "ticks": [
+          0,
+          1,
+          2,
+          4,
+          6,
+          8,
+          10
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            1,
+            "L",
+            0
+          ],
+          [
+            2,
+            0,
+            1,
+            4,
+            "L được nâng",
+            0
+          ],
+          [
+            2,
+            1,
+            1,
+            4,
+            "Chờ L",
+            3
+          ],
+          [
+            3,
+            0,
+            4,
+            6,
+            "H",
+            1
+          ],
+          [
+            4,
+            0,
+            6,
+            10,
+            "M",
+            2
+          ]
+        ],
+        "axis": "Thời gian (ms)",
+        "note": "Một mutex. L trở về ưu tiên gốc khi nhả.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Mili giây đầu tiên vẫn thuộc về tác vụ thấp. Tác vụ cao yêu cầu khóa ở mốc một.",
+            "caption": "[0,1): L chạy với ưu tiên gốc."
+          },
+          {
+            "show": 2,
+            "text": "Từ một tới bốn, tác vụ thấp được nâng ưu tiên và chạy nốt ba mili giây. Khi tác vụ trung bình đến, nó phải chờ. Mốc bốn, khóa được nhả.",
+            "caption": "[1,4): L chạy tiếp. M không chiếm được CPU ở 2."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ cao lấy khóa ở bốn và hoàn thành ở sáu. Tác vụ thấp trở lại ưu tiên gốc khi nhả khóa.",
+            "caption": "[4,6): H chạy đủ 2 ms."
+          },
+          {
+            "show": 4,
+            "text": "Cuối cùng tác vụ trung bình chạy từ sáu đến mười. Cả hai lịch đều kết thúc ở mốc mười, nhưng kết quả dành cho tác vụ cao đã khác.",
+            "caption": "[6,10): M chạy. Tổng lượng xử lý của cả hệ giữ nguyên."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Chấm lời giải bằng hai đại lượng",
+        "headers": [
+          "Đại lượng của H",
+          "Mutex thường",
+          "Có kế thừa"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Thời gian chờ khóa",
+              "8 − 1 = 7 ms",
+              "4 − 1 = 3 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "Thời gian đáp ứng",
+              "10 − 1 = 9 ms",
+              "6 − 1 = 5 ms"
+            ]
+          ],
+          [
+            3,
+            [
+              "Nếu hạn tương đối 6 ms",
+              "Trễ 3 ms",
+              "Dư 1 ms"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Thời gian chờ khóa kết thúc ngay khi lấy được khóa. Do đó nó giảm từ bảy còn ba mili giây. Ba mili giây còn lại là phần công việc chủ khóa phải làm cho xong.",
+            "caption": "Chờ mutex: 7 ms → 3 ms."
+          },
+          {
+            "show": 2,
+            "text": "Thời gian đáp ứng còn gồm cả hai mili giây chạy của tác vụ cao. Vì vậy nó giảm từ chín còn năm. Viết đơn vị bên cạnh cả hai kết quả.",
+            "caption": "Đáp ứng của H: 9 ms → 5 ms."
+          },
+          {
+            "show": 3,
+            "text": "Nếu đề cho hạn tương đối sáu mili giây, hạn tuyệt đối của tác vụ cao là bảy. Hoàn thành ở mười thì trễ ba. Hoàn thành ở sáu thì còn dư một. Hãy kiểm lại bằng trục thời gian.",
+            "caption": "H có hạn tuyệt đối 1 + 6 = 7. So mốc hoàn thành với 7."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

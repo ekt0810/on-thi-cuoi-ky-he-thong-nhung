@@ -1,0 +1,269 @@
+[
+  {
+    "id": "polling-24",
+    "title": "Bài 2.4 · Năm đơn vị CPU cuối ở đâu?",
+    "series": "GIẢI ĐỀ TỪNG BƯỚC",
+    "source": "Scheduling · Bài 2.4 Q3 · PDF 51–52, 62, 66–67",
+    "question": "Lần thăm dò ở mốc 200 bắt đầu hay kết thúc công việc?",
+    "cover_scene": 3,
+    "scenes": [
+      {
+        "kind": "calc",
+        "title": "Đặt các lượt thăm dò lên trục",
+        "rows": [
+          [
+            "Chu kỳ máy phục vụ",
+            "Tₛ = 25 · lần đầu ở 0"
+          ],
+          [
+            "Ngân sách từng lượt",
+            "Qₛ = 5 đơn vị CPU"
+          ],
+          [
+            "Hàng đợi",
+            "FIFO · hàng rỗng thì bỏ phần dư"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giữ bộ ba yêu cầu của bài hai chấm bốn. Ta chuyển sang máy phục vụ thăm dò, kích hoạt lần đầu ở không rồi lặp lại sau mỗi hai mươi lăm đơn vị.",
+            "caption": "Các lượt thăm dò bắt đầu ở 0, 25, 50, 75, 100…"
+          },
+          {
+            "show": 2,
+            "text": "Mỗi lượt được dùng tối đa năm đơn vị xử lý. Chu kỳ của máy phục vụ ngắn hơn ba chu kỳ định kỳ, nên trong bài này nó có ưu tiên cao nhất theo quy tắc chu kỳ ngắn trước.",
+            "caption": "Tₛ = 25 < 30, 50, 75. Khi có việc, server chạy trước."
+          },
+          {
+            "show": 3,
+            "text": "Điều quan trọng là lúc hàng rỗng, máy phục vụ ngủ tới lượt kế và mất phần ngân sách còn lại. Lượt ở mốc không vì vậy bị bỏ.",
+            "caption": "Giả thiết của lời giải: không phục vụ nền bổ sung. Yêu cầu tới sau phải đợi lượt kế."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Theo dõi yêu cầu 4 và 5",
+        "headers": [
+          "Lượt bắt đầu",
+          "Thời gian được cấp",
+          "Việc còn lại"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "25 và 50",
+              "τ₄ nhận 5 + 5",
+              "τ₄ còn 2"
+            ]
+          ],
+          [
+            2,
+            [
+              "75",
+              "τ₄ nhận 2, τ₅ nhận 3",
+              "τ₅ còn 4"
+            ]
+          ],
+          [
+            3,
+            [
+              "100",
+              "τ₅ nhận 4, xong tại 104",
+              "1 đơn vị dư bị bỏ"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Yêu cầu bốn tới ở năm và cần mười hai. Nó lấy năm đơn vị ở lượt hai mươi lăm, rồi năm nữa ở lượt năm mươi. Lúc này còn hai.",
+            "caption": "τ₄ dùng [25,30) và [50,55)."
+          },
+          {
+            "show": 2,
+            "text": "Ở bảy mươi lăm, yêu cầu bốn dùng hai và xong tại bảy mươi bảy. Yêu cầu năm đã chờ từ mốc bốn mươi nên nó lấy tiếp ba đơn vị của cùng lượt đó.",
+            "caption": "τ₄ dùng [75,77). τ₅ dùng [77,80)."
+          },
+          {
+            "show": 3,
+            "text": "Yêu cầu năm cần bảy nên còn bốn. Nó chạy từ một trăm đến một trăm lẻ bốn. Hàng lúc này rỗng. Đơn vị ngân sách chưa dùng bị bỏ trước khi yêu cầu sáu đến ở một trăm lẻ năm.",
+            "caption": "τ₅ dùng [100,104). Tại 104 hàng rỗng, tại 105 mới có τ₆."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tự dự đoán trước khi nhìn đáp án",
+        "rows": [
+          [
+            "Lúc đến",
+            "τ₆: r = 105, C = 20"
+          ],
+          [
+            "Mỗi lượt",
+            "Tối đa 5 đơn vị"
+          ],
+          [
+            "Tự tính",
+            "Các lượt bắt đầu ở những mốc nào?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Tách riêng yêu cầu sáu. Nó cần hai mươi đơn vị. Hàng vừa bỏ phần ngân sách dư, nên không có lượt nào tiếp tục phục vụ ngay tại mốc một trăm lẻ năm.",
+            "caption": "τ₆ tới sau khi lượt 100 đã ngừng phục vụ."
+          },
+          {
+            "show": 2,
+            "text": "Mỗi lượt dùng được nhiều nhất năm. Hai mươi chia năm bằng bốn lượt. Nhưng hãy cẩn thận, ngân sách là thời lượng thật. Cần năm đơn vị thời gian để dùng hết mỗi lượt.",
+            "caption": "τ₆ cần bốn lượt, mỗi lượt 5 đơn vị CPU."
+          },
+          {
+            "show": 3,
+            "text": "Dừng lại và viết bốn khoảng có cả điểm đầu lẫn điểm cuối. Mốc hai trăm là điểm đầu hay điểm cuối của khoảng thứ tư?",
+            "caption": "Ghi bốn khoảng [bắt đầu, kết thúc).",
+            "pause": 6
+          }
+        ],
+        "prompt": "Ghi bốn khoảng chạy của τ₆. R₆ bằng bao nhiêu?"
+      },
+      {
+        "kind": "lanes",
+        "title": "Trải 20 đơn vị thực thi lên trục",
+        "note_from": 4,
+        "lanes": [
+          "CPU cho τ₆"
+        ],
+        "range": [
+          105,
+          205
+        ],
+        "ticks": [
+          105,
+          125,
+          150,
+          175,
+          200,
+          205
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            125,
+            130,
+            "5",
+            1
+          ],
+          [
+            2,
+            0,
+            150,
+            155,
+            "5",
+            1
+          ],
+          [
+            3,
+            0,
+            175,
+            180,
+            "5",
+            1
+          ],
+          [
+            4,
+            0,
+            200,
+            205,
+            "5",
+            1
+          ]
+        ],
+        "axis": "Đơn vị thời gian",
+        "note": "Bốn lượt: [125,130), [150,155), [175,180), [200,205).",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Khoảng một bắt đầu ở một trăm hai mươi lăm, kết thúc ở một trăm ba mươi. Còn mười lăm đơn vị.",
+            "caption": "Sau [125,130), còn 15."
+          },
+          {
+            "show": 2,
+            "text": "Khoảng hai từ một trăm năm mươi tới một trăm năm mươi lăm. Còn mười.",
+            "caption": "Sau [150,155), còn 10."
+          },
+          {
+            "show": 3,
+            "text": "Khoảng ba từ một trăm bảy mươi lăm tới một trăm tám mươi. Vẫn còn năm đơn vị.",
+            "caption": "Sau [175,180), còn 5."
+          },
+          {
+            "show": 4,
+            "text": "Đến mốc hai trăm, lượt thứ tư mới bắt đầu. Sau năm đơn vị cuối, mốc hoàn thành là hai trăm lẻ năm.",
+            "caption": "[200,205) dùng nốt 5. τ₆ hoàn tất tại 205."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Đối chiếu phép tính và đáp án in",
+        "headers": [
+          "Yêu cầu",
+          "Theo lịch vừa dựng",
+          "Đáp án in · PDF 67"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "τ₄",
+              "77 − 5 = 72",
+              "72"
+            ]
+          ],
+          [
+            2,
+            [
+              "τ₅",
+              "104 − 40 = 64",
+              "64"
+            ]
+          ],
+          [
+            3,
+            [
+              "τ₆",
+              "205 − 105 = 100",
+              "200 − 105 = 95"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hai yêu cầu đầu cho kết quả khớp đáp án in. Yêu cầu bốn hoàn tất ở bảy mươi bảy, trừ thời điểm tới năm, được bảy mươi hai.",
+            "caption": "R₄ = 72."
+          },
+          {
+            "show": 2,
+            "text": "Yêu cầu năm hoàn tất ở một trăm lẻ bốn, trừ bốn mươi, được sáu mươi tư.",
+            "caption": "R₅ = 64."
+          },
+          {
+            "show": 3,
+            "text": "Ở dòng cuối, tài liệu dùng mốc hai trăm và ghi chín mươi lăm. Với quy tắc và giả thiết đã nêu, tới mốc hai trăm mới phục vụ được mười lăm đơn vị. Phải chạy thêm năm, nên kết quả từ lịch là một trăm. Khi làm bài, ghi bốn khoảng chạy để người chấm kiểm lại được.",
+            "caption": "PDF ghi 95. Với lịch trên, τ₆ hoàn tất ở 205, nên R₆ = 100."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

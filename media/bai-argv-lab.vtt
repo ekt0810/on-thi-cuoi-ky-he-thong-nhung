@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:08.471
+Mở rộng bài Hello của Mini2440. Đây là lần chạy trên máy học.
+
+00:00:08.691 --> 00:00:14.113
+argc là số phần tử có thể đọc như chuỗi trong argv ở các lượt chạy này.
+
+00:00:14.333 --> 00:00:20.754
+argv[argc] là con trỏ NULL.
+
+00:00:21.224 --> 00:00:27.180
+Lượt 1. Chỉ gọi chương trình.
+
+00:00:27.400 --> 00:00:32.938
+argc = 1. Số đối số người dùng nhập thêm = argc − 1 = 0.
+
+00:00:33.158 --> 00:00:37.929
+Ở lượt này argv[1] là NULL.
+
+00:00:38.399 --> 00:00:45.458
+Bạn dự đoán argc bằng bao nhiêu?
+
+00:00:49.678 --> 00:00:54.252
+argc = 3. argv[0] giữ tên chương trình.
+
+00:00:54.472 --> 00:01:03.052
+argv[2] là chuỗi «29».
+
+00:01:03.522 --> 00:01:09.641
+Lượt 3. Đặt hai từ trong một cặp dấu nháy.
+
+00:01:09.861 --> 00:01:17.662
+argv[1] chứa một chuỗi có khoảng trắng.
+
+00:01:17.882 --> 00:01:24.372
+Bỏ dấu nháy trong ví dụ này → argc = 4.
+
+00:01:24.842 --> 00:01:33.004
+Lệnh Linux minh họa. Các lượt chạy ghi ở trên thực hiện trên Windows.
+
+00:01:33.224 --> 00:01:39.737
+Bắt đầu tại i = 1 để bỏ qua tên chương trình.
+
+00:01:39.957 --> 00:01:47.016
+Với argc = 3, vòng lặp chạy cho i = 1, 2.

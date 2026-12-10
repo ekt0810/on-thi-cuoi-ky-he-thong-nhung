@@ -1,0 +1,394 @@
+[
+  {
+    "id": "sensor-deadline",
+    "title": "Gấp đôi baud có cứu được hạn 80 ms?",
+    "series": "ĐỀ TỔNG HỢP",
+    "source": "Chương I · PDF 52 / Chương IV phần 1 · PDF 48–53",
+    "question": "Tự nối thời gian thu mẫu, truyền nối tiếp và lập lịch CPU.",
+    "cover_scene": 2,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Xác định chính xác hai đầu của thời gian đáp ứng",
+        "headers": [
+          "Khâu",
+          "Dữ kiện tự soạn",
+          "Điều kiện"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Thu một khối",
+              "Bắt đầu t = 0, mất 10 ms",
+              "Xong thu mới gửi"
+            ]
+          ],
+          [
+            2,
+            [
+              "Truyền UART",
+              "48 byte, 8N1, liên tục",
+              "Nhận đủ mới xử lý"
+            ]
+          ],
+          [
+            3,
+            [
+              "CPU một lõi",
+              "L cần 20 ms; H chạy [40,70)",
+              "H có thể ngắt L"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một bộ thu phải biến một khối số đo thành kết quả trước hạn tám mươi mili giây. Đồng hồ bắt đầu khi kích hoạt thu, ở mốc không, và chỉ dừng khi tính xong kết quả. Thu đủ khối mất mười mili giây.",
+            "caption": "Hạn tuyệt đối của cả chuỗi là t = 80 ms."
+          },
+          {
+            "show": 2,
+            "text": "Bên phát gửi bốn mươi tám byte. Mỗi khung có một bit đầu, tám bit dữ liệu và một bit dừng. Không có khoảng trống giữa các khung. Tác vụ xử lý chỉ sẵn sàng khi một khối đã đến đủ.",
+            "caption": "Một khối = 48 × 10 = 480 bit trên dây."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ thấp cần hai mươi mili giây tính trên một lõi. Tác vụ cao xuất hiện ở bốn mươi và chạy tới bảy mươi. Phần cứng thu và truyền độc lập với lõi này. Bỏ qua mọi chi phí khác.",
+            "caption": "Một lần chạy duy nhất của H. Không hàng đợi, không chi phí điều phối."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Trường hợp đầu: 9.600 baud",
+        "rows": [
+          [
+            "Thời gian truyền",
+            "480 / 9.600 = 0,05 s = 50 ms"
+          ],
+          [
+            "Mốc nhận đủ",
+            "10 + 50 = 60 ms"
+          ],
+          [
+            "Tự vẽ",
+            "L sẵn sàng ở 60. CPU đang chạy ai?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ở tốc độ chín nghìn sáu trăm bốt, chia bốn trăm tám mươi cho chín nghìn sáu trăm rồi đổi ra mili giây, được năm mươi. Hãy ghi số này trên hàng thiết bị.",
+            "caption": "Truyền 48 byte 8N1 mất 50 ms."
+          },
+          {
+            "show": 2,
+            "text": "Thêm mười mili giây thu, byte cuối tới ở sáu mươi. Sáu mươi là lúc tác vụ tính toán đủ điều kiện chạy.",
+            "caption": "r của L = 60 ms."
+          },
+          {
+            "show": 3,
+            "text": "Bạn hãy vẽ tiếp hàng bộ xử lý. Tác vụ cao đã chạy từ bốn mươi. Tác vụ thấp có được tính ngay tại sáu mươi không?",
+            "caption": "Viết mốc bắt đầu và hoàn tất của L.",
+            "pause": 5
+          }
+        ],
+        "prompt": "L sẵn sàng ở 60; H chạy [40,70). L hoàn tất khi nào?"
+      },
+      {
+        "kind": "lanes",
+        "title": "9.600 baud: dữ liệu đến trong lúc H chạy",
+        "lanes": [
+          "Thu mẫu",
+          "UART",
+          "CPU"
+        ],
+        "range": [
+          0,
+          100
+        ],
+        "ticks": [
+          0,
+          10,
+          40,
+          60,
+          70,
+          80,
+          90,
+          100
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            10,
+            "Thu",
+            0
+          ],
+          [
+            1,
+            1,
+            10,
+            60,
+            "Gửi 48 byte",
+            1
+          ],
+          [
+            2,
+            2,
+            40,
+            70,
+            "H",
+            2
+          ],
+          [
+            3,
+            2,
+            70,
+            90,
+            "L",
+            3
+          ]
+        ],
+        "axis": "Thời gian từ lúc kích hoạt (ms)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đặt mười mili giây thu trước rồi năm mươi mili giây truyền. Không thể cộng thời gian cao chiếm lõi vào chiều dài khung trên đường dây.",
+            "caption": "UART truyền [10,60)."
+          },
+          {
+            "show": 2,
+            "text": "Hàng bộ xử lý cho thấy hai mươi mili giây đầu của lượt tác vụ cao trùng với thời gian truyền. Chỉ phần từ sáu mươi tới bảy mươi khiến tác vụ thấp phải chờ sau khi nhận đủ.",
+            "caption": "H chạy [40,70); L chờ [60,70)."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ thấp chạy từ bảy mươi đến chín mươi. Mốc hạn là tám mươi, nên khối này trễ mười mili giây.",
+            "caption": "Hoàn tất ở 90. Trễ 90 − 80 = 10 ms."
+          }
+        ],
+        "deadline": 80,
+        "readout": [
+          [
+            "Nhận đủ",
+            "t = 60 ms"
+          ],
+          [
+            "Chờ sau khi sẵn sàng",
+            "70 − 60 = 10 ms"
+          ],
+          [
+            "Kết quả",
+            "Hoàn tất ở 90 ms"
+          ]
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "19.200 baud: L được chạy sớm nhưng bị ngắt",
+        "prompt": "L còn 15 ms khi H nhả CPU ở 70. Kết thúc lúc nào?",
+        "lanes": [
+          "Thu mẫu",
+          "UART",
+          "CPU"
+        ],
+        "range": [
+          0,
+          100
+        ],
+        "ticks": [
+          0,
+          10,
+          35,
+          40,
+          70,
+          80,
+          85,
+          100
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            10,
+            "Thu",
+            0
+          ],
+          [
+            1,
+            1,
+            10,
+            35,
+            "48 byte",
+            1
+          ],
+          [
+            2,
+            2,
+            35,
+            40,
+            "L",
+            3
+          ],
+          [
+            3,
+            2,
+            40,
+            70,
+            "H",
+            2
+          ],
+          [
+            4,
+            2,
+            70,
+            85,
+            "L",
+            3
+          ]
+        ],
+        "axis": "Thời gian từ lúc kích hoạt (ms)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Tăng gấp đôi tốc độ, thời gian truyền còn hai mươi lăm. Cộng mười, tác vụ thấp sẵn sàng ở ba mươi lăm. Lần này nó đến trước tác vụ cao.",
+            "caption": "480 / 19.200 s = 25 ms. r của L = 35 ms."
+          },
+          {
+            "show": 2,
+            "text": "Từ ba mươi lăm tới bốn mươi, tác vụ thấp làm được năm. Khi bị ngắt, nó còn mười lăm mili giây công việc.",
+            "caption": "L đã làm 5/20 ms; còn 15 ms."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ cao vẫn chiếm nguyên khoảng từ bốn mươi tới bảy mươi. Hãy tự xác định lúc kết thúc toàn chuỗi mới.",
+            "caption": "H chạy [40,70).",
+            "pause": 4
+          },
+          {
+            "show": 4,
+            "text": "Sau bảy mươi, tác vụ thấp chạy nốt mười lăm, xong ở tám mươi lăm. Trễ giảm từ mười xuống năm. Tốc độ truyền tăng gấp đôi vẫn chưa cứu được hạn.",
+            "caption": "Hoàn tất ở 85. Trễ 5 ms."
+          }
+        ],
+        "deadline": 80,
+        "readout": [
+          [
+            "Nhận đủ",
+            "t = 35 ms"
+          ],
+          [
+            "Trước khi bị ngắt",
+            "L thực hiện được 5 ms"
+          ],
+          [
+            "Tại t = 70",
+            "L còn 15 ms"
+          ],
+          [
+            "Kết quả",
+            "Hoàn tất ở 85 ms"
+          ]
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tìm tốc độ nhỏ nhất đủ cho lần chạy này",
+        "rows": [
+          [
+            "Sau khi H nhả CPU",
+            "Từ 70 đến 80 còn 10 ms"
+          ],
+          [
+            "Trước khi H đến",
+            "L phải làm ít nhất 10 ms trước t = 40"
+          ],
+          [
+            "Đường truyền",
+            "Nhận đủ chậm nhất ở 30 → truyền tối đa 20 ms"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ta có thể giải ngược thay vì thử từng tốc độ. Sau khi tác vụ cao nhả lõi, chỉ còn mười mili giây trước hạn.",
+            "caption": "Khoảng [70,80) cung cấp 10 ms CPU."
+          },
+          {
+            "show": 2,
+            "text": "Tác vụ thấp cần hai mươi. Nó phải lấy được ít nhất mười trước khi bị ngắt ở bốn mươi. Vậy nó phải sẵn sàng chậm nhất lúc ba mươi.",
+            "caption": "L phải bắt đầu chậm nhất ở 30 ms."
+          },
+          {
+            "show": 3,
+            "text": "Mười mili giây đầu dùng để thu. Như vậy chỉ được phép dùng hai mươi mili giây cho bốn trăm tám mươi bit. Hãy tự chia cho đúng đơn vị giây.",
+            "caption": "Tìm tốc độ truyền nhỏ nhất của mô hình.",
+            "pause": 5
+          }
+        ],
+        "prompt": "480 bit trong tối đa 0,020 s. Cần ít nhất bao nhiêu baud?"
+      },
+      {
+        "kind": "ledger",
+        "title": "Đối chiếu điều kiện với hai tốc độ sẵn có",
+        "headers": [
+          "Tốc độ",
+          "Mốc hoàn tất",
+          "So với hạn 80 ms"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "19.200 baud",
+              "85 ms",
+              "Trễ 5 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "24.000 baud (ngưỡng)",
+              "80 ms",
+              "Vừa kịp"
+            ]
+          ],
+          [
+            3,
+            [
+              "38.400 baud",
+              "72,5 ms",
+              "Dư 7,5 ms"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bốn trăm tám mươi chia không phẩy không hai giây bằng hai mươi bốn nghìn. Vì vậy mười chín nghìn hai trăm vẫn ở dưới ngưỡng.",
+            "caption": "Tốc độ ngưỡng = 24.000 baud trong mô hình."
+          },
+          {
+            "show": 2,
+            "text": "Ở đúng ngưỡng, dữ liệu đủ ở ba mươi. Tác vụ thấp chạy mười trước khi bị ngắt rồi mười sau khi tác vụ cao kết thúc. Nó xong đúng tám mươi.",
+            "caption": "L chạy [30,40) và [70,80)."
+          },
+          {
+            "show": 3,
+            "text": "Nếu thiết bị chỉ cho chọn mười chín nghìn hai trăm hoặc ba mươi tám nghìn bốn trăm, chọn mức sau. Truyền mất mười hai phẩy năm, sẵn sàng ở hai mươi hai phẩy năm. Trước lúc bị ngắt đã làm mười bảy phẩy năm. Sau bảy mươi chỉ cần thêm hai phẩy năm, đúng mốc hoàn tất trên bảng.",
+            "caption": "38.400 baud: r = 22,5; còn 2,5 ms sau H; hoàn tất ở 72,5."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

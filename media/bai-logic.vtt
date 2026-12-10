@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.063
+Bạn có một bảng tra với hai ngõ vào.
+
+00:00:02.283 --> 00:00:04.210
+Mỗi cặp giá trị đầu vào chọn đúng một ô.
+
+00:00:04.430 --> 00:00:06.230
+Hai bit tạo ra bốn địa chỉ khác nhau.
+
+00:00:06.450 --> 00:00:09.399
+Trong ví dụ này, bảng lưu lần lượt không, một, một, không.
+
+00:00:09.619 --> 00:00:13.299
+Đừng đọc bốn bit thành một số; hãy đọc từng ô theo cặp đầu vào tương ứng.
+
+00:00:13.769 --> 00:00:17.298
+Nếu đầu vào thứ nhất là một và đầu vào thứ hai bằng không, bạn chọn ô nào?
+
+00:00:17.518 --> 00:00:19.132
+Lần theo hàng có địa chỉ một không.
+
+00:00:19.902 --> 00:00:21.644
+Ô đó chứa một nên đầu ra lên một.
+
+00:00:21.864 --> 00:00:24.186
+Giữ nguyên đầu vào thứ nhất, đổi đầu vào thứ hai thành một.
+
+00:00:24.406 --> 00:00:27.076
+Lần này cả hai giống nhau, đầu ra trở về không.
+
+00:00:27.296 --> 00:00:28.515
+Đó là hàm hoặc loại trừ.
+
+00:00:28.985 --> 00:00:31.133
+Thay nội dung bảng thành không, không, không, một.
+
+00:00:31.353 --> 00:00:34.406
+Hai đầu vào nối như cũ nhưng điều kiện tạo đầu ra một đã thay đổi.
+
+00:00:34.626 --> 00:00:36.402
+Bây giờ chỉ cặp một một cho ra một.
+
+00:00:36.622 --> 00:00:40.616
+Khả năng cấu hình lại phần cứng là lý do dùng mạch lập trình được khi thử nhiều thiết kế.
+
+00:00:40.836 --> 00:00:44.250
+Với mạch chuyên dụng đã chế tạo, chức năng phần cứng cố định theo thiết kế.

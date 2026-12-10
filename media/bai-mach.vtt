@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.981
+Mạng vừa mất, nhưng đất vẫn khô.
+
+00:00:02.201 --> 00:00:05.208
+Nếu bạn thiết kế máy tưới, quyết định bật bơm nên nằm ở đâu?
+
+00:00:05.979 --> 00:00:07.465
+Theo đường điều khiển trên sơ đồ.
+
+00:00:07.685 --> 00:00:09.089
+Cảm biến đưa tín hiệu tới bo.
+
+00:00:09.309 --> 00:00:11.689
+Chương trình trên bo xét ngưỡng rồi điều khiển rơ le.
+
+00:00:12.159 --> 00:00:13.053
+Ta thử một ví dụ.
+
+00:00:13.273 --> 00:00:14.632
+Cảm biến xuất điện áp tương tự.
+
+00:00:14.852 --> 00:00:17.046
+Bộ chuyển đổi trên bo biến điện áp thành số đếm.
+
+00:00:17.266 --> 00:00:21.237
+Ba lần đo lần lượt là một nghìn hai trăm, một nghìn năm trăm và một nghìn tám trăm.
+
+00:00:21.457 --> 00:00:24.208
+Trong ví dụ này, số càng cao nghĩa là đất càng khô.
+
+00:00:24.678 --> 00:00:26.698
+Bơm có bật ngay sau mẫu cuối không?
+
+00:00:26.918 --> 00:00:27.719
+Hãy dừng một chút.
+
+00:00:27.939 --> 00:00:29.948
+Chương trình đang lấy trung bình của cả ba mẫu.
+
+00:00:30.718 --> 00:00:32.239
+Tổng chia ba bằng một nghìn năm trăm.
+
+00:00:32.459 --> 00:00:35.303
+Ngưỡng bật là một nghìn sáu trăm, nên lần này bơm vẫn tắt.
+
+00:00:35.773 --> 00:00:37.503
+Giờ cả ba mẫu đều bằng đúng ngưỡng.
+
+00:00:37.723 --> 00:00:40.649
+Theo quy tắc lớn hơn hoặc bằng, chân điều khiển chuyển sang mức bật.
+
+00:00:40.869 --> 00:00:42.274
+Mạch rơ le đóng nguồn cho bơm.
+
+00:00:42.494 --> 00:00:44.456
+Điện thoại nhận số đo qua một nhánh mạng riêng.
+
+00:00:44.676 --> 00:00:47.961
+Khi mất mạng, bo vẫn tự tưới được nếu phép so sánh nằm ngay trên bo.

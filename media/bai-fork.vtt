@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.215
+Đang có một tiến trình.
+
+00:00:01.435 --> 00:00:04.547
+Nó gọi lệnh tạo tiến trình con đúng một lần và lời gọi thành công.
+
+00:00:04.767 --> 00:00:06.926
+Có bao nhiêu tiến trình đi tiếp từ dòng kế tiếp?
+
+00:00:07.696 --> 00:00:11.876
+Có hai. Hai tiến trình tiếp tục cùng đoạn mã nhưng nhận hai giá trị trả về khác nhau.
+
+00:00:12.096 --> 00:00:14.197
+Điều kiện trong chương trình phân chúng vào hai nhánh.
+
+00:00:14.667 --> 00:00:18.487
+Ví dụ cha có mã số bốn trăm, con có mã số bốn trăm hai mươi mốt.
+
+00:00:18.707 --> 00:00:22.051
+Ở phía cha, kết quả của lời gọi tạo con chính là mã số của con.
+
+00:00:22.271 --> 00:00:24.569
+Ở phía con, cùng lời gọi đó trả về không.
+
+00:00:24.789 --> 00:00:28.470
+Nhưng khi con hỏi mã số của chính nó, kết quả là bốn trăm hai mươi mốt.
+
+00:00:28.690 --> 00:00:30.663
+Số không là dấu hiệu nhận diện nhánh con.
+
+00:00:31.133 --> 00:00:35.232
+Nếu cả hai nhánh đều in một dòng, và chưa có lệnh chờ, dòng nào luôn xuất hiện trước?
+
+00:00:36.002 --> 00:00:37.882
+Thứ tự có thể thay đổi giữa các lần chạy.
+
+00:00:38.102 --> 00:00:41.620
+Khi giải bài, hãy viết hai giá trị trả về trước, rồi mới xét lịch chạy.
+
+00:00:41.840 --> 00:00:45.625
+Nếu lời gọi thất bại, tiến trình gọi nhận giá trị âm và không có tiến trình con mới.

@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.758
+Một thiết bị đeo cần đọc gia tốc, vẽ đồ thị và gửi kết quả đến điện thoại.
+
+00:00:03.978 --> 00:00:05.394
+Bắt đầu từ cảm biến trên bo.
+
+00:00:05.614 --> 00:00:07.681
+Bạn nhìn thấy hai chân mang tên trên màn hình.
+
+00:00:07.901 --> 00:00:10.757
+Đó là đường dữ liệu và đường đồng hồ của giao tiếp I hai C.
+
+00:00:10.977 --> 00:00:14.750
+Bộ xử lý dùng địa chỉ thiết bị để chọn cảm biến cần đọc trên cùng đường truyền.
+
+00:00:15.220 --> 00:00:18.099
+Bây giờ bộ xử lý đã có số đo và cần cập nhật màn hình.
+
+00:00:18.319 --> 00:00:23.370
+Với một màn hình dùng giao tiếp nối tiếp có đồng hồ riêng như ví dụ này, bộ điều khiển phát xung khi truyền.
+
+00:00:23.590 --> 00:00:25.424
+Tín hiệu chọn chip xác định ngoại vi đang nhận.
+
+00:00:25.644 --> 00:00:28.105
+Vẽ đường dữ liệu đến màn hình và ghi rõ hướng truyền.
+
+00:00:28.325 --> 00:00:29.684
+Đoạn này hoàn toàn nằm trên bo.
+
+00:00:30.154 --> 00:00:32.058
+Ở nhánh cuối, điện thoại ở xa bo.
+
+00:00:32.278 --> 00:00:36.666
+Trong ví dụ thiết bị đeo, bộ xử lý có thể gửi kết quả đã tính qua Bluetooth năng lượng thấp.
+
+00:00:36.886 --> 00:00:38.999
+Bây giờ tự che nhãn rồi kể lại ba việc.
+
+00:00:39.219 --> 00:00:44.432
+Đọc mẫu qua hai dây trên bo, cập nhật màn hình qua giao tiếp của màn hình, rồi truyền kết quả qua liên kết vô tuyến.
+
+00:00:44.652 --> 00:00:46.881
+Mỗi mũi tên mang dữ liệu và có hai đầu xác định.

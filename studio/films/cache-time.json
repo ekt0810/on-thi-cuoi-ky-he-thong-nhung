@@ -1,0 +1,260 @@
+[
+  {
+    "id": "cache-time",
+    "title": "Một lần đọc bộ nhớ mất 2, 7 hay 102 ns?",
+    "series": "ĐỘ TRỄ BỘ NHỚ",
+    "source": "Chương II · PDF 13–14 · Bài tính tự soạn",
+    "question": "Cùng một hệ thống, ba con số trả lời ba câu hỏi.",
+    "cover_scene": 1,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Trước hết, đọc xem 100 ns tính từ đâu",
+        "headers": [
+          "Thông số ví dụ",
+          "Giá trị",
+          "Áp dụng khi nào?"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Tra bộ nhớ đệm",
+              "2 ns",
+              "Mọi lần đọc"
+            ]
+          ],
+          [
+            2,
+            [
+              "Chi phí bổ sung",
+              "100 ns",
+              "Chỉ khi trượt cache"
+            ]
+          ],
+          [
+            3,
+            [
+              "Tỷ lệ trúng",
+              "95%",
+              "Trong mẫu quan sát"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử một thiết bị đọc dữ liệu qua bộ nhớ đệm rồi mới xuống bộ nhớ chính khi cần. Mỗi lần tra bộ nhớ đệm mất hai nano giây.",
+            "caption": "Ví dụ tự soạn. Đơn vị thời gian trong cả bài là ns."
+          },
+          {
+            "show": 2,
+            "text": "Nếu tìm không thấy, mô hình này cần thêm đúng một trăm nano giây. Gạch dưới chữ thêm. Hai chi phí xảy ra nối tiếp; giả sử không chồng lấn.",
+            "caption": "Miss penalty = 100 ns bổ sung sau khi tra cache."
+          },
+          {
+            "show": 3,
+            "text": "Trong một trăm lần đọc, chín mươi lăm lần có dữ liệu ngay ở bộ nhớ đệm. Hãy tách thời gian của một lần đọc ra khỏi trung bình của cả trăm lần.",
+            "caption": "95 lần trúng, 5 lần trượt. Chỉ xét thao tác đọc."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Hai đường đi của một lần đọc",
+        "readout": [
+          ["Đường trúng", "0 → 2 ns: tìm thấy trong cache"],
+          ["Đường trượt", "0 → 2 ns: đã tra, chưa tìm thấy"],
+          ["Đường trượt", "2 ns tra + 100 ns thêm = 102 ns"]
+        ],
+        "lanes": [
+          "Trúng cache",
+          "Trượt cache"
+        ],
+        "range": [
+          0,
+          102
+        ],
+        "ticks": [
+          0,
+          25,
+          50,
+          75,
+          102
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            2,
+            "",
+            0
+          ],
+          [
+            2,
+            1,
+            0,
+            2,
+            "",
+            0
+          ],
+          [
+            3,
+            1,
+            2,
+            102,
+            "Lấy dữ liệu từ bộ nhớ chính",
+            1
+          ]
+        ],
+        "axis": "Thời gian (ns)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hàng trên là một lần trúng. Nó kết thúc ở mốc hai. Vì dùng cùng một thang cho hai hàng, đoạn xanh lá chỉ là một vạch ngắn ở đầu.",
+            "caption": "Hit: hoàn tất sau 2 ns."
+          },
+          {
+            "show": 2,
+            "text": "Hàng dưới cũng bắt đầu bằng bước tra cứu hai nano giây. Khi xảy ra trượt, khoảng thời gian đó vẫn đã trôi qua.",
+            "caption": "Miss cũng trả chi phí tra cache ban đầu."
+          },
+          {
+            "show": 3,
+            "text": "Sau đó thêm một trăm mới lấy được dữ liệu. Vậy tổng thời gian một lần trượt là một trăm lẻ hai. Không dùng số một trăm làm tổng thời gian trong mô hình của đề này.",
+            "caption": "Miss: 2 + 100 = 102 ns."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tự tính cho 100 lần đọc",
+        "rows": [
+          [
+            "95 lần trúng",
+            "95 × 2 = 190 ns"
+          ],
+          [
+            "5 lần trượt",
+            "5 × 102 = 510 ns"
+          ],
+          [
+            "Trung bình",
+            "(190 + 510) / 100 = ?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đừng bắt đầu bằng học thuộc công thức. Tưởng tượng viết một trăm số lên giấy. Chín mươi lăm số đầu bằng hai, tổng của nhóm này là một trăm chín mươi nano giây.",
+            "caption": "Nhóm trúng góp 190 ns."
+          },
+          {
+            "show": 2,
+            "text": "Năm số còn lại mỗi số bằng một trăm lẻ hai, nên nhóm trượt góp năm trăm mười nano giây. Ít lần xảy ra, nhưng tổng thời gian của nhóm này lại lớn hơn nhóm trúng.",
+            "caption": "Nhóm trượt góp 510 ns."
+          },
+          {
+            "show": 3,
+            "text": "Cộng thời gian của hai nhóm rồi chia cho số lần đọc. Bạn được bao nhiêu nano giây cho một lần đọc trung bình?",
+            "caption": "Tự điền đơn vị và đáp số trước khi sang cảnh sau.",
+            "pause": 5
+          }
+        ],
+        "prompt": "100 lần đọc mất tổng 700 ns. Trung bình mỗi lần bao nhiêu?"
+      },
+      {
+        "kind": "calc",
+        "title": "Kiểm chéo bằng chi phí tăng thêm",
+        "rows": [
+          [
+            "Trung bình",
+            "700 / 100 = 7 ns"
+          ],
+          [
+            "Cách khác",
+            "2 + 0,05 × 100 = 7 ns"
+          ],
+          [
+            "Chỉ 90% trúng",
+            "2 + 0,10 × 100 = 12 ns"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đáp số là bảy nano giây mỗi lần đọc. Trong ví dụ, không có lượt đọc đơn lẻ nào kéo dài đúng bảy. Đó là tổng chia số lượt.",
+            "caption": "AMAT = 7 ns dưới giả thiết trên."
+          },
+          {
+            "show": 2,
+            "text": "Một cách kiểm nhanh hơn là tính hai nano giây mà tất cả đều trả. Rồi cộng năm phần trăm nhân phần tăng thêm một trăm, cũng được bảy.",
+            "caption": "Trung bình = thời gian trúng + tỷ lệ trượt × chi phí bổ sung."
+          },
+          {
+            "show": 3,
+            "text": "Giữ nguyên độ trễ, giảm tỷ lệ trúng xuống chín mươi phần trăm. Khi đó một phần mười số lần phải trả thêm một trăm, nên trung bình tăng thành mười hai nano giây.",
+            "caption": "90% trúng → 10% trượt → trung bình 12 ns."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Hai chi tiết có thể làm đổi kết luận",
+        "headers": [
+          "Đề đang hỏi",
+          "Cần dùng",
+          "Kết quả trong ví dụ"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Một lần trượt cụ thể",
+              "Thời gian cả đường trượt",
+              "102 ns"
+            ]
+          ],
+          [
+            2,
+            [
+              "Mỗi lần buộc ≤ 10 ns?",
+              "So trường hợp chậm nhất",
+              "Trượt vượt hạn 92 ns"
+            ]
+          ],
+          [
+            3,
+            [
+              "Nếu 100 ns là tổng miss",
+              "0,95 × 2 + 0,05 × 100",
+              "6,9 ns trung bình"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Khi câu hỏi chỉ vào một lần trượt cụ thể, hãy đọc toàn bộ hàng dưới của biểu đồ: một trăm lẻ hai nano giây.",
+            "caption": "Một lần trượt: 102 ns."
+          },
+          {
+            "show": 2,
+            "text": "Nếu mọi lần đọc bắt buộc xong trong mười nano giây, trung bình bảy không đủ để bảo đảm hạn. Chỉ cần gặp lần trượt là quá hạn chín mươi hai nano giây.",
+            "caption": "Hạn từng lần là 10 ns. 102 − 10 = 92 ns."
+          },
+          {
+            "show": 3,
+            "text": "Cuối cùng, nếu đề mới ghi một trăm nano giây là tổng thời gian của lần trượt, tuyệt đối đừng cộng hai lần chi phí tra cứu. Lấy trung bình có trọng số như trên sẽ được sáu phẩy chín. Hai kết quả khác vì định nghĩa dữ kiện đã đổi.",
+            "caption": "Đổi cách định nghĩa 100 ns → đổi công thức tương ứng."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

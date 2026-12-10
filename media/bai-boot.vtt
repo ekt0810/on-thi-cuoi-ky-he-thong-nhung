@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.363
+Bo đã in ra thông báo của nhân Linux nhưng không đưa bạn đến dòng lệnh.
+
+00:00:03.583 --> 00:00:06.277
+Nhìn dòng cuối của nhật ký là cách khoanh vùng bước đang hỏng.
+
+00:00:06.497 --> 00:00:10.340
+Trong ví dụ của bài, bộ nạp khởi động đưa nhân và cây thiết bị vào bộ nhớ.
+
+00:00:10.560 --> 00:00:13.334
+Nếu đã thấy thông báo do nhân in ra, nhân đã bắt đầu chạy.
+
+00:00:13.804 --> 00:00:17.543
+Nhân cần tìm thiết bị chứa hệ thống tệp gốc, đọc được định dạng tệp và gắn nó.
+
+00:00:17.763 --> 00:00:20.073
+Tham số root trên dòng lệnh nhân chỉ đích cần gắn.
+
+00:00:20.293 --> 00:00:24.519
+Sau khi có hệ thống tệp gốc, nhân mới có thể tìm và chạy chương trình khởi tạo ở đó.
+
+00:00:24.739 --> 00:00:28.269
+Trình khởi tạo và các dịch vụ tiếp theo mới đưa người dùng đến môi trường làm việc.
+
+00:00:28.739 --> 00:00:31.502
+Giả sử thông báo cuối nói không gắn được hệ thống tệp gốc.
+
+00:00:31.722 --> 00:00:34.589
+Nếu được sửa một chỗ trước tiên, bạn sẽ kiểm tra bước nào?
+
+00:00:35.359 --> 00:00:39.852
+Hãy đối chiếu tham số chỉ phân vùng, sự hiện diện của thiết bị và khả năng đọc hệ thống tệp.
+
+00:00:40.072 --> 00:00:41.837
+Chưa đến lúc kiểm tra chương trình ứng dụng.
+
+00:00:42.057 --> 00:00:43.915
+Vẽ lại bốn bước để giải thích vì sao.

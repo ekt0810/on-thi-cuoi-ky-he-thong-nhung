@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.040
+Đề thiết kế bộ điều khiển nhiệt độ phòng.
+
+00:00:02.260 --> 00:00:04.895
+Giả sử ta chọn đầu dò số có giao tiếp một dây.
+
+00:00:05.115 --> 00:00:08.076
+Bộ xử lý đọc kết quả nhiệt độ đã số hóa từ đầu dò.
+
+00:00:08.296 --> 00:00:12.533
+Trong ví dụ này, vi điều khiển gửi lệnh bật hoặc tắt qua mạch công suất để điều khiển quạt.
+
+00:00:12.753 --> 00:00:16.979
+Nếu số đo cứ thay đổi giữa hai mươi chín và ba mươi độ, quạt sẽ phản ứng thế nào?
+
+00:00:17.999 --> 00:00:18.777
+Quạt ban đầu tắt.
+
+00:00:18.997 --> 00:00:22.167
+Với quy tắc đầu tiên, đủ ba mươi độ thì bật, thấp hơn thì tắt.
+
+00:00:22.387 --> 00:00:25.324
+Mẫu thứ nhất là hai mươi chín, mẫu thứ hai là ba mươi.
+
+00:00:25.544 --> 00:00:26.995
+Quạt vừa đổi trạng thái lần đầu.
+
+00:00:27.215 --> 00:00:31.395
+Ở ba mẫu kế, nhiệt độ đi từ hai mươi chín lên ba mươi rồi trở lại hai mươi chín.
+
+00:00:31.615 --> 00:00:33.937
+Mỗi lần vượt qua đường ngưỡng, lệnh quạt đổi theo.
+
+00:00:34.157 --> 00:00:36.781
+Hãy đếm từng lần ô trạng thái đổi màu trong tám mẫu.
+
+00:00:37.001 --> 00:00:37.709
+Có năm lần đổi.
+
+00:00:37.929 --> 00:00:41.423
+Lưu ý mẫu đầu tắt giống trạng thái khởi tạo nên không tính là một lần đổi.
+
+00:00:41.893 --> 00:00:43.078
+Bây giờ dùng hai ngưỡng.
+
+00:00:43.298 --> 00:00:44.691
+Đạt ba mươi độ thì bật quạt.
+
+00:00:44.911 --> 00:00:46.583
+Xuống tới hai mươi tám độ thì tắt.
+
+00:00:46.803 --> 00:00:48.556
+Khoảng giữa là vùng giữ trạng thái.
+
+00:00:48.776 --> 00:00:53.687
+Nếu chỉ biết nhiệt độ hiện tại là hai mươi chín, bạn có suy ra ngay quạt đang bật hay tắt được không?
+
+00:00:56.557 --> 00:00:58.333
+Mẫu một, quạt đang tắt nên tiếp tục tắt.
+
+00:00:58.553 --> 00:00:59.598
+Mẫu hai, quạt bật.
+
+00:00:59.818 --> 00:01:03.835
+Cũng là hai mươi chín độ nhưng ở mẫu ba, quạt vẫn bật vì vừa bật từ mẫu trước.
+
+00:01:04.055 --> 00:01:06.691
+Quạt giữ trạng thái bật suốt các mẫu ba, bốn và năm.
+
+00:01:06.911 --> 00:01:10.359
+Đến khi nhiệt độ giảm còn hai mươi tám ở mẫu sáu, nó mới tắt.
+
+00:01:10.579 --> 00:01:11.902
+Tới mẫu bảy, quạt vẫn tắt.
+
+00:01:12.122 --> 00:01:14.943
+Ở mẫu tám, nhiệt độ trở lại ba mươi, nó bật lần nữa.
+
+00:01:15.163 --> 00:01:17.126
+Như vậy chỉ có ba lần đổi trạng thái.
+
+00:01:17.596 --> 00:01:22.112
+Khi trình bày một bài điều khiển có nhớ, ghi rõ trạng thái ban đầu và dấu bằng thuộc nhánh nào.
+
+00:01:22.332 --> 00:01:24.410
+Sau đó lập từng cặp nhiệt độ và đầu ra.
+
+00:01:24.630 --> 00:01:25.861
+So mẫu ba với mẫu bảy.
+
+00:01:26.081 --> 00:01:29.436
+Cả hai cùng hai mươi chín độ, nhưng đầu ra khác nhau do lịch sử.
+
+00:01:29.656 --> 00:01:32.001
+Đó là tác dụng của việc giữ trạng thái giữa hai ngưỡng.

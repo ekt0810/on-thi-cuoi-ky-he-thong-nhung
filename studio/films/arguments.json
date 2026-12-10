@@ -1,0 +1,221 @@
+[
+  {
+    "id": "argv-lab",
+    "source_file": "Args.c",
+    "title": "Vì sao nhập hai đối số mà argc bằng ba?",
+    "series": "THỰC HÀNH C",
+    "source": "Mini2440 · PDF 5–7 · Bản C chạy trên máy học",
+    "question": "Hãy dự đoán argv trước khi hiện từng dòng kết quả.",
+    "cover_scene": 2,
+    "scenes": [
+      {
+        "kind": "calc",
+        "title": "Đặt ranh giới giữa shell và hàm main",
+        "rows": [
+          [
+            "Bước 1",
+            "Shell phân tách lệnh thành các đối số"
+          ],
+          [
+            "Bước 2",
+            "Môi trường chạy chuyển argc, argv cho main"
+          ],
+          [
+            "Bước 3",
+            "main đọc argv[0] đến argv[argc − 1]"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bài thực hành trong tài liệu yêu cầu in tên chương trình và các tham số đầu vào. Ta viết chương trình nhỏ hơn để nhìn rõ ranh giới giữa dòng lệnh và dữ liệu mà hàm chính nhận được.",
+            "caption": "Mở rộng bài Hello của Mini2440. Đây là lần chạy trên máy học."
+          },
+          {
+            "show": 2,
+            "text": "Đối số đếm cả tên dùng để gọi chương trình. Số phần tử hợp lệ nằm trong biến đếm đầu vào của hàm chính.",
+            "caption": "argc là số phần tử có thể đọc như chuỗi trong argv ở các lượt chạy này."
+          },
+          {
+            "show": 3,
+            "text": "Vì chỉ số bắt đầu từ không, phần tử cuối cùng có chỉ số bằng số lượng trừ một. Ngay sau đó là con trỏ rỗng báo kết thúc.",
+            "caption": "argv[argc] là con trỏ NULL."
+          }
+        ]
+      },
+      {
+        "kind": "terminal",
+        "title": "Chạy thử khi không truyền đối số",
+        "command": [
+          1,
+          "> .\\Args.exe"
+        ],
+        "output": [
+          [
+            2,
+            "argc = 1"
+          ],
+          [
+            2,
+            "argv[0] = <.\\Args.exe>"
+          ],
+          [
+            3,
+            "argv[argc] == NULL: yes"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ở lần chạy đầu, tôi gõ đúng tên chương trình rồi nhấn Enter. Không gõ gì thêm. Hãy để ý chỉ số ở dòng kết quả.",
+            "caption": "Lượt 1. Chỉ gọi chương trình."
+          },
+          {
+            "show": 2,
+            "text": "Chương trình vẫn đếm được một, vì phần tử số không chứa tên gọi chương trình. Người dùng đã truyền thêm không đối số.",
+            "caption": "argc = 1. Số đối số người dùng nhập thêm = argc − 1 = 0."
+          },
+          {
+            "show": 3,
+            "text": "Dòng cuối thực hiện phép so sánh con trỏ. Nó không cố dùng con trỏ rỗng làm chuỗi để in.",
+            "caption": "Ở lượt này argv[1] là NULL."
+          }
+        ]
+      },
+      {
+        "kind": "terminal",
+        "title": "Hai đối số được lưu ở hai vị trí nào?",
+        "command": [
+          1,
+          "> .\\Args.exe phong 29"
+        ],
+        "output": [
+          [
+            2,
+            "argc = 3"
+          ],
+          [
+            2,
+            "argv[0] = <.\\Args.exe>"
+          ],
+          [
+            3,
+            "argv[1] = <phong>"
+          ],
+          [
+            3,
+            "argv[2] = <29>"
+          ],
+          [
+            3,
+            "argv[argc] == NULL: yes"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lần thứ hai, sau tên chương trình là từ phòng viết không dấu, rồi một khoảng trắng và hai chữ số. Hãy dự đoán số lượng trước khi nhìn bảng.",
+            "caption": "Bạn dự đoán argc bằng bao nhiêu?",
+            "pause": 4
+          },
+          {
+            "show": 2,
+            "text": "Hai đối số nhập thêm cộng một tên chương trình, được ba. Phần tử số không vẫn giữ tên gọi.",
+            "caption": "argc = 3. argv[0] giữ tên chương trình."
+          },
+          {
+            "show": 3,
+            "text": "Chữ phòng ở vị trí một. Hai chữ số ở vị trí hai. Chúng đi vào dưới dạng chuỗi ký tự. Nếu cần so sánh nhiệt độ bằng số, chương trình phải đọc và kiểm tra phép chuyển đổi.",
+            "caption": "argv[2] là chuỗi «29»."
+          }
+        ],
+        "prompt": "Có hai đối số nhập thêm. argc đếm mấy phần tử?"
+      },
+      {
+        "kind": "terminal",
+        "title": "Gộp hai từ bằng dấu nháy",
+        "command": [
+          1,
+          "> .\\Args.exe \"phong hoc\" 29"
+        ],
+        "output": [
+          [
+            2,
+            "argc = 3"
+          ],
+          [
+            2,
+            "argv[0] = <.\\Args.exe>"
+          ],
+          [
+            2,
+            "argv[1] = <phong hoc>"
+          ],
+          [
+            3,
+            "argv[2] = <29>"
+          ],
+          [
+            3,
+            "argv[argc] == NULL: yes"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giờ thêm từ học và đặt cả hai từ trong dấu nháy kép. Khi phân tách lệnh, cặp nháy giữ khoảng trắng ở bên trong một đối số.",
+            "caption": "Lượt 3. Đặt hai từ trong một cặp dấu nháy."
+          },
+          {
+            "show": 2,
+            "text": "Số lượng vẫn là ba. Hãy nhìn cặp ngoặc nhọn bao quanh kết quả. Phần tử số một chứa cả hai từ và khoảng trắng, không chứa hai dấu nháy dùng để nhóm.",
+            "caption": "argv[1] chứa một chuỗi có khoảng trắng."
+          },
+          {
+            "show": 3,
+            "text": "Phần tử số hai vẫn là chuỗi hai chín. Nếu gõ lại lệnh mà bỏ cặp nháy, hai từ tách riêng, số đếm sẽ tăng lên bốn.",
+            "caption": "Bỏ dấu nháy trong ví dụ này → argc = 4."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Đổi sang cú pháp gọi thường dùng trên Linux",
+        "rows": [
+          [
+            "Lệnh trên Linux",
+            "./Args \"phong hoc\" 29"
+          ],
+          [
+            "Vòng lặp in đối số",
+            "for (i = 1; i < argc; ++i)"
+          ],
+          [
+            "Tổng số dòng đối số",
+            "argc − 1 = 2"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Trên máy Linux, ví dụ lệnh tương ứng dùng dấu chấm và dấu gạch chéo trước tên tệp. Đường dẫn và tên tệp ở vị trí số không có thể thay đổi theo cách gọi.",
+            "caption": "Lệnh Linux minh họa. Các lượt chạy ghi ở trên thực hiện trên Windows."
+          },
+          {
+            "show": 2,
+            "text": "Nếu đề chỉ yêu cầu in tham số do người dùng truyền thêm, hãy bắt đầu vòng lặp ở một. Điều kiện dừng là chỉ số nhỏ hơn số lượng.",
+            "caption": "Bắt đầu tại i = 1 để bỏ qua tên chương trình."
+          },
+          {
+            "show": 3,
+            "text": "Có hai vòng lặp ứng với hai đối số. Khi chấm bài, kiểm cả trường hợp chỉ nhập tên chương trình và trường hợp có khoảng trắng trong một đối số.",
+            "caption": "Với argc = 3, vòng lặp chạy cho i = 1, 2."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

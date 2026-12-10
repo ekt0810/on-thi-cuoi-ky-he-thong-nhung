@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:09.737
+Cùng yêu cầu chuyển 256 byte. Số liệu trong bài là giả thiết.
+
+00:00:09.957 --> 00:00:16.807
+DMA tốn 0,5 µs/byte trên đường truyền.
+
+00:00:17.027 --> 00:00:27.290
+CPU: 8 µs thiết lập + 4 µs hoàn tất. Không có chi phí khác.
+
+00:00:27.760 --> 00:00:33.600
+[0,8): CPU thiết lập DMA.
+
+00:00:33.820 --> 00:00:43.119
+[8,136): DMA chuyển. Trong mô hình, CPU có thể chạy việc khác.
+
+00:00:43.339 --> 00:00:52.604
+[136,140): CPU hoàn tất. Ứng dụng nhận khối ở 140 µs.
+
+00:00:53.074 --> 00:01:01.503
+Thời gian CPU của yêu cầu: 12 µs.
+
+00:01:01.723 --> 00:01:10.349
+Độ trễ đến lúc bàn giao: 140 µs.
+
+00:01:10.569 --> 00:01:18.429
+256 − 12 = 244 µs CPU dành cho yêu cầu được tiết kiệm.
+
+00:01:18.899 --> 00:01:25.145
+N = 16 byte. Giữ nguyên tốc độ và chi phí thiết lập.
+
+00:01:25.365 --> 00:01:30.543
+Độ trễ DMA = 8 + 16 × 0,5 + 4.
+
+00:01:30.763 --> 00:01:36.580
+Tự tính độ trễ và thời gian CPU của hai phương án.
+
+00:01:42.050 --> 00:01:50.351
+N = 16: CPU tự chép giao trước 4 µs.
+
+00:01:50.571 --> 00:01:57.224
+Hai đường cùng độ trễ 24 µs khi N = 24.
+
+00:01:57.444 --> 00:02:05.315
+Kết luận theo giả thiết. Với số byte nguyên, DMA nhanh hơn từ 25 byte.

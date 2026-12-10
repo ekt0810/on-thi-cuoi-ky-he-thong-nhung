@@ -1,0 +1,219 @@
+[
+  {
+    "id": "pwm-duty",
+    "title": "Cùng 1 kHz, vì sao thời gian bật khác nhau?",
+    "series": "TỪ TÍN HIỆU ĐẾN PHÉP TÍNH",
+    "source": "Chương I · PDF 40, 45, 52 · Sóng tự soạn",
+    "question": "Đọc một chu kỳ, đo độ rộng xung, rồi thử đổi đúng một tham số.",
+    "cover_scene": 0,
+    "scenes": [
+      {
+        "kind": "wave",
+        "title": "Đặt hai tín hiệu lên cùng thang thời gian",
+        "waves": [
+          [
+            "Tín hiệu A",
+            1,
+            0.25
+          ],
+          [
+            "Tín hiệu B",
+            1,
+            0.75
+          ]
+        ],
+        "ticks": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          1.75,
+          2
+        ],
+        "axis": "Trục ngang: thời gian (ms). Mức thấp 0 V, mức cao 3,3 V. Tín hiệu tích cực mức cao.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hãy nhìn hai mili giây trên trục ngang. Ở hàng A, mỗi lần tín hiệu lên mức cao là một cạnh lên. Hai cạnh lên liên tiếp cách nhau một mili giây. Mỗi lần, nó chỉ cao một phần tư mili giây.",
+            "caption": "A: hai cạnh lên liên tiếp cách 1 ms. Thời gian mức cao là 0,25 ms."
+          },
+          {
+            "show": 2,
+            "text": "Ở hàng B, khoảng cách giữa hai cạnh lên vẫn như cũ. Nhưng mức cao được giữ tới ba phần tư mili giây. Vậy đại lượng nào đổi: tần số, hay tỷ lệ thời gian bật?",
+            "caption": "B: chu kỳ vẫn 1 ms. Thời gian mức cao tăng thành 0,75 ms."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Đọc T, t bật và duty cycle",
+        "rows": [
+          [
+            "Chu kỳ",
+            "T = 1 ms → f = 1 / 0,001 = 1.000 Hz"
+          ],
+          [
+            "Hàng A",
+            "D = 0,25 / 1 = 25%"
+          ],
+          [
+            "Hàng B",
+            "D = 0,75 / 1 = 75%"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Để lấy tần số theo héc, đổi một mili giây thành một phần nghìn giây, rồi mới lấy nghịch đảo. Cả hai tín hiệu đều có tần số một ki lô héc.",
+            "caption": "f = 1/T. Dùng T theo giây để nhận kết quả theo Hz."
+          },
+          {
+            "show": 2,
+            "text": "Tiếp theo chia thời gian ở mức cao cho toàn chu kỳ. Cùng đơn vị mili giây ở tử và mẫu nên chúng triệt tiêu. Hàng A có hệ số lấp đầy hai mươi lăm phần trăm.",
+            "caption": "Dₐ = 25%. Duty cycle là một tỷ lệ."
+          },
+          {
+            "show": 3,
+            "text": "Hàng B có hệ số lấp đầy bảy mươi lăm phần trăm. Nếu đầu vào mạch điều khiển tác động ở mức cao, nó nhận lệnh bật lâu hơn trong mỗi chu kỳ.",
+            "caption": "Dᵦ = 75%. T giống nhau, thời gian bật khác nhau."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tự tính điện áp trung bình lý tưởng",
+        "rows": [
+          [
+            "Giả thiết",
+            "Mức cao = 3,3 V · mức thấp = 0 V"
+          ],
+          [
+            "Trong một chu kỳ",
+            "V̄ = D × Vcao + (1 − D) × Vthấp"
+          ],
+          [
+            "Tự giải",
+            "Tính V̄ của hàng A và B."
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử điện áp trên chân tín hiệu chỉ nhận hai giá trị, không và ba phẩy ba vôn. Để tìm trung bình theo thời gian, mỗi giá trị phải được nhân với tỷ lệ thời gian mà nó tồn tại.",
+            "caption": "Mô hình hai mức lý tưởng. Lấy trung bình trên đúng một chu kỳ."
+          },
+          {
+            "show": 2,
+            "text": "Phần mức thấp không đóng góp vì điện áp bằng không. Công thức còn ba phẩy ba nhân hệ số lấp đầy viết ở dạng số thập phân.",
+            "caption": "V̄ = 3,3 × D. Dùng 0,25 hoặc 0,75."
+          },
+          {
+            "show": 3,
+            "text": "Giữ kết quả đến ba chữ số sau dấu phẩy. Bạn tính được bao nhiêu vôn cho mỗi hàng?",
+            "caption": "Tự điền điện áp trung bình A và B.",
+            "pause": 5
+          }
+        ],
+        "prompt": "Tính 3,3 × 0,25 và 3,3 × 0,75."
+      },
+      {
+        "kind": "ledger",
+        "title": "Đối chiếu phép tính với đại lượng đo",
+        "headers": [
+          "Sóng",
+          "Phép tính",
+          "Giá trị trung bình"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "A",
+              "3,3 × 0,25",
+              "0,825 V"
+            ]
+          ],
+          [
+            2,
+            [
+              "B",
+              "3,3 × 0,75",
+              "2,475 V"
+            ]
+          ],
+          [
+            3,
+            [
+              "Mức điện áp tức thời",
+              "Tại một thời điểm ổn định",
+              "0 V hoặc 3,3 V"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hàng A cho không phẩy tám hai năm vôn. Thử kiểm nhanh: nhỏ hơn một nửa mức cao, đúng với thời gian bật chỉ một phần tư.",
+            "caption": "A: điện áp trung bình 0,825 V."
+          },
+          {
+            "show": 2,
+            "text": "Hàng B cho hai phẩy bốn bảy năm vôn. Phần lớn thời gian chân ở mức cao nên trung bình gần ba phẩy ba hơn.",
+            "caption": "B: điện áp trung bình 2,475 V."
+          },
+          {
+            "show": 3,
+            "text": "Hai số vừa tính là trung bình theo thời gian ở chân tín hiệu. Muốn kết luận tốc độ động cơ hoặc độ sáng cảm nhận, còn phải biết mạch công suất, tải và đặc tính đáp ứng.",
+            "caption": "Điện áp trung bình trên chân điều khiển chưa cho biết chính xác tốc độ động cơ."
+          }
+        ]
+      },
+      {
+        "kind": "wave",
+        "title": "Thử đổi tần số, giữ duty bằng 50%",
+        "waves": [
+          [
+            "500 Hz",
+            2,
+            1
+          ],
+          [
+            "1.000 Hz",
+            1,
+            0.5
+          ]
+        ],
+        "ticks": [
+          0,
+          0.25,
+          0.5,
+          0.75,
+          1,
+          1.25,
+          1.5,
+          1.75,
+          2
+        ],
+        "axis": "Trục ngang: thời gian (ms). Mức thấp 0 V, mức cao 3,3 V. Tín hiệu tích cực mức cao.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lần cuối, ta làm ngược lại. Hàng trên có chu kỳ hai mili giây, trong đó sáng một mili giây rồi tắt một mili giây. Với đầu ra tích cực cao, tỷ lệ bật bằng một nửa.",
+            "caption": "T = 2 ms, t bật = 1 ms, D = 50%."
+          },
+          {
+            "show": 2,
+            "text": "Hàng dưới có hai chu kỳ trong cùng cửa sổ hai mili giây. Mỗi lần chỉ bật nửa mili giây. Tần số tăng gấp đôi trong khi tỷ lệ bật và điện áp trung bình lý tưởng vẫn giữ nguyên. Bạn có thể trả lời bằng cách đếm cạnh và đo độ rộng như lúc đầu.",
+            "caption": "T = 1 ms, t bật = 0,5 ms, D = 50%. Cả hai có V̄ = 1,65 V."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

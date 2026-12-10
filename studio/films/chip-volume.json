@@ -1,0 +1,282 @@
+[
+  {
+    "id": "chip-volume",
+    "title": "Cần bao nhiêu chiếc để ASIC có tổng chi phí thấp hơn?",
+    "series": "THIẾT KẾ HỆ NHÚNG",
+    "source": "Chương I · PDF 6–7 · Số liệu luyện tập",
+    "question": "Tính chi phí cho cả lô rồi mới chọn phương án.",
+    "cover_scene": 0,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Hai thiết kế đạt cùng yêu cầu chức năng",
+        "headers": [
+          "Phương án",
+          "Chi phí ban đầu",
+          "Chi phí mỗi chiếc"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "FPGA",
+              "6.000",
+              "18"
+            ]
+          ],
+          [
+            2,
+            [
+              "ASIC",
+              "66.000",
+              "6"
+            ]
+          ],
+          [
+            3,
+            [
+              "N chiếc",
+              "Trả một lần",
+              "Nhân với N"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một nhóm làm bộ lọc tín hiệu trên thiết bị nhúng. Hai phương án đều đã đạt yêu cầu chức năng và tốc độ của bài. Với phương án dùng chip có thể cấu hình lại, nhóm tốn sáu nghìn đơn vị ban đầu và mười tám cho mỗi chiếc.",
+            "caption": "Số liệu giả định dùng để luyện tính tổng chi phí."
+          },
+          {
+            "show": 2,
+            "text": "Với vi mạch thiết kế riêng, chi phí ban đầu là sáu mươi sáu nghìn, còn chi phí cho mỗi chiếc là sáu. Các con số dùng cùng một đơn vị và giữ nguyên theo sản lượng trong ví dụ.",
+            "caption": "ASIC có chi phí ban đầu cao hơn 60.000."
+          },
+          {
+            "show": 3,
+            "text": "Khi đề cho một lô N chiếc, chỉ nhân khoản lặp lại với N. Chi phí thiết kế ban đầu được trả một lần cho cả lô.",
+            "caption": "C(N) = chi phí ban đầu + chi phí mỗi chiếc × N."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tính nơi hai phương án bằng nhau",
+        "rows": [
+          [
+            "Chi phí FPGA",
+            "C_F = 6.000 + 18N"
+          ],
+          [
+            "Chi phí ASIC",
+            "C_A = 66.000 + 6N"
+          ],
+          [
+            "Tự tính",
+            "6.000 + 18N = 66.000 + 6N"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Viết biểu thức cho phương án thứ nhất. Sáu nghìn là giá trị khi chưa sản xuất chiếc nào. Mỗi chiếc làm tổng tăng thêm mười tám.",
+            "caption": "Tổng chi phí cho N chiếc FPGA."
+          },
+          {
+            "show": 2,
+            "text": "Viết phương án thứ hai bên dưới. Mỗi chiếc dùng vi mạch thiết kế riêng tiết kiệm mười hai đơn vị so với chip cấu hình được. Nhưng trước đó nhóm đã phải chi thêm sáu mươi nghìn.",
+            "caption": "Chi phí ban đầu chênh 60.000; chi phí mỗi chiếc chênh 12."
+          },
+          {
+            "show": 3,
+            "text": "Hãy chia chênh lệch ban đầu cho phần tiết kiệm trên mỗi chiếc. Sau đó trả lời thêm: ở đúng sản lượng đó, vi mạch thiết kế riêng đã rẻ hơn hay mới bằng nhau?",
+            "caption": "Tìm sản lượng bằng chi phí, rồi xét dấu nhỏ hơn.",
+            "pause": 5
+          }
+        ],
+        "prompt": "60.000 / 12 = ? chiếc. Đúng tại ngưỡng, bên nào rẻ hơn?"
+      },
+      {
+        "kind": "cost-lines",
+        "title": "Đọc điểm giao từ hai đường tổng chi phí",
+        "limits": [
+          10000,
+          200000
+        ],
+        "series": [
+          [
+            "FPGA",
+            6000,
+            18
+          ],
+          [
+            "ASIC",
+            66000,
+            6
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Trên trục ngang là số chiếc, trên trục dọc là tổng chi phí tính theo nghìn đơn vị. Đường đầu tiên bắt đầu thấp nhưng đi lên nhanh hơn, vì mỗi chiếc tăng mười tám đơn vị.",
+            "caption": "FPGA: xuất phát ở 6 nghìn; tại 10.000 chiếc đạt 186 nghìn."
+          },
+          {
+            "show": 2,
+            "text": "Đường thứ hai bắt đầu cao hơn nhưng tăng chậm hơn. Hãy nhìn hai phía của điểm hai đường cắt nhau. Ở mỗi phía, đường nằm thấp hơn là phương án ít tốn hơn.",
+            "caption": "ASIC: xuất phát ở 66 nghìn; tại 10.000 chiếc đạt 126 nghìn."
+          },
+          {
+            "show": 3,
+            "text": "Hai đường gặp nhau ở năm nghìn chiếc. Thay vào cả hai biểu thức đều ra chín mươi sáu nghìn. Nếu hỏi sản lượng nguyên nhỏ nhất để phương án thiết kế riêng rẻ hơn hẳn, đáp án là năm nghìn lẻ một chiếc.",
+            "caption": "N = 5.000: bằng nhau. ASIC rẻ hơn khi N ≥ 5.001."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Thử hai phía của ngưỡng",
+        "headers": [
+          "Sản lượng",
+          "FPGA / ASIC",
+          "Phương án ít tốn hơn"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "3.000",
+              "60.000 / 84.000",
+              "FPGA, chênh 24.000"
+            ]
+          ],
+          [
+            2,
+            [
+              "5.000",
+              "96.000 / 96.000",
+              "Bằng nhau"
+            ]
+          ],
+          [
+            3,
+            [
+              "10.000",
+              "186.000 / 126.000",
+              "ASIC, chênh 60.000"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ở ba nghìn chiếc, phép tính ra sáu mươi nghìn cho phương án thứ nhất và tám mươi bốn nghìn cho phương án thứ hai. Kết quả phải nằm cùng phía với dự đoán trên đồ thị.",
+            "caption": "3.000 nhỏ hơn ngưỡng 5.000."
+          },
+          {
+            "show": 2,
+            "text": "Tại năm nghìn chiếc, hai tổng bằng nhau. Nếu cần ra quyết định ở đây, phải xét thêm yêu cầu về khả năng cập nhật phần cứng, thời gian thiết kế hoặc công suất.",
+            "caption": "Chi phí bằng nhau chưa quyết định mọi yêu cầu kỹ thuật."
+          },
+          {
+            "show": 3,
+            "text": "Ở mười nghìn chiếc, tổng chi phí của phương án thiết kế riêng thấp hơn sáu mươi nghìn. Mười hai đơn vị tiết kiệm trên mỗi chiếc đã bù trọn phần chi ban đầu lớn hơn.",
+            "caption": "10.000 lớn hơn ngưỡng 5.000."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Nếu thiết kế ASIC phải làm lại một lần?",
+        "rows": [
+          [
+            "Chi phí mới",
+            "Thêm cố định 24.000 cho ASIC"
+          ],
+          [
+            "Tại N = 6.000",
+            "FPGA = 114.000  ·  ASIC mới = ?"
+          ],
+          [
+            "Tự tính",
+            "Ngưỡng mới có còn là 5.000 chiếc?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Biến thể cuối: trước khi chốt phương án, đề xác nhận thiết kế riêng phải chi thêm cố định hai mươi bốn nghìn để sửa thiết kế. Chi phí theo mỗi chiếc và phương án còn lại giữ nguyên.",
+            "caption": "Biến thể chỉ thay đúng một khoản chi phí cố định."
+          },
+          {
+            "show": 2,
+            "text": "Giả sử cần sáu nghìn chiếc. Phương án cấu hình lại tốn một trăm mười bốn nghìn. Bạn hãy tính tổng mới của phương án thiết kế riêng.",
+            "caption": "Tổng mới của ASIC = 66.000 + 24.000 + 6 × 6.000."
+          },
+          {
+            "show": 3,
+            "text": "Bạn hãy tính tiếp ngưỡng sản lượng mới rồi so với sáu nghìn chiếc, trước khi xem đáp số.",
+            "caption": "Chi phí ban đầu của ASIC tăng thành 90.000.",
+            "pause": 5
+          }
+        ],
+        "prompt": "Ngưỡng mới và phương án ít tốn hơn khi N = 6.000?"
+      },
+      {
+        "kind": "ledger",
+        "title": "Kiểm lại lời giải sau thay đổi thiết kế",
+        "headers": [
+          "Đại lượng",
+          "Phép tính",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Ngưỡng bằng nhau",
+              "(90.000 − 6.000) / 12",
+              "7.000 chiếc"
+            ]
+          ],
+          [
+            2,
+            [
+              "Tại 6.000 chiếc",
+              "90.000 + 36.000",
+              "ASIC: 126.000"
+            ]
+          ],
+          [
+            3,
+            [
+              "So với FPGA",
+              "126.000 − 114.000",
+              "FPGA thấp hơn 12.000"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Chênh lệch ban đầu nay là tám mươi bốn nghìn. Chia mười hai được bảy nghìn chiếc. Đúng tại bảy nghìn vẫn là bằng nhau.",
+            "caption": "Ngưỡng mới tăng từ 5.000 lên 7.000."
+          },
+          {
+            "show": 2,
+            "text": "Sáu nghìn nhỏ hơn bảy nghìn. Tính trực tiếp, thiết kế riêng tốn một trăm hai mươi sáu nghìn.",
+            "caption": "ASIC mới: 126.000 tại N = 6.000."
+          },
+          {
+            "show": 3,
+            "text": "Trừ đi một trăm mười bốn nghìn, ta thấy phương án cấu hình lại thấp hơn mười hai nghìn. Khi làm bài tự luận, ghi rõ sản lượng, điều kiện hai phương án cùng đạt yêu cầu kỹ thuật, và chi phí nào được trả một lần.",
+            "caption": "Kết luận theo bộ giả thiết của đề và sản lượng 6.000."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

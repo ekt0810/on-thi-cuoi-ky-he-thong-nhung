@@ -1,0 +1,232 @@
+[
+  {
+    "id": "uart-8n1",
+    "title": "Đọc một byte từ khung UART 8N1",
+    "series": "ĐỌC DẠNG SÓNG",
+    "source": "Chương I · PDF 52 / RP2040 · Hình 52",
+    "question": "Đường TX không đổi mức ở hai ô liền nhau. Có mất bit không?",
+    "cover_scene": 1,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Thống nhất cách đọc trước khi nhìn sóng",
+        "headers": [
+          "Thông số",
+          "Giá trị ví dụ",
+          "Ý nghĩa"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Dữ liệu",
+              "8 bit",
+              "D0 gửi trước"
+            ]
+          ],
+          [
+            2,
+            [
+              "Kiểm tra chẵn lẻ",
+              "N · không parity",
+              "Không có ô parity"
+            ]
+          ],
+          [
+            3,
+            [
+              "Dừng",
+              "1 bit",
+              "Mức cao trong ví dụ"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đường truyền nối tiếp gửi dữ liệu từng bit. Muốn đọc một khung, trước hết ta thống nhất cấu hình. Ví dụ này dùng tám bit dữ liệu và gửi bit thấp nhất trước.",
+            "caption": "UART logic không đảo. D0 là bit dữ liệu đầu tiên."
+          },
+          {
+            "show": 2,
+            "text": "Chữ N cho biết không gửi bit chẵn lẻ. Còn số một cuối cùng là một bit dừng.",
+            "caption": "8N1 = 8 data, no parity, 1 stop."
+          },
+          {
+            "show": 3,
+            "text": "Trước phần dữ liệu còn một bit bắt đầu. Vậy một byte chiếm mười ô thời gian trên dây.",
+            "caption": "1 start + 8 data + 1 stop = 10 chu kỳ bit."
+          }
+        ]
+      },
+      {
+        "kind": "uart",
+        "title": "Tìm cạnh bắt đầu, rồi chia ô đều",
+        "byte": 83,
+        "reveal": [
+          1,
+          2,
+          2,
+          2,
+          2,
+          3,
+          3,
+          3,
+          3,
+          4
+        ],
+        "prompt": "D0, D1, D4, D6 bằng 1. Cộng bốn trọng số.",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lúc rỗi, đường dây ở mức cao. Cạnh xuống đầu tiên báo bắt đầu một khung. Ô thấp đầu tiên là bit bắt đầu, chưa phải dữ liệu.",
+            "caption": "Start = 0. Bắt đầu đếm D0 từ ô kế tiếp."
+          },
+          {
+            "show": 2,
+            "text": "Đọc ở giữa từng ô để tránh cạnh chuyển mức. Bốn ô dữ liệu đầu có mức một, một, không, không. Không có cạnh giữa hai ô cùng mức, nhưng vẫn có hai chu kỳ bit.",
+            "caption": "D0…D3 theo thời gian: 1, 1, 0, 0."
+          },
+          {
+            "show": 3,
+            "text": "Bốn ô còn lại lần lượt là một, không, một, không. Ghi vị trí của từng bit bằng số thứ tự của cột.",
+            "caption": "D4…D7 theo thời gian: 1, 0, 1, 0."
+          },
+          {
+            "show": 4,
+            "text": "Cuối cùng đường trở về cao cho bit dừng. Hãy cộng trọng số của những cột dữ liệu mang mức một. Giá trị byte bằng bao nhiêu?",
+            "caption": "Chỉ tính các cột D0 đến D7.",
+            "pause": 5
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Đổi mẫu sóng thành số",
+        "rows": [
+          [
+            "Trọng số",
+            "2⁰ + 2¹ + 2⁴ + 2⁶"
+          ],
+          [
+            "Hệ thập phân",
+            "1 + 2 + 16 + 64 = 83"
+          ],
+          [
+            "D7…D0",
+            "0101 0011₂ = 0x53"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bit dừng cũng bằng một nhưng không thuộc giá trị của byte. Những cột dữ liệu đang bằng một là vị trí không, một, bốn và sáu.",
+            "caption": "Trọng số của Dn là 2ⁿ."
+          },
+          {
+            "show": 2,
+            "text": "Lấy một cộng hai, cộng mười sáu, cộng sáu mươi bốn, được tám mươi ba.",
+            "caption": "Giá trị dữ liệu = 83."
+          },
+          {
+            "show": 3,
+            "text": "Khi viết nhị phân theo cách thông thường, đặt bit cao nhất bên trái. Bốn bit cao là không một không một, tức năm. Bốn bit thấp là không không một một, tức ba. Ghép lại được giá trị hexa năm ba.",
+            "caption": "Dữ liệu: 0x53. Trên dây, D0 được gửi trước D7."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Đổi 9.600 baud ra thời gian truyền",
+        "rows": [
+          [
+            "Một chu kỳ bit",
+            "T = 1/9.600 s ≈ 104,17 µs"
+          ],
+          [
+            "Một khung 8N1",
+            "10/9.600 s ≈ 1,042 ms"
+          ],
+          [
+            "48 byte liền nhau",
+            "48 × 10/9.600 s = ?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Trong tín hiệu nhị phân của ví dụ, mỗi ký hiệu mang một bit. Chín nghìn sáu trăm bốt cho chín nghìn sáu trăm chu kỳ bit mỗi giây. Lấy nghịch đảo, được khoảng một trăm lẻ bốn micro giây.",
+            "caption": "9.600 baud, một bit mỗi ký hiệu."
+          },
+          {
+            "show": 2,
+            "text": "Một khung chiếm mười chu kỳ, nên dài xấp xỉ một phẩy không bốn hai mili giây. Khi làm bài, giữ phân số gốc để tránh tích lũy sai số làm tròn.",
+            "caption": "Mỗi byte dữ liệu cần 10 chu kỳ bit."
+          },
+          {
+            "show": 3,
+            "text": "Nếu gửi bốn mươi tám byte liên tục, không chèn khoảng trống ngoài bit dừng, tổng thời gian là bao nhiêu mili giây?",
+            "caption": "48 byte → 480 chu kỳ bit.",
+            "pause": 4
+          }
+        ],
+        "prompt": "Tính 480 / 9.600 theo giây rồi đổi sang mili giây."
+      },
+      {
+        "kind": "ledger",
+        "title": "Ba kết quả để tự soát",
+        "headers": [
+          "Câu hỏi",
+          "Phép kiểm",
+          "Kết quả"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "48 byte chiếm dây bao lâu?",
+              "480/9.600 s",
+              "50 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "Tối đa bao nhiêu byte/s?",
+              "9.600/10",
+              "960 byte/s"
+            ]
+          ],
+          [
+            3,
+            [
+              "Bao nhiêu bit là dữ liệu?",
+              "8/10",
+              "80% số ô"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bốn trăm tám mươi chia chín nghìn sáu trăm bằng không phẩy không năm giây, tức năm mươi mili giây.",
+            "caption": "Thời gian trên dây = 50 ms."
+          },
+          {
+            "show": 2,
+            "text": "Có thể kiểm theo tốc độ hữu ích. Một khung chỉ mang một byte. Tối đa chín trăm sáu mươi byte mỗi giây nếu luôn có dữ liệu để gửi.",
+            "caption": "48/960 s cũng bằng 50 ms."
+          },
+          {
+            "show": 3,
+            "text": "Tám trong mười ô mang dữ liệu. Nếu đề đổi sang hai bit dừng hoặc thêm bit chẵn lẻ, phải đếm lại khung trước khi tính tốc độ hữu ích.",
+            "caption": "Hiệu suất theo số ô của khung 8N1 là 80%."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

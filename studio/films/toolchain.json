@@ -1,0 +1,121 @@
+[
+  {
+    "id": "elf-objects",
+    "title": "Đọc hai tệp thật trước khi chép sang ARM",
+    "source": "Mini2440 · PDF 1–3 · Bản biên dịch của lớp",
+    "scenes": [
+      {
+        "kind": "flow",
+        "title": "Cùng mã C, tạo hai tệp đối tượng",
+        "labels": [
+          "fan.c",
+          "Biên dịch với -c",
+          "fan-arm.o / fan-x64.o"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bạn vừa nhận hai tệp cùng sinh ra từ hàm điều khiển quạt. Một tệp dành cho máy tính, một tệp cho lõi A R M. Nếu đổi tên chúng, bạn dùng gì để phân biệt?"
+          },
+          {
+            "show": 3,
+            "text": "Trong bài này, hai tệp được biên dịch thật từ cùng một nguồn. Tùy chọn trừ xê dừng ở bước tạo tệp đối tượng. Mở thẻ Thực hành C dưới video để đọc trực tiếp từng tiêu đề."
+          }
+        ]
+      },
+      {
+        "kind": "evidence",
+        "title": "Đọc đầu tệp của bản x86-64",
+        "labels": [
+          "Magic",
+          "Class",
+          "Machine",
+          "Type"
+        ],
+        "asset": "elf-x64.png",
+        "label": "fan-x64.o  ·  bảng đọc từ dữ liệu nhị phân",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đây là kết quả chụp từ bộ đọc tệp trong lớp. Bốn byte đầu có giá trị bảy ép, bốn lăm, bốn xê và bốn sáu ở hệ mười sáu. Đó là dấu nhận dạng định dạng của tệp."
+          },
+          {
+            "show": 3,
+            "text": "Hàng kế cho biết sáu mươi bốn bit. Mã máy là sáu mươi hai, tương ứng kiến trúc x tám sáu, sáu mươi bốn. Ghi riêng định dạng và kiến trúc vào hai cột trên giấy."
+          },
+          {
+            "show": 4,
+            "text": "Cuối bảng, giá trị loại tệp là một. Tệp này còn ở giai đoạn đối tượng để đem đi liên kết."
+          }
+        ]
+      },
+      {
+        "kind": "evidence",
+        "title": "Đổi sang bản ARM",
+        "labels": [
+          "Magic",
+          "Class",
+          "Machine",
+          "Type"
+        ],
+        "asset": "elf-arm.png",
+        "label": "fan-arm.o  ·  bảng đọc từ dữ liệu nhị phân",
+        "cues": [
+          {
+            "show": 2,
+            "text": "Chuyển sang tệp còn lại. Dấu đầu giống hệt, nhưng lớp của tệp lần này là ba mươi hai bit. Nếu chỉ xem bốn byte đầu thì hai tệp trông giống nhau."
+          },
+          {
+            "show": 3,
+            "text": "Đừng dừng ở độ rộng. Nhìn tiếp hàng mã máy. Bốn mươi là mã A R M của tệp này. Đây mới là dữ kiện trực tiếp để phân biệt kiến trúc trong hai bản đã tạo."
+          },
+          {
+            "show": 4,
+            "text": "Kiểm tra hàng cuối cùng. Giá trị vẫn bằng một. Bạn có chép tệp này sang bo rồi coi nó là chương trình đã sẵn sàng chạy được không?",
+            "pause": 2.1
+          }
+        ]
+      },
+      {
+        "kind": "code",
+        "title": "Đọc kết quả ngay trên máy phát triển",
+        "labels": [
+          "file fan-arm.o",
+          "ELF 32-bit LSB relocatable, ARM, EABI5 ...",
+          "Trạng thái: đối tượng chờ liên kết"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ngoài lớp học, trên máy phát triển, lệnh nhận dạng tệp cho bạn cùng kết quả. Dòng thứ hai là phần rút gọn của kết quả thật đã đọc trên hai tệp của bài."
+          },
+          {
+            "show": 3,
+            "text": "Từ rì lô cây tờ bồ có nghĩa là đối tượng còn có thể dời vị trí khi liên kết. Nó chưa phải chương trình hoàn chỉnh có điểm khởi chạy cho hệ điều hành."
+          }
+        ]
+      },
+      {
+        "kind": "flow",
+        "title": "Muốn chạy trên bo còn cần bước nào?",
+        "labels": [
+          "Hàm + chương trình chính",
+          "Liên kết cho đích",
+          "Kiểm tra ABI",
+          "Chạy trên bo"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Hàm điều khiển quạt mới là một mảnh của chương trình. Muốn có ứng dụng, cần ghép với chương trình chính, rồi liên kết bằng bộ công cụ dành cho đích."
+          },
+          {
+            "show": 4,
+            "text": "Sau khi tạo ứng dụng, tiếp tục đối chiếu giao diện nhị phân và trình nạp, thư viện nếu liên kết động. Bài thực hành này dừng ở kiểm tra hai tệp đối tượng. Bạn có thể tải mã C và cả hai tệp ngay trong lớp để làm lại."
+          }
+        ]
+      }
+    ]
+  }
+]
+

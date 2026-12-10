@@ -1,0 +1,100 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.899
+Bạn vừa nhận hai tệp cùng sinh ra từ hàm điều khiển quạt.
+
+00:00:03.119 --> 00:00:05.928
+Một tệp dành cho máy tính, một tệp cho lõi A R M.
+
+00:00:06.148 --> 00:00:08.552
+Nếu đổi tên chúng, bạn dùng gì để phân biệt?
+
+00:00:09.322 --> 00:00:12.015
+Trong bài này, hai tệp được biên dịch thật từ cùng một nguồn.
+
+00:00:12.235 --> 00:00:14.615
+Tùy chọn trừ xê dừng ở bước tạo tệp đối tượng.
+
+00:00:14.835 --> 00:00:18.132
+Mở thẻ Thực hành C dưới video để đọc trực tiếp từng tiêu đề.
+
+00:00:18.602 --> 00:00:20.657
+Đây là kết quả chụp từ bộ đọc tệp trong lớp.
+
+00:00:20.877 --> 00:00:25.150
+Bốn byte đầu có giá trị bảy ép, bốn lăm, bốn xê và bốn sáu ở hệ mười sáu.
+
+00:00:25.370 --> 00:00:27.320
+Đó là dấu nhận dạng định dạng của tệp.
+
+00:00:27.540 --> 00:00:29.386
+Hàng kế cho biết sáu mươi bốn bit.
+
+00:00:29.606 --> 00:00:33.670
+Mã máy là sáu mươi hai, tương ứng kiến trúc x tám sáu, sáu mươi bốn.
+
+00:00:33.890 --> 00:00:36.374
+Ghi riêng định dạng và kiến trúc vào hai cột trên giấy.
+
+00:00:36.594 --> 00:00:38.371
+Cuối bảng, giá trị loại tệp là một.
+
+00:00:38.591 --> 00:00:41.342
+Tệp này còn ở giai đoạn đối tượng để đem đi liên kết.
+
+00:00:41.812 --> 00:00:42.915
+Chuyển sang tệp còn lại.
+
+00:00:43.135 --> 00:00:46.467
+Dấu đầu giống hệt, nhưng lớp của tệp lần này là ba mươi hai bit.
+
+00:00:46.687 --> 00:00:49.230
+Nếu chỉ xem bốn byte đầu thì hai tệp trông giống nhau.
+
+00:00:49.450 --> 00:00:50.437
+Đừng dừng ở độ rộng.
+
+00:00:50.657 --> 00:00:51.771
+Nhìn tiếp hàng mã máy.
+
+00:00:51.991 --> 00:00:53.988
+Bốn mươi là mã A R M của tệp này.
+
+00:00:54.208 --> 00:00:57.552
+Đây mới là dữ kiện trực tiếp để phân biệt kiến trúc trong hai bản đã tạo.
+
+00:00:57.772 --> 00:00:58.793
+Kiểm tra hàng cuối cùng.
+
+00:00:59.013 --> 00:00:59.977
+Giá trị vẫn bằng một.
+
+00:01:00.197 --> 00:01:04.202
+Bạn có chép tệp này sang bo rồi coi nó là chương trình đã sẵn sàng chạy được không?
+
+00:01:06.772 --> 00:01:10.267
+Ngoài lớp học, trên máy phát triển, lệnh nhận dạng tệp cho bạn cùng kết quả.
+
+00:01:10.487 --> 00:01:13.877
+Dòng thứ hai là phần rút gọn của kết quả thật đã đọc trên hai tệp của bài.
+
+00:01:14.097 --> 00:01:17.870
+Từ rì lô cây tờ bồ có nghĩa là đối tượng còn có thể dời vị trí khi liên kết.
+
+00:01:18.090 --> 00:01:20.993
+Nó chưa phải chương trình hoàn chỉnh có điểm khởi chạy cho hệ điều hành.
+
+00:01:21.463 --> 00:01:23.715
+Hàm điều khiển quạt mới là một mảnh của chương trình.
+
+00:01:23.935 --> 00:01:28.138
+Muốn có ứng dụng, cần ghép với chương trình chính, rồi liên kết bằng bộ công cụ dành cho đích.
+
+00:01:28.358 --> 00:01:32.898
+Sau khi tạo ứng dụng, tiếp tục đối chiếu giao diện nhị phân và trình nạp, thư viện nếu liên kết động.
+
+00:01:33.118 --> 00:01:35.486
+Bài thực hành này dừng ở kiểm tra hai tệp đối tượng.
+
+00:01:35.706 --> 00:01:38.957
+Bạn có thể tải mã C và cả hai tệp ngay trong lớp để làm lại.

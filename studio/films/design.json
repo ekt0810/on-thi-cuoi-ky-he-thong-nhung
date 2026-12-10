@@ -1,0 +1,317 @@
+[
+  {
+    "id": "thermostat",
+    "title": "Vì sao quạt bật tắt khi nhiệt độ quanh 30 °C?",
+    "source": "Chương I · PDF 39–40 · Bài điều khiển tự soạn",
+    "scenes": [
+      {
+        "kind": "flow",
+        "title": "Theo một phép đo tới đầu ra",
+        "labels": [
+          "Đầu dò số",
+          "Vi điều khiển",
+          "Mạch công suất",
+          "Quạt"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Đề thiết kế bộ điều khiển nhiệt độ phòng. Giả sử ta chọn đầu dò số có giao tiếp một dây. Bộ xử lý đọc kết quả nhiệt độ đã số hóa từ đầu dò."
+          },
+          {
+            "show": 4,
+            "text": "Trong ví dụ này, vi điều khiển gửi lệnh bật hoặc tắt qua mạch công suất để điều khiển quạt. Nếu số đo cứ thay đổi giữa hai mươi chín và ba mươi độ, quạt sẽ phản ứng thế nào?"
+          }
+        ]
+      },
+      {
+        "kind": "signal",
+        "title": "Cách 1 · một ngưỡng 30 °C",
+        "labels": [
+          "Mẫu 1",
+          "Mẫu 2",
+          "Mẫu 3",
+          "Mẫu 4",
+          "Mẫu 5",
+          "Mẫu 6",
+          "Mẫu 7",
+          "Mẫu 8"
+        ],
+        "samples": [
+          29,
+          30,
+          29,
+          30,
+          29,
+          28,
+          29,
+          30
+        ],
+        "states": [
+          0,
+          1,
+          0,
+          1,
+          0,
+          0,
+          0,
+          1
+        ],
+        "thresholds": [
+          30
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Quạt ban đầu tắt. Với quy tắc đầu tiên, đủ ba mươi độ thì bật, thấp hơn thì tắt. Mẫu thứ nhất là hai mươi chín, mẫu thứ hai là ba mươi. Quạt vừa đổi trạng thái lần đầu."
+          },
+          {
+            "show": 5,
+            "text": "Ở ba mẫu kế, nhiệt độ đi từ hai mươi chín lên ba mươi rồi trở lại hai mươi chín. Mỗi lần vượt qua đường ngưỡng, lệnh quạt đổi theo."
+          },
+          {
+            "show": 8,
+            "text": "Hãy đếm từng lần ô trạng thái đổi màu trong tám mẫu. Có năm lần đổi. Lưu ý mẫu đầu tắt giống trạng thái khởi tạo nên không tính là một lần đổi."
+          }
+        ]
+      },
+      {
+        "kind": "code",
+        "title": "Cách 2 · thêm ngưỡng tắt",
+        "labels": [
+          "if T >= 30: fan = ON",
+          "elif T <= 28: fan = OFF",
+          "else: giữ nguyên trạng thái trước"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bây giờ dùng hai ngưỡng. Đạt ba mươi độ thì bật quạt."
+          },
+          {
+            "show": 3,
+            "text": "Xuống tới hai mươi tám độ thì tắt. Khoảng giữa là vùng giữ trạng thái. Nếu chỉ biết nhiệt độ hiện tại là hai mươi chín, bạn có suy ra ngay quạt đang bật hay tắt được không?",
+            "pause": 2.4
+          }
+        ]
+      },
+      {
+        "kind": "signal",
+        "title": "Chạy lại cùng tám mẫu",
+        "labels": [
+          "Mẫu 1",
+          "Mẫu 2",
+          "Mẫu 3",
+          "Mẫu 4",
+          "Mẫu 5",
+          "Mẫu 6",
+          "Mẫu 7",
+          "Mẫu 8"
+        ],
+        "samples": [
+          29,
+          30,
+          29,
+          30,
+          29,
+          28,
+          29,
+          30
+        ],
+        "states": [
+          0,
+          1,
+          1,
+          1,
+          1,
+          0,
+          0,
+          1
+        ],
+        "thresholds": [
+          28,
+          30
+        ],
+        "cues": [
+          {
+            "show": 3,
+            "text": "Mẫu một, quạt đang tắt nên tiếp tục tắt. Mẫu hai, quạt bật. Cũng là hai mươi chín độ nhưng ở mẫu ba, quạt vẫn bật vì vừa bật từ mẫu trước."
+          },
+          {
+            "show": 6,
+            "text": "Quạt giữ trạng thái bật suốt các mẫu ba, bốn và năm. Đến khi nhiệt độ giảm còn hai mươi tám ở mẫu sáu, nó mới tắt."
+          },
+          {
+            "show": 8,
+            "text": "Tới mẫu bảy, quạt vẫn tắt. Ở mẫu tám, nhiệt độ trở lại ba mươi, nó bật lần nữa. Như vậy chỉ có ba lần đổi trạng thái."
+          }
+        ]
+      },
+      {
+        "kind": "math",
+        "title": "Viết lời giải đủ để người khác kiểm lại",
+        "labels": [
+          "Trạng thái ban đầu: TẮT",
+          "Chuỗi: Tắt, Bật, Bật, Bật, Bật, Tắt, Tắt, Bật",
+          "Số lần chuyển: 3  ·  giảm 2 lần so với một ngưỡng"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Khi trình bày một bài điều khiển có nhớ, ghi rõ trạng thái ban đầu và dấu bằng thuộc nhánh nào."
+          },
+          {
+            "show": 3,
+            "text": "Sau đó lập từng cặp nhiệt độ và đầu ra. So mẫu ba với mẫu bảy. Cả hai cùng hai mươi chín độ, nhưng đầu ra khác nhau do lịch sử. Đó là tác dụng của việc giữ trạng thái giữa hai ngưỡng."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "virtual-machines",
+    "title": "Hai máy ảo chia một lõi như thế nào?",
+    "source": "Chương II · PDF 57–60 · Ví dụ phân bổ tự soạn",
+    "scenes": [
+      {
+        "kind": "virtual",
+        "title": "Một hệ điều hành dùng một nhân",
+        "labels": [
+          "Phần cứng",
+          "Nhân",
+          "Ứng dụng"
+        ],
+        "guests": 1,
+        "cues": [
+          {
+            "show": 2,
+            "text": "Hãy vẽ một bộ xử lý vật lý chỉ có một lõi. Với mô hình hệ điều hành đơn, một nhân quản lý phần cứng."
+          },
+          {
+            "show": 3,
+            "text": "Hai ứng dụng gọi dịch vụ qua cùng nhân. Nếu một ứng dụng tự thoát, nhân có thể tiếp tục phục vụ ứng dụng còn lại. Nếu chính nhân ngừng hoạt động, cả hai mất môi trường thực thi."
+          }
+        ]
+      },
+      {
+        "kind": "virtual",
+        "title": "Đặt hai hệ điều hành khách lên cùng bo",
+        "labels": [
+          "Phần cứng",
+          "Hypervisor",
+          "Nhân khách",
+          "Ứng dụng"
+        ],
+        "guests": 2,
+        "cues": [
+          {
+            "show": 2,
+            "text": "Ở mô hình thứ hai, ta đặt lớp quản lý máy ảo trên phần cứng. Lớp này cấp tài nguyên cho từng máy khách."
+          },
+          {
+            "show": 4,
+            "text": "Mỗi máy khách có nhân riêng và ứng dụng riêng. Một lỗi chỉ nằm trong nhân khách A thường có thể khiến A dừng trong khi B vẫn chạy. Nếu mất nguồn cấp chung thì cả hai cùng dừng. Hãy chỉ tay vào lớp gây lỗi trước khi kết luận."
+          }
+        ]
+      },
+      {
+        "kind": "timeline",
+        "title": "Một lõi trong cửa sổ 10 ms",
+        "labels": [
+          "Khách A",
+          "Khách B",
+          "Quản lý",
+          "Rỗi"
+        ],
+        "values": [
+          4,
+          3,
+          1,
+          2
+        ],
+        "palette": [
+          0,
+          2,
+          1,
+          3
+        ],
+        "unit": "Giả thiết 1 lõi, 1 luồng phần cứng  ·  không có công việc khác",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Trong ví dụ tính tay, bộ xử lý chỉ có một lõi, mỗi khách một bộ xử lý ảo. Trong mười mili giây, khách A dùng bốn mili giây đầu."
+          },
+          {
+            "show": 3,
+            "text": "Khách B dùng ba mili giây, phần quản lý dùng một mili giây. Nếu không còn việc khác, bạn dự đoán bao nhiêu mili giây còn rỗi?",
+            "pause": 2.1
+          },
+          {
+            "show": 4,
+            "text": "Lấy mười trừ bốn, trừ ba, trừ một, còn hai. Tám trên mười mili giây có việc, nên mức bận của lõi là tám mươi phần trăm."
+          }
+        ]
+      },
+      {
+        "kind": "math",
+        "title": "Kiểm tra riêng ngân sách RAM",
+        "labels": [
+          "RAM vật lý = 512 MiB",
+          "Quản lý 64 + khách A 192 + khách B 192 = 448 MiB",
+          "Còn 64 MiB  ·  yêu cầu thêm 96 MiB → thiếu 32 MiB"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bây giờ nhìn riêng bộ nhớ. Giả sử bo có năm trăm mười hai mê bi bai, cấp tĩnh, không hoán đổi và không cấp vượt bộ nhớ thật."
+          },
+          {
+            "show": 2,
+            "text": "Phần quản lý dành sáu mươi tư. Mỗi khách nhận một trăm chín mươi hai. Cộng lại đã dùng bốn trăm bốn mươi tám."
+          },
+          {
+            "show": 3,
+            "text": "Còn sáu mươi tư. Nếu khách B cần thêm chín mươi sáu, sẽ thiếu ba mươi hai. Bạn có thể tính trường hợp này ngay cả khi lõi đang nhàn."
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "title": "Ba câu hỏi cần ba loại dữ kiện",
+        "labels": [
+          "Câu hỏi",
+          "Đại lượng cần xét",
+          "Dữ kiện của ví dụ"
+        ],
+        "rows": [
+          [
+            "Có chạy đồng thời vật lý?",
+            "Số lõi / luồng vật lý",
+            "Một lõi chỉ chạy một luồng"
+          ],
+          [
+            "Lỗi lan tới đâu?",
+            "Lớp bị lỗi",
+            "Nhân khách hoặc phần chung"
+          ],
+          [
+            "Có đủ RAM?",
+            "Phần RAM còn khả dụng",
+            "64 MiB còn, cần thêm 96"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Muốn biết có chạy song song thực sự ở cùng một thời điểm hay không, phải đếm tài nguyên thực thi vật lý."
+          },
+          {
+            "show": 3,
+            "text": "Muốn xét cô lập, tìm lớp bị lỗi và xem phần nào còn dùng chung. Muốn xét có cấp thêm bộ nhớ được hay không, lấy dung lượng vật lý trừ tổng phần đã dành. Ba kết luận cần ba loại chứng cứ khác nhau."
+          }
+        ]
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,442 @@
+[
+  {
+    "id": "admission-edf",
+    "title": "Còn chỗ trước hạn, vì sao phải từ chối τ₈?",
+    "series": "GIẢI BÀI 2.3",
+    "source": "Scheduling of Independent Tasks · PDF 57, 61, 65",
+    "question": "Thử nhận việc mới mà vẫn giữ hạn của những việc đã nhận.",
+    "cover_scene": 3,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Hai loại hạn trong đề",
+        "headers": [
+          "Tác vụ định kỳ",
+          "C / D / T",
+          "Giả thiết"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "τ₁",
+              "5 / 25 / 30",
+              "Một CPU, cho phép ngắt"
+            ]
+          ],
+          [
+            2,
+            [
+              "τ₂",
+              "10 / 40 / 50",
+              "Cả ba phát hành từ t = 0"
+            ]
+          ],
+          [
+            3,
+            [
+              "τ₃",
+              "20 / 55 / 75",
+              "Yêu cầu lẻ dùng khoảng rỗi"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bạn phụ trách nhận việc cho một bộ điều khiển. Phần việc định kỳ của bài hai chấm ba đã có lịch. Ta dùng những khoảng bộ xử lý còn rỗi để nhận thêm việc.",
+            "caption": "Giữ nguyên lịch định kỳ EDF."
+          },
+          {
+            "show": 2,
+            "text": "Trong bảng, số thứ nhất là lượng tính toán, số thứ hai là hạn tương đối, số thứ ba là chu kỳ. Cả ba tác vụ cùng phát hành lần đầu ở mốc không.",
+            "caption": "C là lượng CPU, D là hạn tương đối, T là chu kỳ."
+          },
+          {
+            "show": 3,
+            "text": "Với một yêu cầu lẻ, lấy mốc đến cộng với hạn tương đối. Kết quả là hạn tuyệt đối. Ta dùng mốc này để cắt đúng phần trục thời gian được phép dùng.",
+            "caption": "Hạn tuyệt đối d = r + D. Cửa sổ của yêu cầu là [r,d)."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Các khoảng CPU rỗi trong chu kỳ 150",
+        "lanes": [
+          "CPU định kỳ",
+          "Rỗi ban đầu",
+          "Cấp cho τ₄"
+        ],
+        "range": [
+          0,
+          150
+        ],
+        "ticks": [
+          0,
+          40,
+          50,
+          65,
+          75,
+          110,
+          120,
+          125,
+          150
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            40,
+            "Bận",
+            1
+          ],
+          [
+            1,
+            0,
+            50,
+            65,
+            "Bận",
+            1
+          ],
+          [
+            1,
+            0,
+            75,
+            110,
+            "Bận",
+            1
+          ],
+          [
+            1,
+            0,
+            120,
+            125,
+            "",
+            1
+          ],
+          [
+            2,
+            1,
+            40,
+            50,
+            "10",
+            0
+          ],
+          [
+            2,
+            1,
+            65,
+            75,
+            "10",
+            0
+          ],
+          [
+            2,
+            1,
+            110,
+            120,
+            "10",
+            0
+          ],
+          [
+            2,
+            1,
+            125,
+            150,
+            "25",
+            0
+          ],
+          [
+            3,
+            2,
+            40,
+            50,
+            "τ₄",
+            2
+          ]
+        ],
+        "axis": "Thời gian (đơn vị của đề)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lịch định kỳ lặp sau một trăm năm mươi đơn vị. Các đoạn xanh dương đã có việc. Hãy nhìn phần còn lại trên trục thời gian.",
+            "caption": "Lịch nền dùng EDF, ưu tiên hạn tuyệt đối sớm nhất."
+          },
+          {
+            "show": 2,
+            "text": "Bốn khoảng rỗi dài lần lượt mười, mười, mười và hai mươi lăm. Cộng lại được năm mươi lăm. Mỗi việc chỉ dùng được phần nằm sau lúc đến và trước hạn của chính nó.",
+            "caption": "Phần rỗi gồm [40,50), [65,75), [110,120), [125,150)."
+          },
+          {
+            "show": 3,
+            "text": "Yêu cầu bốn đến đúng bốn mươi và cần mười. Ta nhận, dùng trọn khoảng đầu và hoàn tất lúc năm mươi, trước hạn năm mươi lăm.",
+            "caption": "τ₄ dùng [40,50). Mốc hoàn tất 50 ≤ hạn 55."
+          }
+        ],
+        "readout": [
+          [
+            "Chu kỳ chung",
+            "BCNN(30, 50, 75) = 150"
+          ],
+          [
+            "Có thể cấp",
+            "10 + 10 + 10 + 25 = 55 đơn vị CPU"
+          ],
+          [
+            "Sau khi cấp cho τ₄",
+            "Đã dùng 10. Tổng phần rỗi còn lại trong chu kỳ là 45."
+          ]
+        ],
+        "tick_align": {
+          "120": "rm",
+          "125": "lm"
+        }
+      },
+      {
+        "kind": "calc",
+        "title": "τ₅ đến giữa một khoảng rỗi",
+        "rows": [
+          [
+            "Dữ kiện",
+            "r = 70, C = 15, D = 35"
+          ],
+          [
+            "Cửa sổ xét",
+            "[70,105)"
+          ],
+          [
+            "Phần dùng được",
+            "[70,75) dài 5. Khoảng tiếp ở 110."
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Yêu cầu năm đến lúc bảy mươi, cần mười lăm đơn vị xử lý và có hạn tương đối ba mươi lăm. Hãy tìm hạn tuyệt đối.",
+            "caption": "τ₅ đến ở 70, cần 15 đơn vị CPU."
+          },
+          {
+            "show": 2,
+            "text": "Hạn tuyệt đối là một trăm linh năm. Mốc sáu mươi lăm đã qua trước lúc yêu cầu đến. Khoảng rỗi bắt đầu ở một trăm mười lại đến sau hạn.",
+            "caption": "Cắt các khoảng rỗi theo [70,105)."
+          },
+          {
+            "show": 3,
+            "text": "Trong cửa sổ này chỉ còn năm đơn vị. Không đủ cho mười lăm nên từ chối. Phần rỗi ở cuối chu kỳ đến quá muộn.",
+            "caption": "τ₅ bị từ chối vì 5 < 15."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "τ₇ đến trước khi τ₆ bắt đầu chạy",
+        "lanes": [
+          "Có thể cấp",
+          "Kế hoạch τ₆",
+          "Xếp lại"
+        ],
+        "range": [
+          100,
+          145
+        ],
+        "ticks": [
+          100,
+          105,
+          110,
+          115,
+          120,
+          125,
+          130,
+          135,
+          140,
+          145
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            110,
+            120,
+            "10",
+            4
+          ],
+          [
+            1,
+            0,
+            125,
+            145,
+            "Còn rỗi",
+            4
+          ],
+          [
+            1,
+            1,
+            110,
+            120,
+            "τ₆",
+            1
+          ],
+          [
+            1,
+            1,
+            125,
+            135,
+            "τ₆",
+            1
+          ],
+          [
+            2,
+            2,
+            110,
+            115,
+            "τ₇",
+            2
+          ],
+          [
+            3,
+            2,
+            115,
+            120,
+            "τ₆",
+            1
+          ],
+          [
+            3,
+            2,
+            125,
+            140,
+            "τ₆",
+            1
+          ]
+        ],
+        "axis": "Chi tiết từ t = 100 đến t = 145",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Yêu cầu sáu đến ở một trăm, cần hai mươi và có hạn ở một trăm bốn mươi. Tạm xếp mười đơn vị trước khoảng bận, mười đơn vị sau khoảng bận.",
+            "caption": "τ₆ dự kiến dùng [110,120) và [125,135), tổng 20."
+          },
+          {
+            "show": 2,
+            "text": "Lúc một trăm linh năm, yêu cầu bảy đến. Nó cần năm và có hạn sớm hơn, ở một trăm ba mươi. Ta thử dành năm đơn vị đầu của khoảng rỗi cho nó.",
+            "caption": "τ₇ có r = 105, C = 5, d = 130. Thử cấp [110,115)."
+          },
+          {
+            "show": 3,
+            "text": "Yêu cầu sáu vẫn có năm đơn vị trước mốc một trăm hai mươi và mười lăm đơn vị sau mốc một trăm hai mươi lăm. Nó vừa kịp hạn. Có thể nhận cả hai.",
+            "caption": "τ₆ sau khi xếp lại dùng 5 + 15 = 20, hoàn tất ở d₆ = 140."
+          }
+        ],
+        "readout": [
+          [
+            "Khi chỉ có τ₆",
+            "Hàng giữa là kế hoạch trước khi τ₇ đến."
+          ],
+          [
+            "Đến t = 105",
+            "τ₆ vẫn còn đủ 20 đơn vị công việc."
+          ],
+          [
+            "Lịch sau khi xếp lại",
+            "τ₇ xong ở 115. τ₆ kết thúc ở 140."
+          ]
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tại t = 120, thử nhận thêm τ₈",
+        "rows": [
+          [
+            "Yêu cầu mới",
+            "τ₈ cần 5, hạn tuyệt đối 135"
+          ],
+          [
+            "Cam kết cũ",
+            "τ₆ còn 15, hạn tuyệt đối 140"
+          ],
+          [
+            "CPU còn trống",
+            "[125,140) dài đúng 15"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đến một trăm hai mươi, yêu cầu tám xuất hiện. Nó cần năm và có hạn ở một trăm ba mươi lăm. Nếu xét riêng nó, khoảng rỗi kế tiếp có đủ chỗ.",
+            "caption": "Riêng τ₈ có thể dùng 5 đơn vị trong [125,135)."
+          },
+          {
+            "show": 2,
+            "text": "Nhưng yêu cầu sáu đã được nhận. Nó mới dùng được năm, còn mười lăm. Hãy nhìn tới hạn của yêu cầu cũ.",
+            "caption": "Đã chạy [115,120). τ₆ còn 20 − 5 = 15."
+          },
+          {
+            "show": 3,
+            "text": "Từ lúc này tới hạn của yêu cầu sáu, ta còn đúng mười lăm đơn vị rỗi. Nếu xếp thêm yêu cầu tám vào đó, hai yêu cầu có cùng kịp không?",
+            "caption": "So nhu cầu của cả hai với phần rỗi trước t = 140.",
+            "pause": 5
+          }
+        ],
+        "prompt": "Có 15 đơn vị rỗi. τ₆ còn 15 và τ₈ cần 5. Có nhận τ₈?"
+      },
+      {
+        "kind": "ledger",
+        "title": "Ra quyết định và bảo vệ cam kết",
+        "headers": [
+          "Yêu cầu",
+          "Kết quả",
+          "Bằng chứng"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "τ₄ và τ₅",
+              "Nhận τ₄, từ chối τ₅",
+              "τ₅ chỉ có 5 trên 15 cần thiết"
+            ]
+          ],
+          [
+            2,
+            [
+              "τ₆ và τ₇",
+              "Nhận cả hai",
+              "τ₇ xong 115, τ₆ xong 140"
+            ]
+          ],
+          [
+            3,
+            [
+              "τ₈",
+              "Từ chối",
+              "Cần 20 trước 140, chỉ có 15"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hai quyết định đầu dựa vào cửa sổ của từng yêu cầu. Việc đến giữa một khoảng rỗi chỉ lấy được phần còn lại của khoảng đó.",
+            "caption": "Cắt khoảng rỗi ở cả lúc đến và hạn tuyệt đối."
+          },
+          {
+            "show": 2,
+            "text": "Ta được xếp lại phần rỗi chưa dùng theo hạn sớm hơn. Mỗi lần dịch một đoạn đã hứa, hãy cộng lại thời gian cho yêu cầu cũ.",
+            "caption": "Kiểm tổng chiều dài các đoạn và mốc hoàn tất."
+          },
+          {
+            "show": 3,
+            "text": "Từ chối yêu cầu tám. Trước mốc một trăm bốn mươi, hai việc cần hai mươi đơn vị nhưng chỉ có mười lăm. Nếu nhận việc mới, ta sẽ phá cam kết với yêu cầu sáu.",
+            "caption": "Chỉ nhận nếu việc mới và mọi việc đã nhận đều còn kịp hạn."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

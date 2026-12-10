@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.993
+Bạn vừa in nhiệt độ hai mươi tám độ.
+
+00:00:02.213 --> 00:00:05.615
+Ngay tại dòng lệnh in, bộ xử lý đã chuyển sang chạy mã của nhân chưa?
+
+00:00:06.385 --> 00:00:07.778
+Hãy theo dõi chuỗi ký tự.
+
+00:00:07.998 --> 00:00:09.786
+Chương trình gọi hàm của thư viện C.
+
+00:00:10.006 --> 00:00:13.338
+Bước lấy số rồi định dạng thành chữ có thể thực hiện trong không gian người dùng.
+
+00:00:13.808 --> 00:00:15.967
+Thư viện nhận mẫu định dạng và giá trị nhiệt độ.
+
+00:00:16.187 --> 00:00:18.428
+Nó chuẩn bị đúng những ký tự sẽ gửi ra ngoài.
+
+00:00:18.648 --> 00:00:20.657
+Các ký tự có thể được gom tạm trong bộ đệm.
+
+00:00:20.877 --> 00:00:25.486
+Vì thế, đếm số lần gọi hàm in chưa đủ để suy ra số lần nhân nhận yêu cầu ghi.
+
+00:00:25.956 --> 00:00:31.146
+Khi cần đẩy dữ liệu ra, thư viện trên Linux có thể yêu cầu ghi bằng lời gọi hệ thống, có tên là write.
+
+00:00:31.366 --> 00:00:33.386
+Đây là ranh giới cần đánh dấu trên sơ đồ.
+
+00:00:33.606 --> 00:00:38.517
+Nhân kiểm tra mô tả tệp, xác định đích ghi, rồi chuyển yêu cầu tới thành phần xử lý tương ứng.
+
+00:00:38.987 --> 00:00:40.032
+Một câu tự kiểm tra.
+
+00:00:40.252 --> 00:00:41.993
+Chương trình gọi hàm in hai lần liên tiếp.
+
+00:00:42.213 --> 00:00:44.616
+Có bắt buộc thấy hai lời gọi ghi hệ thống không?
+
+00:00:45.386 --> 00:00:47.499
+Câu trả lời phụ thuộc cách đệm và thời điểm xả.
+
+00:00:47.719 --> 00:00:52.979
+Khi làm bài, vẽ ứng dụng và thư viện ở phía người dùng, rồi đặt lời gọi hệ thống ngay trên đường sang nhân.

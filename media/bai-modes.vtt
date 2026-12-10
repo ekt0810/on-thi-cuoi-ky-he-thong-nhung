@@ -1,0 +1,37 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.282
+Một bộ điều khiển phải phản hồi trong tám mili giây ở mỗi lần kích hoạt.
+
+00:00:03.502 --> 00:00:06.462
+Ba lần đo lần lượt mất ba, bốn và mười một mili giây.
+
+00:00:06.682 --> 00:00:09.016
+Vẽ mỗi lần thành một cột rồi đặt đường ngang ở tám.
+
+00:00:09.236 --> 00:00:11.976
+Cột cuối vượt qua đường hạn; hai cột đầu còn nằm bên dưới.
+
+00:00:12.446 --> 00:00:14.187
+Lấy trung bình cho kết quả sáu mili giây.
+
+00:00:14.407 --> 00:00:16.335
+Kết quả này mô tả các lần đo gộp lại.
+
+00:00:16.555 --> 00:00:18.354
+Đề lại yêu cầu mọi lần đều đúng hạn.
+
+00:00:18.574 --> 00:00:21.186
+Chỉ riêng lần mười một mili giây đã vi phạm ba mili giây.
+
+00:00:21.406 --> 00:00:24.471
+Trường hợp này đủ bác bỏ kết luận rằng hệ luôn đáp ứng hạn tám.
+
+00:00:24.941 --> 00:00:29.876
+Nếu đây là giao diện hiển thị và đôi lúc chậm một khung hình vẫn chấp nhận được, hậu quả của trễ hạn sẽ khác.
+
+00:00:30.096 --> 00:00:33.950
+Khi làm bài, viết rõ hạn cứng hay mềm, đại lượng được đo và điều kiện tải.
+
+00:00:34.170 --> 00:00:38.779
+Chia lát giúp các tác vụ có lượt chạy, nhưng chỉ riêng việc chia lượt chưa chứng minh bất kỳ hạn cứng nào.

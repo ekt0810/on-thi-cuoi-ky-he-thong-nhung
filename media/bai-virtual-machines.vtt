@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.620
+Hãy vẽ một bộ xử lý vật lý chỉ có một lõi.
+
+00:00:02.840 --> 00:00:05.708
+Với mô hình hệ điều hành đơn, một nhân quản lý phần cứng.
+
+00:00:05.928 --> 00:00:07.890
+Hai ứng dụng gọi dịch vụ qua cùng nhân.
+
+00:00:08.110 --> 00:00:11.651
+Nếu một ứng dụng tự thoát, nhân có thể tiếp tục phục vụ ứng dụng còn lại.
+
+00:00:11.871 --> 00:00:14.773
+Nếu chính nhân ngừng hoạt động, cả hai mất môi trường thực thi.
+
+00:00:15.243 --> 00:00:18.436
+Ở mô hình thứ hai, ta đặt lớp quản lý máy ảo trên phần cứng.
+
+00:00:18.656 --> 00:00:20.467
+Lớp này cấp tài nguyên cho từng máy khách.
+
+00:00:20.687 --> 00:00:22.789
+Mỗi máy khách có nhân riêng và ứng dụng riêng.
+
+00:00:23.009 --> 00:00:26.898
+Một lỗi chỉ nằm trong nhân khách A thường có thể khiến A dừng trong khi B vẫn chạy.
+
+00:00:27.118 --> 00:00:29.219
+Nếu mất nguồn cấp chung thì cả hai cùng dừng.
+
+00:00:29.439 --> 00:00:31.727
+Hãy chỉ tay vào lớp gây lỗi trước khi kết luận.
+
+00:00:32.197 --> 00:00:36.388
+Trong ví dụ tính tay, bộ xử lý chỉ có một lõi, mỗi khách một bộ xử lý ảo.
+
+00:00:36.608 --> 00:00:39.139
+Trong mười mili giây, khách A dùng bốn mili giây đầu.
+
+00:00:39.359 --> 00:00:42.226
+Khách B dùng ba mili giây, phần quản lý dùng một mili giây.
+
+00:00:42.446 --> 00:00:45.767
+Nếu không còn việc khác, bạn dự đoán bao nhiêu mili giây còn rỗi?
+
+00:00:48.087 --> 00:00:50.293
+Lấy mười trừ bốn, trừ ba, trừ một, còn hai.
+
+00:00:50.513 --> 00:00:54.611
+Tám trên mười mili giây có việc, nên mức bận của lõi là tám mươi phần trăm.
+
+00:00:55.081 --> 00:00:56.428
+Bây giờ nhìn riêng bộ nhớ.
+
+00:00:56.648 --> 00:01:01.698
+Giả sử bo có năm trăm mười hai mê bi bai, cấp tĩnh, không hoán đổi và không cấp vượt bộ nhớ thật.
+
+00:01:01.918 --> 00:01:03.485
+Phần quản lý dành sáu mươi tư.
+
+00:01:03.705 --> 00:01:05.400
+Mỗi khách nhận một trăm chín mươi hai.
+
+00:01:05.620 --> 00:01:07.466
+Cộng lại đã dùng bốn trăm bốn mươi tám.
+
+00:01:07.686 --> 00:01:08.592
+Còn sáu mươi tư.
+
+00:01:08.812 --> 00:01:11.796
+Nếu khách B cần thêm chín mươi sáu, sẽ thiếu ba mươi hai.
+
+00:01:12.016 --> 00:01:14.640
+Bạn có thể tính trường hợp này ngay cả khi lõi đang nhàn.
+
+00:01:15.110 --> 00:01:19.638
+Muốn biết có chạy song song thực sự ở cùng một thời điểm hay không, phải đếm tài nguyên thực thi vật lý.
+
+00:01:19.858 --> 00:01:23.190
+Muốn xét cô lập, tìm lớp bị lỗi và xem phần nào còn dùng chung.
+
+00:01:23.410 --> 00:01:27.589
+Muốn xét có cấp thêm bộ nhớ được hay không, lấy dung lượng vật lý trừ tổng phần đã dành.
+
+00:01:27.809 --> 00:01:30.015
+Ba kết luận cần ba loại chứng cứ khác nhau.

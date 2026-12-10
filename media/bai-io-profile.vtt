@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:11.989
+Gcc: P = 40%, U(đĩa) = 12, U(mạng) = 0.
+
+00:00:12.209 --> 00:00:17.875
+Emacs: P = 10%, U(đĩa) = 0,7, U(mạng) = 0.
+
+00:00:18.095 --> 00:00:26.547
+Netscape: P = 50%, U(đĩa) = 0,4, U(mạng) = 2,3.
+
+00:00:31.017 --> 00:00:36.996
+P: Netscape > Gcc > Emacs.
+
+00:00:37.216 --> 00:00:44.786
+Ở cột HDD, 12 là chỉ số tần suất theo U = 1/TBR.
+
+00:00:45.006 --> 00:00:54.189
+Mạng: chỉ Netscape có U khác 0 trong bảng này.
+
+00:00:54.659 --> 00:01:05.549
+Ví dụ tự soạn. Mẫu số của P là tổng thời gian CPU của các tác vụ đang xét.
+
+00:01:05.769 --> 00:01:10.657
+P(Gcc) = 40%.
+
+00:01:10.877 --> 00:01:17.460
+P(Emacs) = 10%, P(Netscape) = 50%. Tổng = 100%.
+
+00:01:17.930 --> 00:01:24.443
+Ví dụ tự soạn, tách khỏi các giá trị trên bảng PDF.
+
+00:01:24.663 --> 00:01:30.108
+Dùng U = 1/TBR và nhất quán đơn vị.
+
+00:01:30.328 --> 00:01:35.588
+TBR mới bằng một nửa TBR cũ.
+
+00:01:40.058 --> 00:01:46.153
+U₁ = 4 yêu cầu/s.
+
+00:01:46.373 --> 00:01:50.645
+U₂ = 8 yêu cầu/s.
+
+00:01:50.865 --> 00:01:59.468
+P là tỷ phần thời gian CPU. U của bài này là nghịch đảo khoảng giữa các yêu cầu.

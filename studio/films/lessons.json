@@ -1,0 +1,579 @@
+[
+  {
+    "id": "mach",
+    "title": "Mất Wi-Fi, vườn còn tự tưới?",
+    "source": "Chương I · trang 52–54",
+    "scenes": [
+      {
+        "title": "Hai việc của bộ điều khiển",
+        "kind": "flow",
+        "labels": [
+          "Đo độ ẩm",
+          "Quyết định tại bo",
+          "Đóng rơ-le"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Mạng vừa mất, nhưng đất vẫn khô. Nếu bạn thiết kế máy tưới, quyết định bật bơm nên nằm ở đâu?"
+          },
+          {
+            "show": 3,
+            "text": "Theo đường điều khiển trên sơ đồ. Cảm biến đưa tín hiệu tới bo. Chương trình trên bo xét ngưỡng rồi điều khiển rơ le."
+          }
+        ]
+      },
+      {
+        "title": "Lấy mẫu trước khi quyết định",
+        "kind": "bars",
+        "labels": [
+          "Mẫu 1",
+          "Mẫu 2",
+          "Mẫu 3"
+        ],
+        "values": [
+          1200,
+          1500,
+          1800
+        ],
+        "max": 2000,
+        "threshold": 1600,
+        "unit": "đếm ADC",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ta thử một ví dụ. Cảm biến xuất điện áp tương tự. Bộ chuyển đổi trên bo biến điện áp thành số đếm."
+          },
+          {
+            "show": 3,
+            "text": "Ba lần đo lần lượt là một nghìn hai trăm, một nghìn năm trăm và một nghìn tám trăm. Trong ví dụ này, số càng cao nghĩa là đất càng khô."
+          }
+        ]
+      },
+      {
+        "title": "Mẫu cuối hay trung bình?",
+        "kind": "math",
+        "labels": [
+          "(1.200 + 1.500 + 1.800) / 3",
+          "Giá trị trung bình = 1.500",
+          "1.500 < 1.600  →  Bơm tắt"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bơm có bật ngay sau mẫu cuối không? Hãy dừng một chút. Chương trình đang lấy trung bình của cả ba mẫu."
+          },
+          {
+            "show": 3,
+            "text": "Tổng chia ba bằng một nghìn năm trăm. Ngưỡng bật là một nghìn sáu trăm, nên lần này bơm vẫn tắt."
+          }
+        ]
+      },
+      {
+        "title": "Tưới tại chỗ, báo qua mạng",
+        "kind": "flow",
+        "labels": [
+          "Giá trị ≥ 1.600",
+          "GPIO bật",
+          "Rơ-le đóng",
+          "Bơm chạy"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Giờ cả ba mẫu đều bằng đúng ngưỡng. Theo quy tắc lớn hơn hoặc bằng, chân điều khiển chuyển sang mức bật."
+          },
+          {
+            "show": 4,
+            "text": "Mạch rơ le đóng nguồn cho bơm. Điện thoại nhận số đo qua một nhánh mạng riêng. Khi mất mạng, bo vẫn tự tưới được nếu phép so sánh nằm ngay trên bo."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "kernel",
+    "title": "Một dòng printf đi đâu?",
+    "source": "Chương II · trang 20–21",
+    "scenes": [
+      {
+        "title": "Từ mã C đến chữ trên màn hình",
+        "kind": "code",
+        "labels": [
+          "printf(\"Nhiet do: %d\", 28);",
+          "Thư viện C định dạng → Nhiet do: 28"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bạn vừa in nhiệt độ hai mươi tám độ. Ngay tại dòng lệnh in, bộ xử lý đã chuyển sang chạy mã của nhân chưa?"
+          },
+          {
+            "show": 2,
+            "text": "Hãy theo dõi chuỗi ký tự. Chương trình gọi hàm của thư viện C. Bước lấy số rồi định dạng thành chữ có thể thực hiện trong không gian người dùng."
+          }
+        ]
+      },
+      {
+        "title": "Tạm giữ trong bộ đệm",
+        "kind": "flow",
+        "labels": [
+          "Ứng dụng",
+          "Thư viện C",
+          "Bộ đệm"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Thư viện nhận mẫu định dạng và giá trị nhiệt độ. Nó chuẩn bị đúng những ký tự sẽ gửi ra ngoài."
+          },
+          {
+            "show": 3,
+            "text": "Các ký tự có thể được gom tạm trong bộ đệm. Vì thế, đếm số lần gọi hàm in chưa đủ để suy ra số lần nhân nhận yêu cầu ghi."
+          }
+        ]
+      },
+      {
+        "title": "Qua ranh giới đặc quyền",
+        "kind": "flow",
+        "labels": [
+          "User space",
+          "write(fd, …)",
+          "Kernel space",
+          "Thiết bị / tệp"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Khi cần đẩy dữ liệu ra, thư viện trên Linux có thể yêu cầu ghi bằng lời gọi hệ thống, có tên là write."
+          },
+          {
+            "show": 4,
+            "text": "Đây là ranh giới cần đánh dấu trên sơ đồ. Nhân kiểm tra mô tả tệp, xác định đích ghi, rồi chuyển yêu cầu tới thành phần xử lý tương ứng."
+          }
+        ]
+      },
+      {
+        "title": "Tự kiểm tra trên giấy",
+        "kind": "math",
+        "labels": [
+          "Hai lần printf",
+          "Có thể gom vào cùng bộ đệm",
+          "Số lần write phụ thuộc lúc xả đệm"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một câu tự kiểm tra. Chương trình gọi hàm in hai lần liên tiếp. Có bắt buộc thấy hai lời gọi ghi hệ thống không?"
+          },
+          {
+            "show": 3,
+            "text": "Câu trả lời phụ thuộc cách đệm và thời điểm xả. Khi làm bài, vẽ ứng dụng và thư viện ở phía người dùng, rồi đặt lời gọi hệ thống ngay trên đường sang nhân."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "energy",
+    "title": "Từ bốn lần đo đến tần suất I/O",
+    "source": "Chương III phần 1 · trang 20–25",
+    "scenes": [
+      {
+        "title": "Bốn khoảng cách giữa các yêu cầu",
+        "kind": "bars",
+        "labels": [
+          "Lần 1",
+          "Lần 2",
+          "Lần 3",
+          "Lần 4"
+        ],
+        "values": [
+          10,
+          6,
+          8,
+          4
+        ],
+        "max": 12,
+        "unit": "ms",
+        "cues": [
+          {
+            "show": 2,
+            "text": "Thiết bị lần lượt nhận yêu cầu cách nhau mười, sáu, tám và bốn mili giây."
+          },
+          {
+            "show": 4,
+            "text": "Đề hỏi tần suất cuối cùng sau khi làm trơn. Nếu lấy ngay nghịch đảo của bốn, bạn đã bỏ mất ảnh hưởng của các lần trước."
+          }
+        ]
+      },
+      {
+        "title": "Cập nhật lần thứ hai",
+        "kind": "math",
+        "labels": [
+          "TBR cũ = 10 ms   ·   Mẫu mới = 6 ms",
+          "TBR mới = 0,5 × 6 + 0,5 × 10",
+          "TBR mới = 8 ms"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ta dùng hệ số an pha bằng một nửa. Khởi tạo ước lượng bằng mười mili giây, tức mẫu đầu tiên."
+          },
+          {
+            "show": 3,
+            "text": "Khi quan sát sáu, lấy một nửa giá trị mới cộng một nửa ước lượng cũ. Ba cộng năm, ra tám mili giây."
+          }
+        ]
+      },
+      {
+        "title": "Cập nhật tới lần cuối",
+        "kind": "bars",
+        "labels": [
+          "Ước lượng 1",
+          "Ước lượng 2",
+          "Ước lượng 3",
+          "Ước lượng 4"
+        ],
+        "values": [
+          10,
+          8,
+          8,
+          6
+        ],
+        "max": 12,
+        "unit": "ms",
+        "cues": [
+          {
+            "show": 3,
+            "text": "Mẫu thứ ba bằng tám, đúng bằng ước lượng hiện tại, nên sau khi kết hợp ta vẫn có tám."
+          },
+          {
+            "show": 4,
+            "text": "Khi mẫu thứ tư bằng bốn, dự đoán kết quả trước khi xem cột cuối. Trung bình của bốn và tám là sáu mili giây."
+          }
+        ]
+      },
+      {
+        "title": "Đổi đơn vị trước khi lấy nghịch đảo",
+        "kind": "math",
+        "labels": [
+          "6 ms = 0,006 s",
+          "1 / 0,006 ≈ 166,7 yêu cầu/s",
+          "Cùng kết quả: 0,167 yêu cầu/ms"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Để báo cáo theo yêu cầu mỗi giây, đổi sáu mili giây thành không phẩy không không sáu giây."
+          },
+          {
+            "show": 3,
+            "text": "Lấy một chia cho thời gian đó, được khoảng một trăm sáu mươi sáu phẩy bảy yêu cầu mỗi giây. Đây là tần suất truy cập thiết bị. Khi ghi đáp số, hãy ghi cả đơn vị."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "arm",
+    "title": "Vì sao Hello chạy trên máy mà lỗi trên KIT?",
+    "source": "Lab Mini2440 · trang 5–7",
+    "scenes": [
+      {
+        "title": "Tệp chạy đúng ở đâu?",
+        "kind": "flow",
+        "labels": [
+          "Mã nguồn C",
+          "Máy Ubuntu",
+          "Bo ARM"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Bạn biên dịch chương trình chào trên máy tính, rồi chép sang bo. Trên máy thì chạy được, còn bo báo sai định dạng thực thi. Vì sao?"
+          },
+          {
+            "show": 3,
+            "text": "Mã nguồn C là văn bản. Tệp sau khi biên dịch chứa lệnh máy cho kiến trúc đích. Máy phát triển và bo có thể dùng hai kiến trúc khác nhau."
+          }
+        ]
+      },
+      {
+        "title": "Kiểm tra trước khi chép",
+        "kind": "code",
+        "labels": [
+          "$ file Hello",
+          "Ví dụ: ELF … x86-64",
+          "KIT Mini2440 dùng CPU ARM"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bước đầu trong bài thực hành là kiểm tra thuộc tính của tệp thực thi bằng lệnh trên màn hình."
+          },
+          {
+            "show": 3,
+            "text": "Nếu kết quả cho biết tệp dành cho kiến trúc của máy tính, bo dùng bộ xử lý ARM sẽ không chạy được mã đó. Đổi tên tệp cũng không làm thay đổi mã máy bên trong."
+          }
+        ]
+      },
+      {
+        "title": "Tạo tệp cho kiến trúc đích",
+        "kind": "code",
+        "labels": [
+          "$ arm-linux-gcc -o Hello Hello.c",
+          "$ file Hello",
+          "Đối chiếu kiến trúc ARM và ABI của KIT"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Vẫn ở trên máy Ubuntu, dùng trình biên dịch chéo trong bài lab. Tên sau tùy chọn trừ ô là tệp đầu ra."
+          },
+          {
+            "show": 3,
+            "text": "Kiểm tra tệp mới một lần nữa. Lần này cần đúng kiến trúc và tương thích với môi trường chạy trên bo. Máy tạo chương trình và máy thực thi giữ hai vai trò riêng."
+          }
+        ]
+      },
+      {
+        "title": "Đưa Hello xuống KIT",
+        "kind": "flow",
+        "labels": [
+          "Chuyển tệp",
+          "Quyền thực thi",
+          "./Hello"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Sau khi chuyển tệp sang bo theo bài lab, kiểm tra quyền thực thi. Nếu thiếu quyền thì bổ sung quyền chạy cho tệp."
+          },
+          {
+            "show": 3,
+            "text": "Cuối cùng chạy chương trình ngay trên bo. Khi gặp lỗi, hãy phân biệt sai kiến trúc với thiếu quyền. Hai lỗi có nguyên nhân khác nhau, nên thao tác sửa cũng khác nhau."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tick",
+    "title": "Đếm tick để bật và tắt LED",
+    "source": "Chương IV phần 1 · trang 25–33",
+    "scenes": [
+      {
+        "title": "Một tick kéo dài bao lâu?",
+        "kind": "math",
+        "labels": [
+          "Timer: 250 lần ngắt / giây",
+          "1 giây = 1.000 ms",
+          "1 tick = 1.000 / 250 = 4 ms"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bạn cần đèn sáng một giây rồi tắt hai giây. Nếu bộ định thời ngắt hai trăm năm mươi lần mỗi giây, bạn sẽ đợi bao nhiêu nhịp?"
+          },
+          {
+            "show": 3,
+            "text": "Mỗi giây có một nghìn mili giây. Chia cho hai trăm năm mươi, một nhịp ở cấu hình này kéo dài bốn mili giây."
+          }
+        ]
+      },
+      {
+        "title": "Tính hai khoảng riêng",
+        "kind": "bars",
+        "labels": [
+          "LED sáng",
+          "LED tắt"
+        ],
+        "values": [
+          250,
+          500
+        ],
+        "max": 600,
+        "unit": "tick",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Trong khoảng sáng, một nghìn mili giây chia cho bốn bằng hai trăm năm mươi nhịp."
+          },
+          {
+            "show": 2,
+            "text": "Trong khoảng tắt, hai nghìn mili giây chia cho bốn bằng năm trăm nhịp. Cột thứ hai phải dài gấp đôi cột thứ nhất."
+          }
+        ]
+      },
+      {
+        "title": "Theo dõi một chu kỳ",
+        "kind": "timeline",
+        "labels": [
+          "Sáng",
+          "Tắt"
+        ],
+        "values": [
+          250,
+          500
+        ],
+        "unit": "tick",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử đèn bắt đầu sáng ở nhịp không. Tại nhịp hai trăm năm mươi, nó chuyển sang tắt."
+          },
+          {
+            "show": 2,
+            "text": "Cộng tiếp năm trăm nhịp tắt, đèn trở lại trạng thái sáng ở nhịp bảy trăm năm mươi. Đó là một chu kỳ trọn vẹn."
+          }
+        ]
+      },
+      {
+        "title": "Khi đổi tần số",
+        "kind": "math",
+        "labels": [
+          "f = 1.000 Hz → 1 tick = 1 ms",
+          "250 tick × 1 ms = 250 ms",
+          "Muốn 1 s → chờ 1.000 tick"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đổi tần số thành một nghìn héc nhưng vẫn đợi hai trăm năm mươi nhịp. Đèn còn sáng một giây không?"
+          },
+          {
+            "show": 3,
+            "text": "Lúc này đèn chỉ sáng danh định hai trăm năm mươi mili giây. Muốn giữ một giây phải điều chỉnh số nhịp. Khi hết thời gian chờ, tác vụ sẵn sàng và còn phải được bộ lập lịch cấp bộ xử lý."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rm-edf",
+    "title": "Vượt cận RM có trễ hạn không?",
+    "source": "Scheduling in Real-Time Systems · PDF 60, 63",
+    "scenes": [
+      {
+        "title": "Đặt các lần phát hành lên cùng trục",
+        "kind": "math",
+        "labels": [
+          "T₁: C = 1, T = 4",
+          "T₂: C = 2, T = 6",
+          "T₃: C = 2, T = 8"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ta dùng bài hai chấm hai trong sách. Một bộ xử lý, các tác vụ độc lập, cho phép chiếm quyền, phát hành đồng thời ở mốc không. Hạn tương đối bằng chu kỳ."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ đầu chạy một đơn vị sau mỗi bốn đơn vị. Hai tác vụ còn lại cùng cần hai đơn vị, với chu kỳ lần lượt bằng sáu và tám. Bỏ qua chi phí chuyển ngữ cảnh."
+          }
+        ]
+      },
+      {
+        "title": "Đếm trong một chu kỳ lặp",
+        "kind": "bars",
+        "labels": [
+          "T₁: 6 × 1",
+          "T₂: 4 × 2",
+          "T₃: 3 × 2"
+        ],
+        "values": [
+          6,
+          8,
+          6
+        ],
+        "max": 10,
+        "unit": "đơn vị CPU",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bội chung nhỏ nhất của bốn, sáu và tám là hai mươi bốn. Trong cửa sổ đó, tác vụ đầu phát hành sáu lần, dùng tổng cộng sáu đơn vị xử lý."
+          },
+          {
+            "show": 3,
+            "text": "Tác vụ thứ hai dùng tám đơn vị và tác vụ thứ ba dùng sáu. Cộng lại được hai mươi đơn vị xử lý trên hai mươi bốn đơn vị thời gian."
+          }
+        ]
+      },
+      {
+        "title": "So với cận đủ",
+        "kind": "math",
+        "labels": [
+          "U = 20/24 ≈ 83,3%",
+          "Cận đủ RM cho 3 tác vụ ≈ 78,0%",
+          "Vượt cận đủ → cần kiểm tra tiếp"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Mức sử dụng xấp xỉ tám mươi ba phẩy ba phần trăm. Cận đủ của thuật toán ưu tiên theo chu kỳ, với ba tác vụ, là khoảng bảy mươi tám phần trăm."
+          },
+          {
+            "show": 3,
+            "text": "Liệu đã kết luận trễ hạn được chưa? Chưa. Vượt cận đủ chỉ cho biết phép thử nhanh chưa phân định được. Hãy dựng lịch cụ thể."
+          }
+        ]
+      },
+      {
+        "title": "Lần chạy đầu qua mốc 6",
+        "kind": "timeline",
+        "labels": [
+          "T₁",
+          "T₂",
+          "T₃",
+          "T₁",
+          "T₃"
+        ],
+        "values": [
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "unit": "t",
+        "palette": [
+          0,
+          1,
+          2,
+          0,
+          2
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Chu kỳ ngắn nhất nên tác vụ một chạy từ không tới một. Tiếp đó tác vụ hai chạy đến ba, rồi đến lượt tác vụ ba."
+          },
+          {
+            "show": 5,
+            "text": "Đến mốc bốn, tác vụ một lại được phát hành và chiếm quyền. Tại mốc năm, tác vụ ba tiếp tục thêm một đơn vị, hoàn tất ở mốc sáu trước hạn tám."
+          }
+        ]
+      },
+      {
+        "title": "Kết luận sau khi xét hết 24",
+        "kind": "math",
+        "labels": [
+          "CPU rỗi: [11,12), [15,16), [22,24)",
+          "Tổng rỗi = 1 + 1 + 2 = 4",
+          "Bài 2.2: RM và EDF đều kịp hạn"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Kéo dài lịch đủ hai mươi bốn đơn vị như đáp án trong sách, ta tìm được ba khoảng rỗi trên màn hình. Mọi công việc đều kịp hạn."
+          },
+          {
+            "show": 3,
+            "text": "Kiểm tra chéo bằng phép cộng. Bốn đơn vị rỗi cộng hai mươi đơn vị bận bằng đúng chu kỳ lặp. Với cùng mô hình và hạn bằng chu kỳ, tổng tải dưới một cũng thỏa điều kiện của thuật toán ưu tiên hạn tuyệt đối sớm nhất."
+          }
+        ]
+      }
+    ]
+  }
+]

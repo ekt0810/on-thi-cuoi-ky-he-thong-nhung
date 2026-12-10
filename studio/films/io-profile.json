@@ -1,0 +1,245 @@
+[
+  {
+    "id": "io-profile",
+    "title": "Ứng dụng chiếm CPU nhiều nhất có đọc đĩa nhiều nhất?",
+    "series": "ĐỌC BẢNG SỐ LIỆU",
+    "source": "Chương III phần 1 · PDF 27–32",
+    "question": "Đọc cùng một hàng, rồi chọn đúng cột theo câu hỏi.",
+    "cover_scene": 0,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Đọc bảng cấu hình sử dụng tài nguyên",
+        "headers": [
+          "Ứng dụng",
+          "P · phần CPU",
+          "U · đĩa / mạng"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Gcc",
+              "40%",
+              "12 / 0"
+            ]
+          ],
+          [
+            2,
+            [
+              "Emacs",
+              "10%",
+              "0,7 / 0"
+            ]
+          ],
+          [
+            3,
+            [
+              "Netscape",
+              "50%",
+              "0,4 / 2,3"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đề cho ba ứng dụng cùng chạy. Trên mỗi dòng có phần thời gian xử lý, rồi hai con số mô tả tần suất truy cập ổ đĩa và card mạng. Đọc thử hàng đầu. Trình biên dịch chiếm bốn mươi phần trăm thời gian xử lý, và có chỉ số đĩa mười hai.",
+            "caption": "Gcc: P = 40%, U(đĩa) = 12, U(mạng) = 0."
+          },
+          {
+            "show": 2,
+            "text": "Trình soạn thảo ở hàng giữa có phần xử lý mười phần trăm, chỉ số đĩa không phẩy bảy, chỉ số mạng bằng không.",
+            "caption": "Emacs: P = 10%, U(đĩa) = 0,7, U(mạng) = 0."
+          },
+          {
+            "show": 3,
+            "text": "Trình duyệt ở hàng cuối có phần xử lý năm mươi phần trăm. Trước khi nghe đáp án, tự chỉ ra ứng dụng đứng đầu về bộ xử lý và ứng dụng đứng đầu về ổ đĩa.",
+            "caption": "Netscape: P = 50%, U(đĩa) = 0,4, U(mạng) = 2,3.",
+            "pause": 4
+          }
+        ],
+        "prompt": "Ứng dụng nào dẫn ở cột CPU? Ứng dụng nào dẫn ở cột đĩa?"
+      },
+      {
+        "kind": "ledger",
+        "title": "Đọc dọc từng cột để xếp hạng",
+        "headers": [
+          "Câu hỏi",
+          "Giá trị lớn nhất",
+          "Ứng dụng"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Dùng phần CPU lớn nhất?",
+              "50%",
+              "Netscape"
+            ]
+          ],
+          [
+            2,
+            [
+              "Gửi yêu cầu đĩa dày nhất?",
+              "12",
+              "Gcc"
+            ]
+          ],
+          [
+            3,
+            [
+              "Có truy cập mạng ở bảng?",
+              "2,3",
+              "Netscape"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đầu tiên, chỉ so các tỷ lệ trong cột bộ xử lý. Năm mươi lớn hơn bốn mươi và mười, nên trình duyệt đứng đầu.",
+            "caption": "P: Netscape > Gcc > Emacs."
+          },
+          {
+            "show": 2,
+            "text": "Tiếp theo chỉ so cột đĩa, với cùng cách đo. Mười hai lớn nhất, nên trình biên dịch gửi yêu cầu đĩa dày nhất. Con số đó không mang nghĩa mười hai phần trăm.",
+            "caption": "Ở cột HDD, 12 là chỉ số tần suất theo U = 1/TBR."
+          },
+          {
+            "show": 3,
+            "text": "Cuối cùng, trong cột mạng chỉ trình duyệt có giá trị khác không. Bảng là một hồ sơ quan sát. Muốn biết thiết bị có thật sự quá tải, còn phải biết thời gian phục vụ hoặc dung lượng mà mỗi yêu cầu chiếm.",
+            "caption": "Mạng: chỉ Netscape có U khác 0 trong bảng này."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Tự dựng lại cột P từ đồng hồ CPU",
+        "rows": [
+          [
+            "Ví dụ mới",
+            "80 ms + 20 ms + 100 ms = 200 ms"
+          ],
+          [
+            "Gcc",
+            "80/200 = 40%"
+          ],
+          [
+            "Emacs / Netscape",
+            "20/200 = 10% · 100/200 = 50%"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hãy tạo một ví dụ khớp bảng. Trong cửa sổ quan sát, đồng hồ xử lý của ba ứng dụng lần lượt tăng tám mươi, hai mươi và một trăm mili giây. Ta chỉ xét tổng thời gian xử lý của ba ứng dụng như công thức trong slide.",
+            "caption": "Ví dụ tự soạn. Mẫu số của P là tổng thời gian CPU của các tác vụ đang xét."
+          },
+          {
+            "show": 2,
+            "text": "Lấy tám mươi chia hai trăm rồi nhân một trăm phần trăm, được bốn mươi phần trăm cho trình biên dịch.",
+            "caption": "P(Gcc) = 40%."
+          },
+          {
+            "show": 3,
+            "text": "Làm tương tự với hai hàng còn lại, được mười và năm mươi phần trăm. Cộng cả ba bằng một trăm phần trăm. Tỷ phần này phụ thuộc cửa sổ đo.",
+            "caption": "P(Emacs) = 10%, P(Netscape) = 50%. Tổng = 100%."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Đổi khoảng giữa hai yêu cầu thành tần suất",
+        "rows": [
+          [
+            "Ví dụ mới",
+            "TBR = 250 ms = 0,25 s"
+          ],
+          [
+            "Tự tính",
+            "1 / 0,25 = ? yêu cầu/s"
+          ],
+          [
+            "Khi TBR giảm một nửa",
+            "Tần suất thay đổi thế nào?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giờ xét một thiết bị khác, với khoảng giữa các yêu cầu ước lượng là hai trăm năm mươi mili giây. Đề lần này yêu cầu kết quả trên giây.",
+            "caption": "Ví dụ tự soạn, tách khỏi các giá trị trên bảng PDF."
+          },
+          {
+            "show": 2,
+            "text": "Đổi hai trăm năm mươi mili giây thành không phẩy hai lăm giây rồi mới lấy nghịch đảo. Hãy viết cả giá trị lẫn đơn vị.",
+            "caption": "Dùng U = 1/TBR và nhất quán đơn vị."
+          },
+          {
+            "show": 3,
+            "text": "Nếu khoảng giữa hai yêu cầu giảm còn một trăm hai mươi lăm mili giây, tần suất mới lớn hay nhỏ hơn trước?",
+            "caption": "TBR mới bằng một nửa TBR cũ.",
+            "pause": 4
+          }
+        ],
+        "prompt": "TBR = 250 ms rồi 125 ms. Hai tần suất bằng bao nhiêu?"
+      },
+      {
+        "kind": "ledger",
+        "title": "Kiểm tra đơn vị trước khi kết luận",
+        "headers": [
+          "TBR",
+          "Phép tính theo giây",
+          "Tần suất"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "250 ms",
+              "1 / 0,25",
+              "4 yêu cầu/s"
+            ]
+          ],
+          [
+            2,
+            [
+              "125 ms",
+              "1 / 0,125",
+              "8 yêu cầu/s"
+            ]
+          ],
+          [
+            3,
+            [
+              "TBR giảm 2 lần",
+              "Nghịch đảo tăng 2 lần",
+              "Tần suất gấp đôi"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đáp án đầu là bốn yêu cầu mỗi giây. Nếu bạn tính một chia hai trăm năm mươi mà chưa đổi đơn vị, kết quả là trên mili giây.",
+            "caption": "U₁ = 4 yêu cầu/s."
+          },
+          {
+            "show": 2,
+            "text": "Đáp án sau là tám yêu cầu mỗi giây. Tần suất tăng gấp đôi khi khoảng cách giảm một nửa.",
+            "caption": "U₂ = 8 yêu cầu/s."
+          },
+          {
+            "show": 3,
+            "text": "Trong bài thi, viết cạnh mỗi cột câu hỏi nó trả lời. Phần thời gian xử lý trả lời ai đã dùng bộ xử lý trong cửa sổ. Tần suất trả lời thiết bị được hỏi thường xuyên đến đâu.",
+            "caption": "P là tỷ phần thời gian CPU. U của bài này là nghịch đảo khoảng giữa các yêu cầu."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

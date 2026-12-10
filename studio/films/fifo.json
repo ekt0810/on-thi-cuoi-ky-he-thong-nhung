@@ -1,0 +1,250 @@
+[
+  {
+    "id": "fifo-burst",
+    "title": "Ba lần gửi, vì sao chỉ đọc được hai mẫu?",
+    "series": "TRUYỀN THÔNG ĐIỆP",
+    "source": "Chương IV phần 1 · PDF 55–58 · Ví dụ tự soạn",
+    "question": "Tự lần từng thao tác trên hàng đợi chỉ có hai ô.",
+    "cover_scene": 1,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Ghi quy tắc trước khi vẽ hàng đợi",
+        "headers": [
+          "Quy tắc",
+          "Dữ kiện",
+          "Hệ quả"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "Dung lượng",
+              "2 phần tử",
+              "Ban đầu rỗng"
+            ]
+          ],
+          [
+            2,
+            [
+              "Thứ tự",
+              "Vào trước, ra trước",
+              "Đọc ở đầu hàng"
+            ]
+          ],
+          [
+            3,
+            [
+              "Khi đầy",
+              "Gửi không chờ",
+              "Từ chối mẫu mới"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một tác vụ đo nhiệt độ, tác vụ kia ghi nhật ký. Giữa chúng có hàng đợi đúng hai ô. Lúc bắt đầu, cả hai ô trống. Mỗi lần gửi sao chép một số đo nguyên.",
+            "caption": "Producer gửi số đo. Consumer ghi nhật ký. Hàng đợi có hai ô."
+          },
+          {
+            "show": 2,
+            "text": "Tưởng tượng xếp phiếu trên bàn. Phiếu vào trước được lấy trước. Việc đọc lấy hẳn phiếu đó ra, nên một chỗ sẽ trống sau mỗi lần đọc thành công.",
+            "caption": "FIFO: lấy phần tử cũ nhất và giải phóng một ô."
+          },
+          {
+            "show": 3,
+            "text": "Bài này chọn gửi không chờ. Nếu đầy, lần gửi trả về thất bại. Bên gửi ghi nhận một mẫu mất và không gửi lại.",
+            "caption": "Đầy → từ chối mẫu mới. Không ghi đè, không thử lại."
+          }
+        ]
+      },
+      {
+        "kind": "fifo",
+        "title": "Điền hai ô theo thứ tự tới",
+        "states": [
+          [
+            "t = 0 · khởi tạo",
+            [
+              null,
+              null
+            ],
+            "Sẵn sàng"
+          ],
+          [
+            "t = 1 · gửi 23",
+            [
+              23,
+              null
+            ],
+            "Đã nhận 23"
+          ],
+          [
+            "t = 2 · gửi 25",
+            [
+              23,
+              25
+            ],
+            "Đã nhận 25"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ta đánh số các sự kiện theo thời gian để tránh đảo thứ tự. Ở mốc không, người ghi chưa có dữ liệu để lấy.",
+            "caption": "t = 0. Hàng đợi rỗng."
+          },
+          {
+            "show": 2,
+            "text": "Mốc một, mẫu hai mươi ba được sao chép vào ô đầu hàng. Vì chưa có lần đọc nào, nó vẫn nằm đó khi mẫu tiếp theo đến.",
+            "caption": "t = 1. Gửi 23 thành công."
+          },
+          {
+            "show": 3,
+            "text": "Mốc hai, nhận thêm hai mươi lăm. Bây giờ mẫu nào sẽ được đọc trước? Và nếu mẫu hai mươi bốn đến ngay bây giờ thì chuyện gì xảy ra?",
+            "caption": "t = 2. Hàng đợi chứa [23, 25]. Hãy dự đoán lần gửi kế.",
+            "pause": 4
+          }
+        ],
+        "prompt": "Gửi 24 khi hai ô đang chứa [23, 25] thì sao?"
+      },
+      {
+        "kind": "fifo",
+        "title": "Gặp hàng đợi đầy, sau đó đọc hai lần",
+        "states": [
+          [
+            "t = 3 · gửi 24",
+            [
+              23,
+              25
+            ],
+            "Từ chối 24"
+          ],
+          [
+            "t = 4 · đọc",
+            [
+              25,
+              null
+            ],
+            "Trả về 23"
+          ],
+          [
+            "t = 6 · đọc",
+            [
+              null,
+              null
+            ],
+            "Trả về 25"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Mốc ba, cả hai ô vẫn đang bận. Lần gửi hai mươi bốn thất bại. Hai số cũ không đổi và số mẫu mất tăng lên một.",
+            "caption": "t = 3. Gửi thất bại. [23, 25] được giữ nguyên."
+          },
+          {
+            "show": 2,
+            "text": "Mốc bốn, người ghi lấy số hai mươi ba. Số hai mươi lăm trở thành đầu hàng. Hình biểu diễn thứ tự lô gích. Không cần giả sử bộ nhớ vật lý đã di chuyển.",
+            "caption": "t = 4. Đọc được 23. Phần còn lại là [25]."
+          },
+          {
+            "show": 3,
+            "text": "Lần đọc ở mốc sáu trả về hai mươi lăm. Nhật ký chứa hai mẫu theo đúng thứ tự mà hàng đợi đã chấp nhận.",
+            "caption": "t = 6. Đọc được 25. Hàng đợi rỗng."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Đổi cơ chế, đổi thông tin giữ lại",
+        "headers": [
+          "Cơ chế",
+          "Sau ba lần gửi / báo",
+          "Người đọc biết gì?"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "FIFO hai ô",
+              "[23, 25]",
+              "Hai giá trị theo thứ tự"
+            ]
+          ],
+          [
+            2,
+            [
+              "Ô ghi giá trị mới nhất",
+              "24",
+              "Giá trị mới nhất"
+            ]
+          ],
+          [
+            3,
+            [
+              "Semaphore nhị phân",
+              "Đang có tín hiệu",
+              "Có việc cần xử lý"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử người đọc vẫn tới sau cả ba lần gửi. Nếu nhiệm vụ là ghi nhật ký, hàng đợi hai ô đã làm mất một mẫu do thiếu chỗ.",
+            "caption": "FIFO hai ô với chính sách đã cho giữ 23 và 25."
+          },
+          {
+            "show": 2,
+            "text": "Nếu bài toán chỉ cần nhiệt độ mới nhất, một ô ghi đè có thể phù hợp. Sau ba lần ghi, giá trị còn lại là hai mươi bốn.",
+            "caption": "Một ô ghi đè giữ 24."
+          },
+          {
+            "show": 3,
+            "text": "Còn tín hiệu nhị phân chỉ báo có việc. Khi chưa ai lấy, báo nhiều lần vẫn chỉ để lại một tín hiệu chờ. Bản thân tín hiệu không mang số đo, cũng không đếm đủ ba lần gửi.",
+            "caption": "Semaphore nhị phân không lưu dãy số đo. Giá trị phải được lưu ở nơi khác."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Nhận ra dữ liệu đã mất ở đâu",
+        "rows": [
+          [
+            "Kiểm đếm",
+            "3 lần thử = 2 thành công + 1 thất bại"
+          ],
+          [
+            "Nhật ký",
+            "[23, 25] · số mẫu mất = 1"
+          ],
+          [
+            "Đổi điều kiện",
+            "3 ô trống ban đầu → nhận đủ 3 mẫu"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Kiểm lại bằng hai phép tính. Trước hết, số lần thử gửi bằng số lần thành công cộng số lần thất bại.",
+            "caption": "Kiểm 1. Thành công + thất bại = số lần thử."
+          },
+          {
+            "show": 2,
+            "text": "Tiếp theo lấy số lần gửi thành công trừ số lần đọc thành công. Hai trừ hai bằng không, khớp với hàng đợi rỗng ở cuối hình.",
+            "caption": "Kiểm 2. Tồn cuối = tồn đầu + gửi thành công − đọc thành công."
+          },
+          {
+            "show": 3,
+            "text": "Nếu tăng dung lượng lên ba ô, cả ba mẫu đều lọt vào trước lần đọc đầu. Sau hai lần đọc, số hai mươi bốn vẫn nằm trong hàng. Bạn có thể dùng ngay phép kiểm thứ hai để xác nhận.",
+            "caption": "Dung lượng 3: sau hai lần đọc, còn [24]."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

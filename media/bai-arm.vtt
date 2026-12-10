@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.177
+Bạn biên dịch chương trình chào trên máy tính, rồi chép sang bo.
+
+00:00:03.397 --> 00:00:06.230
+Trên máy thì chạy được, còn bo báo sai định dạng thực thi.
+
+00:00:06.450 --> 00:00:06.915
+Vì sao?
+
+00:00:07.685 --> 00:00:09.020
+Mã nguồn C là văn bản.
+
+00:00:09.240 --> 00:00:11.655
+Tệp sau khi biên dịch chứa lệnh máy cho kiến trúc đích.
+
+00:00:11.875 --> 00:00:14.417
+Máy phát triển và bo có thể dùng hai kiến trúc khác nhau.
+
+00:00:14.887 --> 00:00:18.718
+Bước đầu trong bài thực hành là kiểm tra thuộc tính của tệp thực thi bằng lệnh trên màn hình.
+
+00:00:18.938 --> 00:00:24.256
+Nếu kết quả cho biết tệp dành cho kiến trúc của máy tính, bo dùng bộ xử lý ARM sẽ không chạy được mã đó.
+
+00:00:24.476 --> 00:00:27.042
+Đổi tên tệp cũng không làm thay đổi mã máy bên trong.
+
+00:00:27.512 --> 00:00:30.681
+Vẫn ở trên máy Ubuntu, dùng trình biên dịch chéo trong bài lab.
+
+00:00:30.901 --> 00:00:33.072
+Tên sau tùy chọn trừ ô là tệp đầu ra.
+
+00:00:33.292 --> 00:00:34.674
+Kiểm tra tệp mới một lần nữa.
+
+00:00:34.894 --> 00:00:38.063
+Lần này cần đúng kiến trúc và tương thích với môi trường chạy trên bo.
+
+00:00:38.283 --> 00:00:40.884
+Máy tạo chương trình và máy thực thi giữ hai vai trò riêng.
+
+00:00:41.354 --> 00:00:44.674
+Sau khi chuyển tệp sang bo theo bài lab, kiểm tra quyền thực thi.
+
+00:00:44.894 --> 00:00:47.065
+Nếu thiếu quyền thì bổ sung quyền chạy cho tệp.
+
+00:00:47.285 --> 00:00:48.899
+Cuối cùng chạy chương trình ngay trên bo.
+
+00:00:49.119 --> 00:00:51.650
+Khi gặp lỗi, hãy phân biệt sai kiến trúc với thiếu quyền.
+
+00:00:51.870 --> 00:00:55.005
+Hai lỗi có nguyên nhân khác nhau, nên thao tác sửa cũng khác nhau.

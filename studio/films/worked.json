@@ -1,0 +1,501 @@
+[
+  {
+    "id": "deadline-3",
+    "title": "Bài 2.1 · Tác vụ nào trễ ở mốc 3?",
+    "source": "Scheduling · Bài 2.1 · PDF 60, 62",
+    "scenes": [
+      {
+        "kind": "table",
+        "title": "Đọc đúng ba đại lượng",
+        "labels": [
+          "Tác vụ",
+          "C  /  D  /  T",
+          "Hạn đầu"
+        ],
+        "rows": [
+          [
+            "τ₁",
+            "1  /  3  /  3",
+            "3"
+          ],
+          [
+            "τ₂",
+            "1  /  4  /  4",
+            "4"
+          ],
+          [
+            "τ₃",
+            "2  /  3  /  6",
+            "3"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lấy một tờ giấy và kẻ trục từ không đến mười hai. Ta có một lõi, các công việc độc lập, cùng phát hành lần đầu ở mốc không. Cho phép ngắt và bỏ qua chi phí chuyển ngữ cảnh."
+          },
+          {
+            "show": 3,
+            "text": "Trong mỗi hàng, số thứ nhất là lượng xử lý, số thứ hai là hạn tương đối, số cuối là chu kỳ. Tác vụ ba cần hai đơn vị. Nó phải xong ở mốc ba, dù tới mốc sáu mới phát hành lần kế."
+          }
+        ]
+      },
+      {
+        "kind": "math",
+        "title": "Một đơn vị rỗi trong cả chu kỳ",
+        "labels": [
+          "H = BCNN(3, 4, 6) = 12",
+          "Nhu cầu = 4 × 1 + 3 × 1 + 2 × 2 = 11",
+          "U = 11/12 ≈ 91,7%"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Chu kỳ chung nhỏ nhất là mười hai. Trong mười hai đơn vị đó, tác vụ một đến bốn lần, tác vụ hai đến ba lần và tác vụ ba đến hai lần."
+          },
+          {
+            "show": 3,
+            "text": "Cộng nhu cầu được mười một. Bộ xử lý còn một đơn vị rỗi. Theo bạn, chừng đó có bảo đảm tác vụ ba kịp hạn ở mốc ba không? Hãy ghi dự đoán trước khi xem tiếp.",
+            "pause": 2.6
+          }
+        ]
+      },
+      {
+        "kind": "timeline",
+        "title": "RM · nhìn lịch ngay trước mốc 3",
+        "deadlines": [[3, "Hạn đầu của τ₃"]],
+        "labels": [
+          "τ₁",
+          "τ₂",
+          "τ₃"
+        ],
+        "values": [
+          1,
+          1,
+          1
+        ],
+        "palette": [
+          0,
+          1,
+          2
+        ],
+        "unit": "Đơn vị thời gian  ·  d₃,₁ = 3",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Với ưu tiên cố định theo chu kỳ, tác vụ một có chu kỳ ngắn nhất nên chạy đầu tiên."
+          },
+          {
+            "show": 2,
+            "text": "Tại mốc một, tác vụ hai và ba đều sẵn sàng. Chu kỳ bốn ngắn hơn sáu, nên tác vụ hai giành lượt thứ hai."
+          },
+          {
+            "show": 3,
+            "text": "Từ hai tới ba, tác vụ ba mới làm được một đơn vị. Đặt bút đúng mốc ba rồi lấy hai trừ một. Còn một đơn vị công việc ngay lúc hết hạn. Chỉ riêng lần trễ này đã đủ bác bỏ lịch này."
+          }
+        ]
+      },
+      {
+        "kind": "timeline",
+        "title": "EDF · cùng đề, đổi quy tắc chọn",
+        "deadlines": [[3, "Hạn đầu của τ₃"]],
+        "labels": [
+          "τ₁",
+          "τ₃",
+          "τ₂"
+        ],
+        "values": [
+          1,
+          2,
+          1
+        ],
+        "palette": [
+          0,
+          2,
+          1
+        ],
+        "unit": "Đơn vị thời gian  ·  kết thúc đúng mốc hạn vẫn đạt",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bây giờ chọn theo hạn tuyệt đối gần nhất. Ban đầu, tác vụ một và ba cùng hạn ba. Khi hòa, ví dụ này chọn tác vụ có chỉ số nhỏ hơn."
+          },
+          {
+            "show": 2,
+            "text": "Đến mốc một, hãy so hai con số còn lại. Ba đến trước bốn. Vì vậy tác vụ ba chạy liền hai đơn vị và kết thúc đúng mốc ba."
+          },
+          {
+            "show": 3,
+            "text": "Tại mốc ba, lượt mới của tác vụ một có hạn sáu. Công việc cũ của tác vụ hai có hạn bốn, nên nó chạy trước và kết thúc đúng mốc bốn."
+          }
+        ]
+      },
+      {
+        "kind": "timeline",
+        "title": "Kiểm tra đủ một chu kỳ EDF",
+        "deadlines": [[3, "d₃,₁ = 3"], [9, "d₃,₂ = 9"]],
+        "labels": [
+          "τ₁",
+          "τ₃",
+          "τ₂",
+          "τ₁",
+          "τ₂",
+          "τ₁",
+          "τ₃",
+          "τ₁",
+          "τ₂",
+          "Rỗi"
+        ],
+        "values": [
+          1,
+          2,
+          1,
+          1,
+          1,
+          1,
+          2,
+          1,
+          1,
+          1
+        ],
+        "palette": [
+          0,
+          2,
+          1,
+          0,
+          1,
+          0,
+          2,
+          0,
+          1,
+          3
+        ],
+        "unit": "Cùng r = 0 ban đầu  ·  phát hành lặp  ·  H = 12",
+        "cues": [
+          {
+            "show": 3,
+            "text": "Hãy giữ lại bốn đơn vị đầu tiên trên giấy."
+          },
+          {
+            "show": 7,
+            "text": "Từ bốn tới sáu, lần lượt chọn tác vụ một rồi hai. Tại sáu, tác vụ một và ba đều có hạn chín. Chọn một trước, rồi cho ba chạy hai đơn vị đến chín."
+          },
+          {
+            "show": 10,
+            "text": "Từ chín tới mười một, hai công việc còn lại cùng hạn mười hai lần lượt hoàn thành. Bộ xử lý rỗi một đơn vị trước khi chu kỳ mới bắt đầu. Hãy so với phép tính tải ở đầu bài."
+          }
+        ]
+      },
+      {
+        "kind": "math",
+        "title": "Ba dòng nên có trong lời giải",
+        "labels": [
+          "d = r + D  ·  hạn của lần phát hành đang xét",
+          "Ở t = 3, RM còn 1  ·  EDF còn 0 ở τ₃",
+          "D₃ < T₃  ⇒  kiểm tra hạn trong chu kỳ"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Khi trình bày, viết hạn tuyệt đối bằng thời điểm phát hành cộng hạn tương đối."
+          },
+          {
+            "show": 3,
+            "text": "Sau đó ghi công việc còn lại ngay tại hạn. Ở mốc ba, hai lịch cho hai kết quả khác nhau. Bài có hạn ngắn hơn chu kỳ, nên chỉ nhìn phần trăm sử dụng bộ xử lý chưa đủ để kết luận."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "power-sleep",
+    "title": "Nên cho thiết bị ngủ bao lâu?",
+    "source": "Chương III phần 1 · PDF 33–35 · Ví dụ tính tự soạn",
+    "scenes": [
+      {
+        "kind": "table",
+        "title": "Một khoảng rỗi, hai lựa chọn",
+        "labels": [
+          "Đại lượng",
+          "Giá trị ví dụ",
+          "Ý nghĩa"
+        ],
+        "rows": [
+          [
+            "Giữ sẵn sàng",
+            "120 mW",
+            "Pᵢ"
+          ],
+          [
+            "Ngủ",
+            "20 mW",
+            "Pₛ"
+          ],
+          [
+            "Chuyển trạng thái",
+            "8 mJ",
+            "Chi phí tăng thêm"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử cảm biến vừa trả kết quả và lần đọc tiếp theo đến sau một trăm mili giây. Giữ thiết bị sẵn sàng tiêu thụ một trăm hai mươi mili oát."
+          },
+          {
+            "show": 3,
+            "text": "Nếu ngủ, công suất chỉ còn hai mươi mili oát. Nhưng tắt rồi bật lại tốn thêm tám mili jun. Đây là một bộ số liệu luyện tính, chi phí chuyển trạng thái đã được gộp vào con số tám."
+          }
+        ]
+      },
+      {
+        "kind": "math",
+        "title": "Tìm thời gian hòa vốn",
+        "labels": [
+          "ΔP = 120 − 20 = 100 mW",
+          "t* = 8 mJ / 100 mW = 0,08 s",
+          "t* = 80 ms"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Mỗi giây ngủ tiết kiệm một trăm mili jun so với giữ thiết bị sẵn sàng. Để bù chi phí ban đầu tám mili jun, cần bao lâu? Hãy thử tự đổi ra mili giây.",
+            "pause": 2.4
+          },
+          {
+            "show": 3,
+            "text": "Mili jun chia mili oát cho kết quả tính bằng giây. Tám chia một trăm bằng không phẩy không tám giây, tức tám mươi mili giây. Ở đúng điểm này, hai phương án tiêu thụ bằng nhau."
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "title": "Đặt dự báo vào hai phía ngưỡng",
+        "labels": [
+          "Thời gian rỗi",
+          "Giữ sẵn sàng",
+          "Ngủ và thức"
+        ],
+        "rows": [
+          [
+            "50 ms",
+            "6 mJ",
+            "9 mJ"
+          ],
+          [
+            "80 ms",
+            "9,6 mJ",
+            "9,6 mJ"
+          ],
+          [
+            "100 ms",
+            "12 mJ",
+            "10 mJ"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu chỉ rỗi năm mươi mili giây, phương án giữ sẵn sàng tốn sáu mili jun. Phương án ngủ tốn một cộng tám bằng chín. Thiết bị nên giữ sẵn sàng."
+          },
+          {
+            "show": 3,
+            "text": "Nếu rỗi một trăm mili giây, hãy so mười hai với mười. Phương án ngủ tiết kiệm hai mili jun. Cả hai phép tính đều dùng cùng công thức và cùng chi phí chuyển trạng thái."
+          }
+        ]
+      },
+      {
+        "kind": "timeline",
+        "title": "Kiểm tra thêm độ trễ đánh thức",
+        "deadlines": [[10, "Hạn phản hồi"]],
+        "labels": [
+          "Thức dậy",
+          "Đo"
+        ],
+        "values": [
+          8,
+          4
+        ],
+        "palette": [
+          1,
+          0
+        ],
+        "unit": "Mốc 0 là lúc yêu cầu tới  ·  hạn trả kết quả = 10 ms",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử cảm biến chỉ được đánh thức khi yêu cầu tới. Nó cần tám mili giây để sẵn sàng, rồi cần bốn mili giây để đo."
+          },
+          {
+            "show": 2,
+            "text": "Nếu hạn phản hồi là mười mili giây kể từ lúc yêu cầu tới, phép cộng cho mười hai. Trễ hai mili giây, dù phép tính năng lượng trước đó có lợi."
+          }
+        ]
+      },
+      {
+        "kind": "flow",
+        "title": "Ra quyết định trong bài thi",
+        "labels": [
+          "Dự báo rỗi",
+          "So năng lượng",
+          "So thời hạn",
+          "Chọn trạng thái"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Khi gặp đề cho điểm hòa vốn, trước tiên kiểm tra khoảng nhàn rỗi dự kiến có đủ dài để bù chi phí hay không."
+          },
+          {
+            "show": 4,
+            "text": "Rồi hỏi thời điểm yêu cầu có dự đoán được để đánh thức sớm hay thiết bị phải chờ yêu cầu mới thức. Dưới giả thiết vừa tính, bạn phải giữ sẵn sàng nếu hạn mười mili giây là bắt buộc."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "rootfs-lab",
+    "title": "Kernel đã chạy, vì sao chưa có shell?",
+    "source": "Chương III phần 2 · PDF 19–25 · Tình huống tự soạn",
+    "scenes": [
+      {
+        "kind": "code",
+        "title": "Hai dòng cho biết máy đã đi tới đâu",
+        "labels": [
+          "VFS: Mounted root ...",
+          "Failed to execute /sbin/init ...",
+          "Boot arguments: init=/sbin/init"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử màn hình nối tiếp đã hiện thông báo nhân gắn được hệ thống tệp gốc. Sau đó máy dừng trước khi bạn thấy dấu nhắc lệnh."
+          },
+          {
+            "show": 3,
+            "text": "Hai dòng lỗi và tham số trên bảng là trích đoạn minh họa đã rút gọn. Hãy đặt ngón tay ở ranh giới nơi nhân bàn giao cho chương trình đầu tiên ở không gian người dùng. Bước nào đã thành công?",
+            "pause": 2.4
+          }
+        ]
+      },
+      {
+        "kind": "flow",
+        "title": "Ba mốc trong chuỗi khởi động",
+        "labels": [
+          "Nạp kernel",
+          "Gắn rootfs",
+          "Chạy init",
+          "Mở dịch vụ / shell"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Bộ nạp đã đưa nhân vào chạy. Nhân tìm được phân vùng gốc rồi gắn nó, nên thông báo đầu tiên đã xuất hiện."
+          },
+          {
+            "show": 4,
+            "text": "Tiếp theo nhân phải thực thi chương trình khởi tạo. Chương trình này thường trở thành tiến trình số một. Cấu hình của nó mới quyết định chạy dịch vụ nào và có mở bảng điều khiển cho người dùng hay không."
+          }
+        ]
+      },
+      {
+        "kind": "code",
+        "title": "Lần theo đúng đường dẫn trong rootfs",
+        "labels": [
+          "$ ls -l rootfs/sbin/init",
+          "rootfs/sbin/init -> ../bin/busybox",
+          "$ ls -l rootfs/bin/busybox"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Làm việc trên máy phát triển, giả sử thư mục chứa bản hệ thống tệp mang tên rút ép ét. Dòng lệnh đầu tiên liệt kê liên kết khởi tạo."
+          },
+          {
+            "show": 3,
+            "text": "Trong tình huống này, liên kết trỏ sang tệp công cụ ở thư mục bin. Nếu tệp đích vắng mặt, bạn vẫn nhìn thấy tên liên kết nhưng nhân không thể thực thi đích. Kiểm tra đích trước khi thay tham số khởi động."
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "title": "Nếu tệp đích đã có, kiểm tra tiếp gì?",
+        "labels": [
+          "Câu hỏi",
+          "Cách kiểm tra trên host",
+          "Điều phải khớp"
+        ],
+        "rows": [
+          [
+            "Quyền thực thi?",
+            "ls -l rootfs/bin/busybox",
+            "Có quyền x thích hợp"
+          ],
+          [
+            "Đúng CPU / ABI?",
+            "file rootfs/bin/busybox",
+            "Phù hợp với bo"
+          ],
+          [
+            "Bộ nạp động?",
+            "readelf -l rootfs/bin/busybox",
+            "Đường dẫn PT_INTERP"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu tệp có mặt, nhìn các bit cho phép thực thi. Sau đó dùng lệnh nhận dạng tệp để kiểm tra kiến trúc của tệp thực thi."
+          },
+          {
+            "show": 3,
+            "text": "Với tệp liên kết động, lệnh đọc phần tiêu đề chương trình cho biết đường dẫn bộ nạp. Đường dẫn đó và các thư viện cần thiết phải có trong hệ thống tệp đích. Với bản liên kết tĩnh, bạn bỏ qua kiểm tra bộ nạp động này."
+          }
+        ]
+      },
+      {
+        "kind": "table",
+        "title": "Đổi triệu chứng, đổi điểm bắt đầu",
+        "labels": [
+          "Quan sát",
+          "Bước cần xem",
+          "Kiểm tra đầu tiên"
+        ],
+        "rows": [
+          [
+            "Chưa gắn rootfs",
+            "Nhân → phân vùng",
+            "root=, driver, loại FS"
+          ],
+          [
+            "Gắn được, init lỗi",
+            "Rootfs → chương trình",
+            "Đích, quyền, CPU, bộ nạp"
+          ],
+          [
+            "PID 1 đã chạy",
+            "Init → phiên tương tác",
+            "Cấu hình init và console"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Thử chẩn đoán một biến thể. Nếu dòng cuối lại báo không thể gắn hệ thống tệp gốc, bạn quay lại bước nào?",
+            "pause": 2.3
+          },
+          {
+            "show": 2,
+            "text": "Bắt đầu từ thiết bị trong tham số rút, phân vùng, và khả năng nhận thiết bị của nhân. Nếu hệ thống tệp gốc đã gắn, quay sang đường dẫn khởi tạo cùng các phụ thuộc của nó."
+          },
+          {
+            "show": 3,
+            "text": "Nếu tiến trình số một đã chạy mà chưa thấy dấu nhắc, hãy kiểm tra cấu hình mở phiên đăng nhập và cổng nối tiếp. Cùng một màn hình đứng im có thể xuất phát từ ba đoạn khác nhau trong chuỗi."
+          }
+        ]
+      }
+    ]
+  }
+]
+

@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.978
+Thiết bị lần lượt nhận yêu cầu cách nhau mười, sáu, tám và bốn mili giây.
+
+00:00:04.198 --> 00:00:06.381
+Đề hỏi tần suất cuối cùng sau khi làm trơn.
+
+00:00:06.601 --> 00:00:10.154
+Nếu lấy ngay nghịch đảo của bốn, bạn đã bỏ mất ảnh hưởng của các lần trước.
+
+00:00:10.624 --> 00:00:12.400
+Ta dùng hệ số an pha bằng một nửa.
+
+00:00:12.620 --> 00:00:15.360
+Khởi tạo ước lượng bằng mười mili giây, tức mẫu đầu tiên.
+
+00:00:15.580 --> 00:00:19.109
+Khi quan sát sáu, lấy một nửa giá trị mới cộng một nửa ước lượng cũ.
+
+00:00:19.329 --> 00:00:21.106
+Ba cộng năm, ra tám mili giây.
+
+00:00:21.576 --> 00:00:26.046
+Mẫu thứ ba bằng tám, đúng bằng ước lượng hiện tại, nên sau khi kết hợp ta vẫn có tám.
+
+00:00:26.266 --> 00:00:29.540
+Khi mẫu thứ tư bằng bốn, dự đoán kết quả trước khi xem cột cuối.
+
+00:00:29.760 --> 00:00:31.826
+Trung bình của bốn và tám là sáu mili giây.
+
+00:00:32.296 --> 00:00:36.592
+Để báo cáo theo yêu cầu mỗi giây, đổi sáu mili giây thành không phẩy không không sáu giây.
+
+00:00:36.812 --> 00:00:41.108
+Lấy một chia cho thời gian đó, được khoảng một trăm sáu mươi sáu phẩy bảy yêu cầu mỗi giây.
+
+00:00:41.328 --> 00:00:42.756
+Đây là tần suất truy cập thiết bị.
+
+00:00:42.976 --> 00:00:45.135
+Khi ghi đáp số, hãy ghi cả đơn vị.

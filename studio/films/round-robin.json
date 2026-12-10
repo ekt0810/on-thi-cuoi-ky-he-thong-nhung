@@ -1,0 +1,369 @@
+[
+  {
+    "id": "round-robin",
+    "title": "Vì sao C chạy hết lượt sau chỉ 1 ms?",
+    "series": "CHIA SẺ THỜI GIAN",
+    "source": "Chương II · PDF 31–32 · Bài tự soạn",
+    "question": "Tự vẽ sáu đoạn chạy khi lượng tử bằng 2 ms.",
+    "cover_scene": 2,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Xếp hàng trước khi cấp CPU",
+        "headers": [
+          "Tác vụ",
+          "Đến lúc",
+          "CPU cần dùng"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "A",
+              "0 ms",
+              "5 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "B",
+              "0 ms",
+              "3 ms"
+            ]
+          ],
+          [
+            3,
+            [
+              "C",
+              "0 ms",
+              "1 ms"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ba tác vụ cùng sẵn sàng ở mốc không, trên một lõi. Đề quy định thứ tự xếp hàng ban đầu là A, B, C. Tác vụ A cần năm mili giây xử lý.",
+            "caption": "Một lõi. Hàng Ready ban đầu: A → B → C."
+          },
+          {
+            "show": 2,
+            "text": "B cần ba mili giây và C cần một. Mọi tác vụ chỉ tính toán, không chờ thiết bị. Bỏ qua thời gian chuyển ngữ cảnh.",
+            "caption": "B cần 3 ms. C cần 1 ms. Chi phí điều phối bằng 0."
+          },
+          {
+            "show": 3,
+            "text": "Theo quy tắc lập lịch vòng tròn trong ví dụ này, mỗi lượt dùng tối đa hai mili giây. Nếu hết lượt mà còn việc, tác vụ quay về cuối hàng.",
+            "caption": "Round Robin: q = 2 ms. Tác vụ chưa xong quay về cuối hàng."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Lần theo vòng đầu",
+        "readout": [
+          ["Hàng sau lượt A", "B  →  C  →  A"],
+          ["Hàng sau lượt B", "C  →  A  →  B"],
+          ["Hàng khi C rời", "A  →  B"]
+        ],
+        "lanes": [
+          "CPU"
+        ],
+        "range": [
+          0,
+          9
+        ],
+        "ticks": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            2,
+            "A",
+            0
+          ],
+          [
+            2,
+            0,
+            2,
+            4,
+            "B",
+            1
+          ],
+          [
+            3,
+            0,
+            4,
+            5,
+            "C",
+            2
+          ]
+        ],
+        "axis": "Thời gian (ms)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "A chạy từ không đến hai, còn ba mili giây. Đưa A xuống sau C. Đầu hàng lúc này là B.",
+            "caption": "Sau lượt A, hàng là B → C → A."
+          },
+          {
+            "show": 2,
+            "text": "B chạy từ hai đến bốn, còn một. Đưa B xuống cuối hàng. Lúc này thứ tự chờ là C, A, B.",
+            "caption": "Sau lượt B, hàng là C → A → B."
+          },
+          {
+            "show": 3,
+            "text": "C chỉ cần một mili giây. Nó hoàn tất ở mốc năm rồi rời hệ thống. Bộ xử lý có phải chờ đến mốc sáu mới trao lượt cho A không?",
+            "caption": "Tại 5 ms, C đã hết việc. A và B vẫn đang chờ.",
+            "pause": 4
+          }
+        ],
+        "prompt": "C xong ở 5 ms. Lượt của A bắt đầu khi nào?"
+      },
+      {
+        "kind": "lanes",
+        "title": "Hoàn tất ba lượt còn lại",
+        "readout": [
+          ["CPU còn thiếu", "A: 3 ms    ·    B: 1 ms"],
+          ["Tại mốc 7", "B: 1 ms    →    A: 1 ms"],
+          ["Tại mốc 8", "Chỉ còn A · cần 1 ms"],
+          ["Tại mốc 9", "Hàng Ready rỗng"]
+        ],
+        "lanes": [
+          "CPU"
+        ],
+        "range": [
+          0,
+          9
+        ],
+        "ticks": [
+          0,
+          2,
+          4,
+          5,
+          7,
+          8,
+          9
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            2,
+            "A",
+            0
+          ],
+          [
+            1,
+            0,
+            2,
+            4,
+            "B",
+            1
+          ],
+          [
+            1,
+            0,
+            4,
+            5,
+            "C",
+            2
+          ],
+          [
+            2,
+            0,
+            5,
+            7,
+            "A",
+            0
+          ],
+          [
+            3,
+            0,
+            7,
+            8,
+            "B",
+            1
+          ],
+          [
+            4,
+            0,
+            8,
+            9,
+            "A",
+            0
+          ]
+        ],
+        "axis": "Thời gian (ms)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Hai mili giây là giới hạn tối đa. C đã xong, nên ở mốc năm ta lấy ngay A từ đầu hàng.",
+            "caption": "C rời ở 5. Không có 1 ms rỗi do dư lượt."
+          },
+          {
+            "show": 2,
+            "text": "A cần thêm ba nên lần này dùng đủ hai. Đến mốc bảy, A còn một và quay ra sau B.",
+            "caption": "[5,7): A chạy. Hàng sau đó: B → A."
+          },
+          {
+            "show": 3,
+            "text": "B chỉ còn một. Nó chạy từ bảy đến tám và hoàn thành.",
+            "caption": "[7,8): B hoàn tất ở 8."
+          },
+          {
+            "show": 4,
+            "text": "Cuối cùng A dùng một mili giây từ tám đến chín. Kiểm tổng: năm cộng ba cộng một bằng chín. Bộ xử lý bận suốt chín mili giây.",
+            "caption": "[8,9): A hoàn tất ở 9. Tổng CPU = 9 ms."
+          }
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Phân biệt lần chạy đầu, lúc xong và thời gian chờ",
+        "headers": [
+          "Tác vụ",
+          "Lần chạy đầu / hoàn tất",
+          "Tổng thời gian chờ"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "A",
+              "0 / 9 ms",
+              "9 − 0 − 5 = 4 ms"
+            ]
+          ],
+          [
+            2,
+            [
+              "B",
+              "2 / 8 ms",
+              "8 − 0 − 3 = 5 ms"
+            ]
+          ],
+          [
+            3,
+            [
+              "C",
+              "4 / 5 ms",
+              "5 − 0 − 1 = 4 ms"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu đề hỏi khi nào được chạy lần đầu, đọc mép trái của đoạn đầu tiên. Nếu hỏi lúc hoàn tất, đọc mép phải của đoạn cuối cùng.",
+            "caption": "A bắt đầu ở 0 và hoàn tất ở 9."
+          },
+          {
+            "show": 2,
+            "text": "Đề này chỉ có chạy hoặc chờ CPU. Với B, từ lúc đến đến lúc hoàn tất trôi qua tám mili giây. Trừ ba mili giây thực thi còn năm mili giây chờ.",
+            "caption": "B chờ [0,2) và [4,7): tổng 5 ms."
+          },
+          {
+            "show": 3,
+            "text": "C đã chờ bốn trước khi được chạy. Cả lượt thực thi chỉ dài một. Vì thế C có cùng thời gian chờ với A, dù lượng xử lý của chúng khác nhau.",
+            "caption": "C chờ [0,4). Kết quả khớp 5 − 0 − 1 = 4 ms."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Đổi q thành 4 ms và thử lại",
+        "lanes": [
+          "CPU"
+        ],
+        "range": [
+          0,
+          9
+        ],
+        "ticks": [
+          0,
+          4,
+          7,
+          8,
+          9
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            4,
+            "A",
+            0
+          ],
+          [
+            2,
+            0,
+            4,
+            7,
+            "B",
+            1
+          ],
+          [
+            3,
+            0,
+            7,
+            8,
+            "C",
+            2
+          ],
+          [
+            4,
+            0,
+            8,
+            9,
+            "A",
+            0
+          ]
+        ],
+        "axis": "Thời gian (ms)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giữ nguyên thứ tự và nhu cầu nhưng đổi lượng tử lên bốn. A chạy bốn đơn vị đầu rồi còn một.",
+            "caption": "q = 4 ms. A dùng [0,4)."
+          },
+          {
+            "show": 2,
+            "text": "B chỉ cần ba nên nó kết thúc ở bảy. Hãy dùng đúng quy tắc vừa học để tìm lúc C được chạy.",
+            "caption": "B dùng [4,7), rồi rời hệ thống.",
+            "pause": 4
+          },
+          {
+            "show": 3,
+            "text": "Đáp án là C bắt đầu ở bảy và hoàn thành ở tám. Ở lịch trước, C được chạy từ mốc bốn. Lượt dài hơn đã làm C chờ thêm ba mili giây trong bộ số liệu này.",
+            "caption": "C bắt đầu ở 7, so với 4 khi q = 2."
+          },
+          {
+            "show": 4,
+            "text": "A kết thúc ở chín. CPU vẫn thực hiện chín mili giây công việc. Nếu đề tính cả chi phí chuyển tác vụ, bạn phải thêm chi phí đó trước khi đọc các mốc.",
+            "caption": "Lịch q = 4 có bốn đoạn. Tổng thời gian tính theo giả thiết chi phí bằng 0."
+          }
+        ],
+        "prompt": "Trong lịch q = 4, C bắt đầu lúc nào?"
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

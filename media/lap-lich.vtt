@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.213 --> 00:00:01.771
+Nhìn vào lịch của bộ xử lý,
+
+00:00:02.005 --> 00:00:04.587
+bạn thấy tác vụ đọc cảm biến xuất hiện hai lần.
+
+00:00:04.907 --> 00:00:06.677
+Hệ thống đã đọc cảm biến hai lần,
+
+00:00:06.827 --> 00:00:08.405
+hay mới hoàn thành một lần đọc?
+
+00:00:08.832 --> 00:00:10.133
+Ta có một bộ xử lý.
+
+00:00:10.411 --> 00:00:12.738
+Tác vụ đọc cảm biến cần bốn mili giây.
+
+00:00:12.932 --> 00:00:14.661
+Tác vụ hiển thị cũng đang chờ,
+
+00:00:14.895 --> 00:00:16.410
+nhưng có ưu tiên thấp hơn.
+
+00:00:16.687 --> 00:00:18.842
+Vì vậy, từ mốc không đến mốc hai,
+
+00:00:19.034 --> 00:00:20.741
+bộ xử lý dành cho cảm biến.
+
+00:00:20.954 --> 00:00:22.874
+Lúc này còn hai mili giây công việc.
+
+00:00:23.215 --> 00:00:26.187
+Đúng mốc hai, tác vụ cảnh báo cháy sẵn sàng.
+
+00:00:26.471 --> 00:00:29.415
+Trong ví dụ này, cảnh báo có ưu tiên cao nhất.
+
+00:00:29.714 --> 00:00:31.378
+Bộ lập lịch chọn cảnh báo.
+
+00:00:31.634 --> 00:00:34.706
+Hệ điều hành lưu ngữ cảnh của tác vụ cảm biến để sau này tiếp
+
+00:00:34.748 --> 00:00:35.708
+tục đúng chỗ.
+
+00:00:36.114 --> 00:00:38.227
+Cảnh báo chạy đến mốc bốn rồi hoàn tất.
+
+00:00:38.612 --> 00:00:41.258
+Đến đây, bạn sẽ chọn cảm biến hay màn hình?
+
+00:00:41.599 --> 00:00:43.519
+Cảm biến vẫn có ưu tiên cao hơn.
+
+00:00:43.775 --> 00:00:46.591
+Nó chạy thêm hai mili giây và hoàn thành ở mốc sáu.
+
+00:00:46.804 --> 00:00:49.151
+Sau đó màn hình mới được dùng bộ xử lý,
+
+00:00:49.364 --> 00:00:50.824
+từ mốc sáu đến mười một.
+
+00:00:51.268 --> 00:00:53.678
+Vậy đây là một lần đọc bị chia thành hai đoạn.
+
+00:00:53.870 --> 00:00:56.580
+Cảm biến dùng tổng cộng bốn mili giây xử lý,
+
+00:00:56.814 --> 00:01:00.185
+nhưng từ lúc sẵn sàng ở mốc không đến lúc hoàn thành đã trôi qua
+
+00:01:00.228 --> 00:01:01.336
+sáu mili giây.
+
+00:01:01.591 --> 00:01:05.004
+Khi làm bài thi, hãy cộng độ dài các đoạn để tính thời gian
+
+00:01:05.047 --> 00:01:08.801
+chạy, rồi lấy mốc hoàn thành trừ mốc sẵn sàng để tính thời gian
+
+00:01:08.844 --> 00:01:09.582
+đáp ứng.

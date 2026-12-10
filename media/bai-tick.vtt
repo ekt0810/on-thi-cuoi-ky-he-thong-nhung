@@ -1,0 +1,49 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.353
+Bạn cần đèn sáng một giây rồi tắt hai giây.
+
+00:00:02.573 --> 00:00:06.497
+Nếu bộ định thời ngắt hai trăm năm mươi lần mỗi giây, bạn sẽ đợi bao nhiêu nhịp?
+
+00:00:07.267 --> 00:00:08.718
+Mỗi giây có một nghìn mili giây.
+
+00:00:08.938 --> 00:00:12.514
+Chia cho hai trăm năm mươi, một nhịp ở cấu hình này kéo dài bốn mili giây.
+
+00:00:12.984 --> 00:00:16.456
+Trong khoảng sáng, một nghìn mili giây chia cho bốn bằng hai trăm năm mươi nhịp.
+
+00:00:16.676 --> 00:00:19.857
+Trong khoảng tắt, hai nghìn mili giây chia cho bốn bằng năm trăm nhịp.
+
+00:00:20.077 --> 00:00:21.876
+Cột thứ hai phải dài gấp đôi cột thứ nhất.
+
+00:00:22.346 --> 00:00:24.297
+Giả sử đèn bắt đầu sáng ở nhịp không.
+
+00:00:24.517 --> 00:00:26.769
+Tại nhịp hai trăm năm mươi, nó chuyển sang tắt.
+
+00:00:26.989 --> 00:00:30.762
+Cộng tiếp năm trăm nhịp tắt, đèn trở lại trạng thái sáng ở nhịp bảy trăm năm mươi.
+
+00:00:30.982 --> 00:00:32.283
+Đó là một chu kỳ trọn vẹn.
+
+00:00:32.753 --> 00:00:35.736
+Đổi tần số thành một nghìn héc nhưng vẫn đợi hai trăm năm mươi nhịp.
+
+00:00:35.956 --> 00:00:37.605
+Đèn còn sáng một giây không?
+
+00:00:38.375 --> 00:00:41.301
+Lúc này đèn chỉ sáng danh định hai trăm năm mươi mili giây.
+
+00:00:41.521 --> 00:00:43.309
+Muốn giữ một giây phải điều chỉnh số nhịp.
+
+00:00:43.529 --> 00:00:47.557
+Khi hết thời gian chờ, tác vụ sẵn sàng và còn phải được bộ lập lịch cấp bộ xử lý.

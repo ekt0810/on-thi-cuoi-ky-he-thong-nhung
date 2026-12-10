@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:06.997
+Ví dụ tự soạn. Đơn vị thời gian trong cả bài là ns.
+
+00:00:07.217 --> 00:00:14.450
+Miss penalty = 100 ns bổ sung sau khi tra cache.
+
+00:00:14.670 --> 00:00:21.183
+95 lần trúng, 5 lần trượt. Chỉ xét thao tác đọc.
+
+00:00:21.653 --> 00:00:27.934
+Hit: hoàn tất sau 2 ns.
+
+00:00:28.154 --> 00:00:33.913
+Miss cũng trả chi phí tra cache ban đầu.
+
+00:00:34.133 --> 00:00:41.842
+Miss: 2 + 100 = 102 ns.
+
+00:00:42.312 --> 00:00:49.881
+Nhóm trúng góp 190 ns.
+
+00:00:50.101 --> 00:00:58.890
+Nhóm trượt góp 510 ns.
+
+00:00:59.110 --> 00:01:04.137
+Tự điền đơn vị và đáp số trước khi sang cảnh sau.
+
+00:01:09.607 --> 00:01:15.830
+AMAT = 7 ns dưới giả thiết trên.
+
+00:01:16.050 --> 00:01:22.912
+Trung bình = thời gian trúng + tỷ lệ trượt × chi phí bổ sung.
+
+00:01:23.132 --> 00:01:30.910
+90% trúng → 10% trượt → trung bình 12 ns.
+
+00:01:31.380 --> 00:01:37.000
+Một lần trượt: 102 ns.
+
+00:01:37.220 --> 00:01:44.766
+Hạn từng lần là 10 ns. 102 − 10 = 92 ns.
+
+00:01:44.986 --> 00:01:55.923
+Đổi cách định nghĩa 100 ns → đổi công thức tương ứng.

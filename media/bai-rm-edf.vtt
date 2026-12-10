@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.016
+Ta dùng bài hai chấm hai trong sách.
+
+00:00:02.236 --> 00:00:06.369
+Một bộ xử lý, các tác vụ độc lập, cho phép chiếm quyền, phát hành đồng thời ở mốc không.
+
+00:00:06.589 --> 00:00:07.925
+Hạn tương đối bằng chu kỳ.
+
+00:00:08.145 --> 00:00:10.618
+Tác vụ đầu chạy một đơn vị sau mỗi bốn đơn vị.
+
+00:00:10.838 --> 00:00:14.785
+Hai tác vụ còn lại cùng cần hai đơn vị, với chu kỳ lần lượt bằng sáu và tám.
+
+00:00:15.005 --> 00:00:16.445
+Bỏ qua chi phí chuyển ngữ cảnh.
+
+00:00:16.915 --> 00:00:19.852
+Bội chung nhỏ nhất của bốn, sáu và tám là hai mươi bốn.
+
+00:00:20.072 --> 00:00:24.310
+Trong cửa sổ đó, tác vụ đầu phát hành sáu lần, dùng tổng cộng sáu đơn vị xử lý.
+
+00:00:24.530 --> 00:00:27.653
+Tác vụ thứ hai dùng tám đơn vị và tác vụ thứ ba dùng sáu.
+
+00:00:27.873 --> 00:00:31.344
+Cộng lại được hai mươi đơn vị xử lý trên hai mươi bốn đơn vị thời gian.
+
+00:00:31.814 --> 00:00:34.391
+Mức sử dụng xấp xỉ tám mươi ba phẩy ba phần trăm.
+
+00:00:34.611 --> 00:00:39.244
+Cận đủ của thuật toán ưu tiên theo chu kỳ, với ba tác vụ, là khoảng bảy mươi tám phần trăm.
+
+00:00:39.464 --> 00:00:41.159
+Liệu đã kết luận trễ hạn được chưa?
+
+00:00:41.379 --> 00:00:44.038
+Chưa. Vượt cận đủ chỉ cho biết phép thử nhanh chưa phân định được.
+
+00:00:44.258 --> 00:00:45.395
+Hãy dựng lịch cụ thể.
+
+00:00:46.415 --> 00:00:48.923
+Chu kỳ ngắn nhất nên tác vụ một chạy từ không tới một.
+
+00:00:49.143 --> 00:00:52.127
+Tiếp đó tác vụ hai chạy đến ba, rồi đến lượt tác vụ ba.
+
+00:00:52.347 --> 00:00:55.122
+Đến mốc bốn, tác vụ một lại được phát hành và chiếm quyền.
+
+00:00:55.342 --> 00:00:59.591
+Tại mốc năm, tác vụ ba tiếp tục thêm một đơn vị, hoàn tất ở mốc sáu trước hạn tám.
+
+00:01:00.061 --> 00:01:04.891
+Kéo dài lịch đủ hai mươi bốn đơn vị như đáp án trong sách, ta tìm được ba khoảng rỗi trên màn hình.
+
+00:01:05.111 --> 00:01:06.306
+Mọi công việc đều kịp hạn.
+
+00:01:06.526 --> 00:01:07.769
+Kiểm tra chéo bằng phép cộng.
+
+00:01:07.989 --> 00:01:11.065
+Bốn đơn vị rỗi cộng hai mươi đơn vị bận bằng đúng chu kỳ lặp.
+
+00:01:11.285 --> 00:01:16.475
+Với cùng mô hình và hạn bằng chu kỳ, tổng tải dưới một cũng thỏa điều kiện của thuật toán ưu tiên hạn tuyệt đối sớm nhất.

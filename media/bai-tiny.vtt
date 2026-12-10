@@ -1,0 +1,46 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.202
+Một nút đo nhiệt độ chỉ cần đo mỗi phút.
+
+00:00:02.422 --> 00:00:07.391
+Nếu chương trình cứ đứng chờ cảm biến trả kết quả, nó bỏ phí cơ hội làm việc khác hoặc tiết kiệm điện.
+
+00:00:07.611 --> 00:00:11.802
+Trong cách lập trình theo sự kiện của Tiny O S, bộ định thời báo đã tới lúc đo.
+
+00:00:12.022 --> 00:00:13.172
+Nút gửi yêu cầu đọc.
+
+00:00:13.392 --> 00:00:17.119
+Khi kết quả sẵn sàng, sự kiện hoàn tất kích hoạt bước xử lý tiếp theo.
+
+00:00:17.589 --> 00:00:20.932
+Sau khi có số đo, nút gửi bản tin qua vô tuyến đến điểm thu gom.
+
+00:00:21.152 --> 00:00:24.438
+Nếu đề bài có nhiều nút đo, vẽ từng nút nối về phía thu gom.
+
+00:00:24.658 --> 00:00:27.200
+Cổng kết nối đưa dữ liệu từ mạng cảm biến sang mạng đích.
+
+00:00:27.420 --> 00:00:31.136
+Trong một thiết kế cụ thể, cổng và nút thu gom có thể nằm trên cùng thiết bị.
+
+00:00:31.356 --> 00:00:33.712
+Phân biệt vai trò giúp bạn không vẽ thêm hộp thừa.
+
+00:00:34.182 --> 00:00:36.284
+Giả sử cần một lần phát cho mỗi bản tin.
+
+00:00:36.504 --> 00:00:39.395
+Khi gửi mỗi giây một lần, trong một phút có sáu mươi lần phát.
+
+00:00:39.615 --> 00:00:42.331
+Nếu gửi mỗi năm giây, con số giảm còn mười hai.
+
+00:00:42.551 --> 00:00:46.894
+Bạn giảm số lần dùng radio, nhưng điện thoại có thể phải chờ lâu hơn giữa hai lần cập nhật.
+
+00:00:47.114 --> 00:00:49.064
+Đây là đánh đổi cần nêu trong câu tự luận.

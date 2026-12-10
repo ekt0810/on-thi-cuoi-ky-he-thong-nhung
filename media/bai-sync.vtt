@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.365
+Một tác vụ đo tạo ra ba số đo liên tiếp.
+
+00:00:02.585 --> 00:00:05.011
+Tác vụ hiển thị cần nhận cả giá trị và thứ tự.
+
+00:00:05.231 --> 00:00:06.775
+Cơ chế nào chuyển được chính dữ liệu?
+
+00:00:07.545 --> 00:00:10.494
+Dùng hàng đợi thông điệp nếu dung lượng và chính sách khi đầy phù hợp.
+
+00:00:10.714 --> 00:00:16.194
+Còn nếu hai tác vụ cùng sửa một cấu trúc chung, cần bảo vệ vùng găng, chẳng hạn bằng khóa loại trừ tương hỗ.
+
+00:00:16.664 --> 00:00:18.916
+Giả sử tác vụ ưu tiên thấp đang giữ khóa.
+
+00:00:19.136 --> 00:00:22.527
+Tác vụ ưu tiên cao xuất hiện, cần đúng khóa đó, nên phải chờ.
+
+00:00:22.747 --> 00:00:26.183
+Bây giờ một tác vụ ưu tiên trung bình, không cần khóa, lại sẵn sàng.
+
+00:00:26.403 --> 00:00:29.457
+Nó có thể chiếm bộ xử lý khiến tác vụ thấp chậm nhả khóa.
+
+00:00:29.677 --> 00:00:31.488
+Tác vụ cao vì thế chờ lâu hơn.
+
+00:00:31.958 --> 00:00:37.205
+Trong giao thức thừa kế ưu tiên, tác vụ đang giữ khóa có thể tạm nhận ưu tiên của tác vụ cao đang chờ nó.
+
+00:00:37.425 --> 00:00:41.024
+Nhờ đó tác vụ trung bình không kéo dài thêm thời gian chờ trong ví dụ.
+
+00:00:41.244 --> 00:00:45.053
+Sau khi chủ khóa hoàn tất vùng găng và nhả khóa, tác vụ cao có thể tiếp tục.
+
+00:00:45.273 --> 00:00:48.326
+Khi vẽ lịch, ghi cả ai dùng bộ xử lý và ai giữ khóa.

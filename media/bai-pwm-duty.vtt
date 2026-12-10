@@ -1,0 +1,40 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:09.783
+A: hai cạnh lên liên tiếp cách 1 ms. Thời gian mức cao là 0,25 ms.
+
+00:00:10.003 --> 00:00:18.223
+B: chu kỳ vẫn 1 ms. Thời gian mức cao tăng thành 0,75 ms.
+
+00:00:19.243 --> 00:00:26.105
+f = 1/T. Dùng T theo giây để nhận kết quả theo Hz.
+
+00:00:26.325 --> 00:00:34.382
+Dₐ = 25%. Duty cycle là một tỷ lệ.
+
+00:00:34.602 --> 00:00:41.916
+Dᵦ = 75%. T giống nhau, thời gian bật khác nhau.
+
+00:00:42.386 --> 00:00:51.883
+Mô hình hai mức lý tưởng. Lấy trung bình trên đúng một chu kỳ.
+
+00:00:52.103 --> 00:00:57.734
+V̄ = 3,3 × D. Dùng 0,25 hoặc 0,75.
+
+00:00:57.954 --> 00:01:02.169
+Tự điền điện áp trung bình A và B.
+
+00:01:07.639 --> 00:01:13.653
+A: điện áp trung bình 0,825 V.
+
+00:01:13.873 --> 00:01:19.538
+B: điện áp trung bình 2,475 V.
+
+00:01:19.758 --> 00:01:27.769
+Điện áp trung bình trên chân điều khiển chưa cho biết chính xác tốc độ động cơ.
+
+00:01:28.239 --> 00:01:36.320
+T = 2 ms, t bật = 1 ms, D = 50%.
+
+00:01:36.540 --> 00:01:48.788
+T = 1 ms, t bật = 0,5 ms, D = 50%. Cả hai có V̄ = 1,65 V.

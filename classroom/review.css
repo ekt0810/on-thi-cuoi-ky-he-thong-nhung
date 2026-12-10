@@ -1,0 +1,48 @@
+.course-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+#diagnostic{width:min(650px,94vw)}
+#diagnosticBody{display:grid;gap:14px;margin-top:16px}
+#diagnosticBody h3{font-size:19px;line-height:1.45;letter-spacing:-.35px}
+#diagnosticBody progress{margin:0}
+#diagnosticBody>.primary,#diagnosticBody>.small-button{justify-self:start}
+.review-meta{font:600 12px/1.4 Consolas,monospace;color:var(--violet)}
+.review-options{display:grid;gap:6px}
+.review-options .choice{margin:0;line-height:1.5}
+.review-options .choice:disabled{color:var(--ink);cursor:default}
+.review-feedback,.review-item{background:#f6f4fc;border:1px solid var(--line);border-radius:10px;padding:14px}
+.review-feedback p,.review-item p{color:#53546a;line-height:1.65;font-size:14px;margin-top:6px}
+.review-feedback .ref,.review-item .ref{margin-top:8px}
+.review-number{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.review-number input{min-width:0;width:120px;border:1px solid var(--line);border-radius:7px;padding:9px 12px;background:white}
+.review-number label{font-size:13px;font-weight:600}
+.review-plan{display:grid;gap:10px}
+.meta-films{padding:0;color:var(--violet);font-size:inherit;font-weight:650;text-decoration:underline;text-underline-offset:3px}
+.film-actions{display:flex;gap:15px;align-items:center;justify-content:space-between;background:#fff;padding:9px 14px;border:1px solid var(--line);border-radius:0 0 15px 15px}
+.film-actions .ref{margin:0}
+.film-row{display:flex;align-items:center;gap:12px;width:100%;padding:10px 3px;text-align:left;border-bottom:1px solid var(--line)}
+.film-row:hover{background:#f5f2ff}
+.film-row img{width:98px;aspect-ratio:16/9;object-fit:cover;border-radius:6px;background:#192942}
+.film-row small{display:block;font:600 11px Consolas,monospace;color:var(--muted);margin-bottom:4px}
+.film-row strong{font-size:14px;line-height:1.45}
+.practice-step{border-top:1px solid var(--line);padding:14px 0;font-size:14px;line-height:1.55}
+.practice-step label{display:block;font-weight:600;margin-bottom:8px}
+.practice-step details{border:0;color:var(--muted);margin-top:8px}
+.practice-step summary{display:list-item;list-style:disclosure-closed;padding:2px 0 2px 2px;font-size:12px;color:var(--violet)}
+.practice-step details[open]>summary{list-style:disclosure-open}
+.practice-step details p{padding:6px 10px;background:#f5f2ff}
+.practice-result:not(:empty){margin-top:7px;color:#8d4234}
+.practice-result.is-good{color:#22664f}
+.c-lab{font-size:14px;line-height:1.55}
+.c-lab p{margin:6px 0 14px;color:#53546a}
+.c-lab form,.clab-choices{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.c-lab label{font-weight:600}
+.c-lab input{border:1px solid var(--line);border-radius:7px;padding:7px 10px;width:min(100%,245px);font:14px Consolas,monospace}
+.clab-choices [aria-pressed="true"]{background:var(--violet);color:white}
+.clab-output{margin:13px 0}
+.c-lab table{width:100%;border-collapse:collapse;margin:8px 0 12px;text-align:left}
+.c-lab th,.c-lab td{border-bottom:1px solid var(--line);padding:5px 8px}
+.c-lab th{background:#f4f1fa}
+.c-lab details{margin:12px 0;border:0}
+.c-lab summary{display:list-item;color:var(--violet);font-weight:600;cursor:pointer}
+.c-lab pre{overflow:auto;max-width:100%;background:#17223a;color:white;border-radius:10px;padding:12px;font:13px/1.5 Consolas,monospace}
+.review-item .small-button{margin-left:14px}
+@media(max-width:760px){.course-head{display:block}.course-actions{margin-top:12px}.course-actions .mobile-route{margin:0}}

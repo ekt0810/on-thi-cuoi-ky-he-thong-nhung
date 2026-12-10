@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.505
+Ta dùng ví dụ đơn giản.
+
+00:00:01.725 --> 00:00:05.185
+A và B cùng sẵn sàng, mỗi tác vụ cần hai đơn vị tính toán.
+
+00:00:05.405 --> 00:00:07.832
+Trên một lõi, cho mỗi tác vụ luân phiên một đơn vị.
+
+00:00:08.052 --> 00:00:08.899
+Đọc trục thời gian.
+
+00:00:09.119 --> 00:00:13.995
+Công việc của hai tác vụ xen kẽ, nhưng tại mỗi thời điểm trong mô hình này chỉ một tác vụ dùng lõi.
+
+00:00:14.215 --> 00:00:17.176
+Cả hai kết thúc sau bốn đơn vị nếu bỏ qua chi phí đổi lượt.
+
+00:00:17.646 --> 00:00:19.620
+Giờ có hai lõi và hai công việc độc lập.
+
+00:00:19.840 --> 00:00:23.021
+Trong khoảng từ không tới một, mỗi lõi có thể xử lý một tác vụ.
+
+00:00:23.241 --> 00:00:24.622
+Trong khoảng tiếp theo chúng tiếp tục.
+
+00:00:24.842 --> 00:00:27.013
+Hai công việc có thể cùng kết thúc ở mốc hai.
+
+00:00:27.233 --> 00:00:29.881
+Lợi ích này phụ thuộc việc có đủ công việc độc lập để chạy.
+
+00:00:30.351 --> 00:00:35.157
+Nếu A và B lại nằm trên hai máy khác nhau, một kết quả cần truyền sang bên kia để tiếp tục tính.
+
+00:00:35.377 --> 00:00:37.943
+Thời gian truyền thông lúc đó cũng ảnh hưởng đến kết quả cuối.
+
+00:00:38.163 --> 00:00:43.654
+Khi so sánh ba mô hình, hãy hỏi có bao nhiêu lõi khả dụng, có dùng chung bộ nhớ hay phải trao đổi thông điệp.

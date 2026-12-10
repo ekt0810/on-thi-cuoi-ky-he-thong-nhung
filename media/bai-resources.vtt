@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:01.947
+Chương trình muốn đọc dữ liệu từ một tệp.
+
+00:00:02.167 --> 00:00:05.046
+Người dùng biết tên tệp, nhưng đĩa cần biết vị trí dữ liệu.
+
+00:00:05.266 --> 00:00:09.028
+Hệ thống tệp tổ chức tên và nội dung, còn trình điều khiển làm việc với thiết bị.
+
+00:00:09.248 --> 00:00:12.394
+Nhân đứng giữa yêu cầu của ứng dụng và tài nguyên phần cứng.
+
+00:00:12.864 --> 00:00:15.047
+Ta xét một lần đọc có chặn, phải chờ thiết bị.
+
+00:00:15.267 --> 00:00:16.764
+Tiến trình đang chạy chuyển sang chờ.
+
+00:00:16.984 --> 00:00:20.978
+Nếu tiến trình khác đã sẵn sàng, bộ lập lịch có thể giao bộ xử lý cho nó.
+
+00:00:21.198 --> 00:00:23.125
+Thiết bị hoàn tất, điều kiện chờ được thỏa.
+
+00:00:23.345 --> 00:00:25.458
+Lúc này tiến trình đọc quay về hàng sẵn sàng.
+
+00:00:25.678 --> 00:00:28.581
+Nó chỉ thật sự chạy tiếp sau khi được cấp bộ xử lý.
+
+00:00:28.801 --> 00:00:32.133
+Hãy nói rõ hai sự kiện khác nhau là hoàn tất đọc, và được lập lịch chạy.
+
+00:00:32.603 --> 00:00:33.416
+Ví dụ minh họa.
+
+00:00:33.636 --> 00:00:35.215
+Tiến trình A chờ đọc ở mốc hai.
+
+00:00:35.435 --> 00:00:37.965
+Tiến trình B chiếm bộ xử lý từ hai đến sáu.
+
+00:00:38.185 --> 00:00:39.706
+Dữ liệu của A về ở mốc năm.
+
+00:00:39.926 --> 00:00:42.457
+Từ năm đến sáu, A đã sẵn sàng nhưng chưa chạy.
+
+00:00:42.677 --> 00:00:44.523
+Tại sáu nó mới nhận bộ xử lý.
+
+00:00:44.743 --> 00:00:50.583
+Khi nhìn biểu đồ, tên tác vụ nằm trên thanh cho biết ai đang chạy; nó không cho biết mọi tác vụ còn lại đều đang chờ thiết bị.

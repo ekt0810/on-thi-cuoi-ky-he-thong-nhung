@@ -1,0 +1,73 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:04.141
+Giả sử cảm biến vừa trả kết quả và lần đọc tiếp theo đến sau một trăm mili giây.
+
+00:00:04.361 --> 00:00:06.915
+Giữ thiết bị sẵn sàng tiêu thụ một trăm hai mươi mili oát.
+
+00:00:07.135 --> 00:00:09.318
+Nếu ngủ, công suất chỉ còn hai mươi mili oát.
+
+00:00:09.538 --> 00:00:11.755
+Nhưng tắt rồi bật lại tốn thêm tám mili jun.
+
+00:00:11.975 --> 00:00:15.969
+Đây là một bộ số liệu luyện tính, chi phí chuyển trạng thái đã được gộp vào con số tám.
+
+00:00:16.439 --> 00:00:19.551
+Mỗi giây ngủ tiết kiệm một trăm mili jun so với giữ thiết bị sẵn sàng.
+
+00:00:19.771 --> 00:00:22.522
+Để bù chi phí ban đầu tám mili jun, cần bao lâu?
+
+00:00:22.742 --> 00:00:24.379
+Hãy thử tự đổi ra mili giây.
+
+00:00:26.999 --> 00:00:29.414
+Mili jun chia mili oát cho kết quả tính bằng giây.
+
+00:00:29.634 --> 00:00:33.013
+Tám chia một trăm bằng không phẩy không tám giây, tức tám mươi mili giây.
+
+00:00:33.233 --> 00:00:35.787
+Ở đúng điểm này, hai phương án tiêu thụ bằng nhau.
+
+00:00:36.257 --> 00:00:40.065
+Nếu chỉ rỗi năm mươi mili giây, phương án giữ sẵn sàng tốn sáu mili jun.
+
+00:00:40.285 --> 00:00:42.154
+Phương án ngủ tốn một cộng tám bằng chín.
+
+00:00:42.374 --> 00:00:43.721
+Thiết bị nên giữ sẵn sàng.
+
+00:00:43.941 --> 00:00:46.623
+Nếu rỗi một trăm mili giây, hãy so mười hai với mười.
+
+00:00:46.843 --> 00:00:48.584
+Phương án ngủ tiết kiệm hai mili jun.
+
+00:00:48.804 --> 00:00:52.276
+Cả hai phép tính đều dùng cùng công thức và cùng chi phí chuyển trạng thái.
+
+00:00:52.746 --> 00:00:55.288
+Giả sử cảm biến chỉ được đánh thức khi yêu cầu tới.
+
+00:00:55.508 --> 00:00:59.014
+Nó cần tám mili giây để sẵn sàng, rồi cần bốn mili giây để đo.
+
+00:00:59.234 --> 00:01:03.727
+Nếu hạn phản hồi là mười mili giây kể từ lúc yêu cầu tới, phép cộng cho mười hai.
+
+00:01:03.947 --> 00:01:06.687
+Trễ hai mili giây, dù phép tính năng lượng trước đó có lợi.
+
+00:01:07.157 --> 00:01:12.637
+Khi gặp đề cho điểm hòa vốn, trước tiên kiểm tra khoảng nhàn rỗi dự kiến có đủ dài để bù chi phí hay không.
+
+00:01:12.857 --> 00:01:17.722
+Rồi hỏi thời điểm yêu cầu có dự đoán được để đánh thức sớm hay thiết bị phải chờ yêu cầu mới thức.
+
+00:01:17.942 --> 00:01:21.866
+Dưới giả thiết vừa tính, bạn phải giữ sẵn sàng nếu hạn mười mili giây là bắt buộc.

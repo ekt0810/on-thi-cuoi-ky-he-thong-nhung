@@ -1,0 +1,79 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:03.584
+Giả sử màn hình nối tiếp đã hiện thông báo nhân gắn được hệ thống tệp gốc.
+
+00:00:03.804 --> 00:00:06.056
+Sau đó máy dừng trước khi bạn thấy dấu nhắc lệnh.
+
+00:00:06.276 --> 00:00:09.399
+Hai dòng lỗi và tham số trên bảng là trích đoạn minh họa đã rút gọn.
+
+00:00:09.619 --> 00:00:13.799
+Hãy đặt ngón tay ở ranh giới nơi nhân bàn giao cho chương trình đầu tiên ở không gian người dùng.
+
+00:00:14.019 --> 00:00:15.029
+Bước nào đã thành công?
+
+00:00:17.899 --> 00:00:19.234
+Bộ nạp đã đưa nhân vào chạy.
+
+00:00:19.454 --> 00:00:23.169
+Nhân tìm được phân vùng gốc rồi gắn nó, nên thông báo đầu tiên đã xuất hiện.
+
+00:00:23.389 --> 00:00:25.456
+Tiếp theo nhân phải thực thi chương trình khởi tạo.
+
+00:00:25.676 --> 00:00:27.684
+Chương trình này thường trở thành tiến trình số một.
+
+00:00:27.904 --> 00:00:32.211
+Cấu hình của nó mới quyết định chạy dịch vụ nào và có mở bảng điều khiển cho người dùng hay không.
+
+00:00:32.681 --> 00:00:36.733
+Làm việc trên máy phát triển, giả sử thư mục chứa bản hệ thống tệp mang tên rút ép ét.
+
+00:00:36.953 --> 00:00:38.939
+Dòng lệnh đầu tiên liệt kê liên kết khởi tạo.
+
+00:00:39.159 --> 00:00:42.433
+Trong tình huống này, liên kết trỏ sang tệp công cụ ở thư mục bin.
+
+00:00:42.653 --> 00:00:46.565
+Nếu tệp đích vắng mặt, bạn vẫn nhìn thấy tên liên kết nhưng nhân không thể thực thi đích.
+
+00:00:46.785 --> 00:00:48.991
+Kiểm tra đích trước khi thay tham số khởi động.
+
+00:00:49.461 --> 00:00:51.853
+Nếu tệp có mặt, nhìn các bit cho phép thực thi.
+
+00:00:52.073 --> 00:00:55.695
+Sau đó dùng lệnh nhận dạng tệp để kiểm tra kiến trúc của tệp thực thi.
+
+00:00:55.915 --> 00:00:59.456
+Với tệp liên kết động, lệnh đọc phần tiêu đề chương trình cho biết đường dẫn bộ nạp.
+
+00:00:59.676 --> 00:01:02.683
+Đường dẫn đó và các thư viện cần thiết phải có trong hệ thống tệp đích.
+
+00:01:02.903 --> 00:01:05.957
+Với bản liên kết tĩnh, bạn bỏ qua kiểm tra bộ nạp động này.
+
+00:01:06.426 --> 00:01:07.715
+Thử chẩn đoán một biến thể.
+
+00:01:07.935 --> 00:01:11.674
+Nếu dòng cuối lại báo không thể gắn hệ thống tệp gốc, bạn quay lại bước nào?
+
+00:01:14.194 --> 00:01:18.350
+Bắt đầu từ thiết bị trong tham số rút, phân vùng, và khả năng nhận thiết bị của nhân.
+
+00:01:18.570 --> 00:01:22.692
+Nếu hệ thống tệp gốc đã gắn, quay sang đường dẫn khởi tạo cùng các phụ thuộc của nó.
+
+00:01:22.912 --> 00:01:28.066
+Nếu tiến trình số một đã chạy mà chưa thấy dấu nhắc, hãy kiểm tra cấu hình mở phiên đăng nhập và cổng nối tiếp.
+
+00:01:28.286 --> 00:01:31.653
+Cùng một màn hình đứng im có thể xuất phát từ ba đoạn khác nhau trong chuỗi.

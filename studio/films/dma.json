@@ -1,0 +1,272 @@
+[
+  {
+    "id": "dma-transfer",
+    "title": "DMA dùng CPU 12 µs, dữ liệu sẵn sàng lúc nào?",
+    "series": "TRUYỀN DỮ LIỆU",
+    "source": "Chương III phần 1 · PDF 8 · Mô hình tự soạn",
+    "question": "Vẽ hai hàng thời gian rồi phân biệt việc của CPU và bộ DMA.",
+    "cover_scene": 1,
+    "scenes": [
+      {
+        "kind": "ledger",
+        "title": "Chọn cùng điểm bắt đầu và kết thúc",
+        "headers": [
+          "Thông số ví dụ",
+          "Giá trị",
+          "Phạm vi"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "CPU tự sao chép",
+              "1 µs/byte",
+              "CPU thực hiện toàn bộ"
+            ]
+          ],
+          [
+            2,
+            [
+              "DMA sao chép",
+              "0,5 µs/byte",
+              "Bộ DMA thực hiện"
+            ]
+          ],
+          [
+            3,
+            [
+              "Chi phí CPU cho DMA",
+              "8 µs + 4 µs",
+              "Thiết lập + hoàn tất"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một khối có hai trăm năm mươi sáu byte. Giả sử nếu bộ xử lý tự sao chép, mỗi byte tốn đúng một micro giây. Ta đo từ lúc yêu cầu đến lúc phần mềm được dùng khối hoàn chỉnh.",
+            "caption": "Cùng yêu cầu chuyển 256 byte. Số liệu trong bài là giả thiết."
+          },
+          {
+            "show": 2,
+            "text": "Ở phương án thứ hai, bộ truyền trực tiếp giữa thiết bị và bộ nhớ mất nửa micro giây mỗi byte. Phần cứng hỗ trợ một lần truyền cả khối.",
+            "caption": "DMA tốn 0,5 µs/byte trên đường truyền."
+          },
+          {
+            "show": 3,
+            "text": "Bộ xử lý dùng tám micro giây thiết lập và bốn micro giây xử lý thông báo hoàn tất. Giả sử phần cứng báo ngay, không có tranh chấp bus, không chờ lập lịch và dữ liệu chỉ được giao sau bước xử lý này.",
+            "caption": "CPU: 8 µs thiết lập + 4 µs hoàn tất. Không có chi phí khác."
+          }
+        ]
+      },
+      {
+        "kind": "lanes",
+        "title": "Theo dõi đồng thời CPU và bộ DMA",
+        "tick_align": {"136":"rm","140":"lm"},
+        "lanes": [
+          "CPU",
+          "DMA"
+        ],
+        "range": [
+          0,
+          140
+        ],
+        "ticks": [
+          0,
+          8,
+          32,
+          64,
+          96,
+          136,
+          140
+        ],
+        "segments": [
+          [
+            1,
+            0,
+            0,
+            8,
+            "",
+            2
+          ],
+          [
+            2,
+            1,
+            8,
+            136,
+            "Chuyển 256 byte",
+            1
+          ],
+          [
+            3,
+            0,
+            136,
+            140,
+            "",
+            2
+          ]
+        ],
+        "axis": "Thời gian (µs)",
+        "note": "",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Từ không đến tám, bộ xử lý thiết lập địa chỉ và số lượng cần truyền. Tới mốc tám, phần cứng mới bắt đầu chuyển khối.",
+            "caption": "[0,8): CPU thiết lập DMA."
+          },
+          {
+            "show": 2,
+            "text": "Nhân hai trăm năm mươi sáu byte với nửa micro giây, được một trăm hai mươi tám micro giây. Cộng mốc bắt đầu tám, ta tới một trăm ba mươi sáu. Trong khoảng đó CPU có thể làm việc độc lập.",
+            "caption": "[8,136): DMA chuyển. Trong mô hình, CPU có thể chạy việc khác."
+          },
+          {
+            "show": 3,
+            "text": "Ở mốc một trăm ba mươi sáu, dữ liệu đã được chuyển xong. Bộ xử lý còn bốn micro giây để xác nhận và bàn giao. Theo định nghĩa của đề, ứng dụng nhận khối ở mốc một trăm bốn mươi.",
+            "caption": "[136,140): CPU hoàn tất. Ứng dụng nhận khối ở 140 µs."
+          }
+        ],
+        "readout": [
+          [
+            "Pha đầu",
+            "CPU thiết lập: 8 µs"
+          ],
+          [
+            "Pha truyền",
+            "Bộ DMA chạy: 128 µs"
+          ],
+          [
+            "Pha cuối",
+            "CPU hoàn tất: 4 µs"
+          ]
+        ]
+      },
+      {
+        "kind": "ledger",
+        "title": "Cùng một lần truyền, hai cách hỏi",
+        "headers": [
+          "Đại lượng",
+          "CPU tự chép",
+          "Dùng DMA"
+        ],
+        "rows": [
+          [
+            1,
+            [
+              "CPU dành cho yêu cầu",
+              "256 µs",
+              "8 + 4 = 12 µs"
+            ]
+          ],
+          [
+            2,
+            [
+              "Ứng dụng nhận khối sau",
+              "256 µs",
+              "8 + 128 + 4 = 140 µs"
+            ]
+          ],
+          [
+            3,
+            [
+              "CPU tiết kiệm so với tự chép",
+              "0 µs (mốc so sánh)",
+              "256 − 12 = 244 µs"
+            ]
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu câu hỏi là bộ xử lý mất bao lâu phục vụ yêu cầu, chỉ cộng hai đoạn nó thật sự chạy. Kết quả là mười hai. Đó là phần thời gian tính vào CPU cho yêu cầu này.",
+            "caption": "Thời gian CPU của yêu cầu: 12 µs."
+          },
+          {
+            "show": 2,
+            "text": "Nếu câu hỏi là sau bao lâu phần mềm dùng được khối, lấy toàn trục từ đầu đến cuối. Kết quả là một trăm bốn mươi. Mười hai và một trăm bốn mươi trả lời hai câu hỏi khác nhau.",
+            "caption": "Độ trễ đến lúc bàn giao: 140 µs."
+          },
+          {
+            "show": 3,
+            "text": "Thời gian CPU dành cho yêu cầu giảm hai trăm bốn mươi bốn micro giây. Nếu lúc đó không có việc khác, phần thời gian được giải phóng cũng có thể là thời gian rỗi.",
+            "caption": "256 − 12 = 244 µs CPU dành cho yêu cầu được tiết kiệm."
+          }
+        ]
+      },
+      {
+        "kind": "calc",
+        "title": "Thử một khối chỉ có 16 byte",
+        "rows": [
+          [
+            "CPU tự chép",
+            "16 × 1 = 16 µs"
+          ],
+          [
+            "DMA",
+            "8 + 16 × 0,5 + 4 = ?"
+          ],
+          [
+            "Tự giải",
+            "Phương án nào bàn giao trước?"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đổi đúng một thông số, khối bây giờ chỉ còn mười sáu byte. Nếu tự chép thì ứng dụng nhận đủ khối sau mười sáu micro giây.",
+            "caption": "N = 16 byte. Giữ nguyên tốc độ và chi phí thiết lập."
+          },
+          {
+            "show": 2,
+            "text": "Với bộ truyền trực tiếp, thời gian thiết lập và hoàn tất vẫn giữ nguyên. Chỉ phần ở giữa giảm theo số byte.",
+            "caption": "Độ trễ DMA = 8 + 16 × 0,5 + 4."
+          },
+          {
+            "show": 3,
+            "text": "Bạn thử tính trước khi xem cảnh sau. DMA có thể tốn ít thời gian CPU hơn nhưng bàn giao khối muộn hơn hay không?",
+            "caption": "Tự tính độ trễ và thời gian CPU của hai phương án.",
+            "pause": 5
+          }
+        ],
+        "prompt": "N = 16. So sánh thời điểm ứng dụng được dùng dữ liệu."
+      },
+      {
+        "kind": "calc",
+        "title": "Tìm ranh giới thay vì học thuộc một đáp số",
+        "rows": [
+          [
+            "Với 16 byte",
+            "DMA bàn giao ở 20 µs; CPU tự chép ở 16 µs"
+          ],
+          [
+            "Điểm bằng nhau",
+            "N = 12 + 0,5N  ⇒  N = 24 byte"
+          ],
+          [
+            "Độ trễ DMA nhỏ hơn",
+            "N > 24 byte trong mô hình này"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đáp án là hai mươi micro giây cho đường truyền trực tiếp, còn tự chép chỉ mười sáu. Dù vậy CPU vẫn chỉ dùng mười hai micro giây cho yêu cầu DMA.",
+            "caption": "N = 16: CPU tự chép giao trước 4 µs."
+          },
+          {
+            "show": 2,
+            "text": "Thay số byte bằng chữ N. Hai độ trễ bằng nhau khi N bằng mười hai cộng một nửa N. Chuyển vế, ta được hai mươi bốn byte.",
+            "caption": "Hai đường cùng độ trễ 24 µs khi N = 24."
+          },
+          {
+            "show": 3,
+            "text": "Với số byte lớn hơn hai mươi bốn, đường DMA bàn giao sớm hơn trong mô hình đã cho. Thay bo mạch, tốc độ bus hoặc chi phí ngắt thì phải tính lại ranh giới.",
+            "caption": "Kết luận theo giả thiết. Với số byte nguyên, DMA nhanh hơn từ 25 byte."
+          }
+        ]
+      }
+    ],
+    "pace": 1.17,
+    "layout": "workshop"
+  }
+]
+

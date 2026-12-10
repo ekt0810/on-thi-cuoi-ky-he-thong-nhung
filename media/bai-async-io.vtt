@@ -1,0 +1,43 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:02.051
+A gửi một yêu cầu ghi rồi bị chặn.
+
+00:00:02.271 --> 00:00:05.336
+Có người kết luận rằng bộ xử lý cũng phải rỗi tới khi ghi xong.
+
+00:00:05.556 --> 00:00:06.845
+Hãy kiểm tra kết luận ấy.
+
+00:00:07.065 --> 00:00:09.352
+Giả sử B đã sẵn sàng, có việc tính độc lập.
+
+00:00:09.572 --> 00:00:13.229
+Trong khi thiết bị tiếp tục ghi, bộ lập lịch có thể cấp bộ xử lý cho B.
+
+00:00:13.449 --> 00:00:15.017
+Trạng thái đang chờ thuộc về A.
+
+00:00:15.487 --> 00:00:19.329
+Với thao tác đọc bất đồng bộ, lời gọi có thể trả về sau khi yêu cầu được chấp nhận.
+
+00:00:19.549 --> 00:00:22.301
+Tác vụ được tiếp tục công việc nào không phụ thuộc vào kết quả.
+
+00:00:22.521 --> 00:00:26.225
+Để sử dụng dữ liệu đọc, vẫn phải xác nhận thao tác đã hoàn tất thành công.
+
+00:00:26.445 --> 00:00:29.602
+Nếu dùng vùng đệm quá sớm, dữ liệu có thể chưa sẵn sàng.
+
+00:00:30.072 --> 00:00:31.292
+Bạn thử đổi một giả thiết.
+
+00:00:31.512 --> 00:00:34.356
+Điều gì xảy ra nếu B cũng phải đợi kết quả mà A đang đọc?
+
+00:00:35.126 --> 00:00:38.586
+Nếu mọi tác vụ còn lại đều đang chờ, bộ xử lý có thể rỗi.
+
+00:00:38.806 --> 00:00:44.657
+Muốn giải thích sự chồng lấn giữa tính toán và vào ra, phải chỉ ra cụ thể tác vụ nào sẵn sàng và có công việc độc lập để chạy.

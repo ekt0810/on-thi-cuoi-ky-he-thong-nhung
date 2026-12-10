@@ -1,0 +1,52 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:06.893
+L lấy mutex tại 0. L cần đủ 4 ms CPU trong đoạn giữ khóa.
+
+00:00:07.113 --> 00:00:11.246
+H tới ở 1 ms và cần cùng mutex.
+
+00:00:11.466 --> 00:00:19.953
+Một lõi, H > M > L. Bỏ qua chi phí khóa và chuyển ngữ cảnh.
+
+00:00:20.423 --> 00:00:28.120
+[0,2): L dùng CPU. H yêu cầu khóa ở 1 và bị chặn.
+
+00:00:28.340 --> 00:00:36.049
+[2,6): M chạy. L vẫn giữ mutex.
+
+00:00:36.269 --> 00:00:41.749
+[6,8): L làm xong 4 ms CPU và nhả khóa ở 8.
+
+00:00:41.969 --> 00:00:49.968
+[8,10): H chạy. Đoạn chờ của H kéo dài 7 ms.
+
+00:00:50.438 --> 00:00:58.786
+Bật kế thừa ưu tiên. L tạm nhận mức ưu tiên của H.
+
+00:00:59.006 --> 00:01:04.091
+Ở 2 ms, so ưu tiên hiệu dụng của L với M.
+
+00:01:04.311 --> 00:01:08.966
+L cần đủ 4 ms CPU. Hãy tự điền mốc nhả khóa.
+
+00:01:14.436 --> 00:01:18.512
+[0,1): L chạy với ưu tiên gốc.
+
+00:01:18.732 --> 00:01:25.883
+[1,4): L chạy tiếp. M không chiếm được CPU ở 2.
+
+00:01:26.103 --> 00:01:31.200
+[4,6): H chạy đủ 2 ms.
+
+00:01:31.420 --> 00:01:37.898
+[6,10): M chạy. Tổng lượng xử lý của cả hệ giữ nguyên.
+
+00:01:38.368 --> 00:01:46.344
+Chờ mutex: 7 ms → 3 ms.
+
+00:01:46.564 --> 00:01:53.763
+Đáp ứng của H: 9 ms → 5 ms.
+
+00:01:53.983 --> 00:02:02.597
+H có hạn tuyệt đối 1 + 6 = 7. So mốc hoàn thành với 7.

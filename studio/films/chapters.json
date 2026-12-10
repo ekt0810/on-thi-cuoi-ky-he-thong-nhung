@@ -1,0 +1,788 @@
+[
+  {
+    "id": "bus",
+    "title": "Ba đường tín hiệu trên một thiết bị đeo",
+    "source": "Chương I · trang 50–52",
+    "scenes": [
+      {
+        "title": "Đọc nhanh chân kết nối",
+        "kind": "flow",
+        "labels": [
+          "Gia tốc kế số",
+          "SDA / SCL",
+          "Vi điều khiển"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một thiết bị đeo cần đọc gia tốc, vẽ đồ thị và gửi kết quả đến điện thoại. Bắt đầu từ cảm biến trên bo. Bạn nhìn thấy hai chân mang tên trên màn hình."
+          },
+          {
+            "show": 3,
+            "text": "Đó là đường dữ liệu và đường đồng hồ của giao tiếp I hai C. Bộ xử lý dùng địa chỉ thiết bị để chọn cảm biến cần đọc trên cùng đường truyền."
+          }
+        ]
+      },
+      {
+        "title": "Vẽ dữ liệu lên màn hình",
+        "kind": "flow",
+        "labels": [
+          "MCU",
+          "SCLK + dữ liệu",
+          "Chọn chip",
+          "Màn hình SPI"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Bây giờ bộ xử lý đã có số đo và cần cập nhật màn hình. Với một màn hình dùng giao tiếp nối tiếp có đồng hồ riêng như ví dụ này, bộ điều khiển phát xung khi truyền."
+          },
+          {
+            "show": 4,
+            "text": "Tín hiệu chọn chip xác định ngoại vi đang nhận. Vẽ đường dữ liệu đến màn hình và ghi rõ hướng truyền. Đoạn này hoàn toàn nằm trên bo."
+          }
+        ]
+      },
+      {
+        "title": "Đưa kết quả ra điện thoại",
+        "kind": "flow",
+        "labels": [
+          "Gia tốc kế",
+          "MCU",
+          "BLE",
+          "Điện thoại"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Ở nhánh cuối, điện thoại ở xa bo. Trong ví dụ thiết bị đeo, bộ xử lý có thể gửi kết quả đã tính qua Bluetooth năng lượng thấp."
+          },
+          {
+            "show": 4,
+            "text": "Bây giờ tự che nhãn rồi kể lại ba việc. Đọc mẫu qua hai dây trên bo, cập nhật màn hình qua giao tiếp của màn hình, rồi truyền kết quả qua liên kết vô tuyến. Mỗi mũi tên mang dữ liệu và có hai đầu xác định."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "logic",
+    "title": "Đọc bảng LUT để tìm cổng logic",
+    "source": "Chương I · trang 6–8, 37",
+    "scenes": [
+      {
+        "title": "Hai đầu vào chọn một ô nhớ",
+        "kind": "table",
+        "labels": [
+          "A   B",
+          "Địa chỉ LUT",
+          "Giá trị Y"
+        ],
+        "rows": [
+          [
+            "0   0",
+            "00",
+            "0"
+          ],
+          [
+            "0   1",
+            "01",
+            "1"
+          ],
+          [
+            "1   0",
+            "10",
+            "1"
+          ],
+          [
+            "1   1",
+            "11",
+            "0"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Bạn có một bảng tra với hai ngõ vào. Mỗi cặp giá trị đầu vào chọn đúng một ô. Hai bit tạo ra bốn địa chỉ khác nhau."
+          },
+          {
+            "show": 4,
+            "text": "Trong ví dụ này, bảng lưu lần lượt không, một, một, không. Đừng đọc bốn bit thành một số; hãy đọc từng ô theo cặp đầu vào tương ứng."
+          }
+        ]
+      },
+      {
+        "title": "Dự đoán trước khi đọc ô",
+        "kind": "math",
+        "labels": [
+          "A = 1, B = 0 → địa chỉ 10",
+          "Ô 10 chứa 1 → Y = 1",
+          "Đổi B thành 1 → ô 11 → Y = 0"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu đầu vào thứ nhất là một và đầu vào thứ hai bằng không, bạn chọn ô nào? Lần theo hàng có địa chỉ một không."
+          },
+          {
+            "show": 3,
+            "text": "Ô đó chứa một nên đầu ra lên một. Giữ nguyên đầu vào thứ nhất, đổi đầu vào thứ hai thành một. Lần này cả hai giống nhau, đầu ra trở về không. Đó là hàm hoặc loại trừ."
+          }
+        ]
+      },
+      {
+        "title": "Thử thay bảng mà giữ nguyên dây",
+        "kind": "table",
+        "labels": [
+          "A   B",
+          "Y của XOR",
+          "Y của AND"
+        ],
+        "rows": [
+          [
+            "0   0",
+            "0",
+            "0"
+          ],
+          [
+            "0   1",
+            "1",
+            "0"
+          ],
+          [
+            "1   0",
+            "1",
+            "0"
+          ],
+          [
+            "1   1",
+            "0",
+            "1"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Thay nội dung bảng thành không, không, không, một. Hai đầu vào nối như cũ nhưng điều kiện tạo đầu ra một đã thay đổi."
+          },
+          {
+            "show": 4,
+            "text": "Bây giờ chỉ cặp một một cho ra một. Khả năng cấu hình lại phần cứng là lý do dùng mạch lập trình được khi thử nhiều thiết kế. Với mạch chuyên dụng đã chế tạo, chức năng phần cứng cố định theo thiết kế."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "tiny",
+    "title": "Theo một mẫu đo qua mạng TinyOS",
+    "source": "Chương I · trang 31–38",
+    "scenes": [
+      {
+        "title": "Một nút chạy pin thức dậy",
+        "kind": "flow",
+        "labels": [
+          "Timer",
+          "Yêu cầu đo",
+          "Sự kiện đọc xong"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một nút đo nhiệt độ chỉ cần đo mỗi phút. Nếu chương trình cứ đứng chờ cảm biến trả kết quả, nó bỏ phí cơ hội làm việc khác hoặc tiết kiệm điện."
+          },
+          {
+            "show": 3,
+            "text": "Trong cách lập trình theo sự kiện của Tiny O S, bộ định thời báo đã tới lúc đo. Nút gửi yêu cầu đọc. Khi kết quả sẵn sàng, sự kiện hoàn tất kích hoạt bước xử lý tiếp theo."
+          }
+        ]
+      },
+      {
+        "title": "Vị trí của gateway",
+        "kind": "flow",
+        "labels": [
+          "Nút đo",
+          "Nút thu gom",
+          "Gateway",
+          "Ứng dụng"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Sau khi có số đo, nút gửi bản tin qua vô tuyến đến điểm thu gom. Nếu đề bài có nhiều nút đo, vẽ từng nút nối về phía thu gom."
+          },
+          {
+            "show": 4,
+            "text": "Cổng kết nối đưa dữ liệu từ mạng cảm biến sang mạng đích. Trong một thiết kế cụ thể, cổng và nút thu gom có thể nằm trên cùng thiết bị. Phân biệt vai trò giúp bạn không vẽ thêm hộp thừa."
+          }
+        ]
+      },
+      {
+        "title": "Đổi chu kỳ gửi",
+        "kind": "bars",
+        "labels": [
+          "Gửi mỗi 1 s",
+          "Gửi mỗi 5 s"
+        ],
+        "values": [
+          60,
+          12
+        ],
+        "max": 60,
+        "unit": "lần phát / phút",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử cần một lần phát cho mỗi bản tin. Khi gửi mỗi giây một lần, trong một phút có sáu mươi lần phát."
+          },
+          {
+            "show": 2,
+            "text": "Nếu gửi mỗi năm giây, con số giảm còn mười hai. Bạn giảm số lần dùng radio, nhưng điện thoại có thể phải chờ lâu hơn giữa hai lần cập nhật. Đây là đánh đổi cần nêu trong câu tự luận."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "resources",
+    "title": "Chờ đọc tệp: tiến trình nằm ở đâu?",
+    "source": "Chương II · trang 23–27",
+    "scenes": [
+      {
+        "title": "Một yêu cầu đọc từ ứng dụng",
+        "kind": "flow",
+        "labels": [
+          "Tên tệp",
+          "Hệ thống tệp",
+          "Driver",
+          "Thiết bị"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Chương trình muốn đọc dữ liệu từ một tệp. Người dùng biết tên tệp, nhưng đĩa cần biết vị trí dữ liệu."
+          },
+          {
+            "show": 4,
+            "text": "Hệ thống tệp tổ chức tên và nội dung, còn trình điều khiển làm việc với thiết bị. Nhân đứng giữa yêu cầu của ứng dụng và tài nguyên phần cứng."
+          }
+        ]
+      },
+      {
+        "title": "Giả sử dữ liệu chưa có trong bộ nhớ",
+        "kind": "flow",
+        "labels": [
+          "Running",
+          "Waiting",
+          "Ready",
+          "Running"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Ta xét một lần đọc có chặn, phải chờ thiết bị. Tiến trình đang chạy chuyển sang chờ. Nếu tiến trình khác đã sẵn sàng, bộ lập lịch có thể giao bộ xử lý cho nó."
+          },
+          {
+            "show": 3,
+            "text": "Thiết bị hoàn tất, điều kiện chờ được thỏa. Lúc này tiến trình đọc quay về hàng sẵn sàng."
+          },
+          {
+            "show": 4,
+            "text": "Nó chỉ thật sự chạy tiếp sau khi được cấp bộ xử lý. Hãy nói rõ hai sự kiện khác nhau là hoàn tất đọc, và được lập lịch chạy."
+          }
+        ]
+      },
+      {
+        "title": "Dự đoán trạng thái ở mốc 5",
+        "kind": "timeline",
+        "labels": [
+          "A chạy",
+          "B chạy",
+          "A chạy"
+        ],
+        "values": [
+          2,
+          4,
+          2
+        ],
+        "unit": "ms",
+        "palette": [
+          0,
+          1,
+          0
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Ví dụ minh họa. Tiến trình A chờ đọc ở mốc hai. Tiến trình B chiếm bộ xử lý từ hai đến sáu. Dữ liệu của A về ở mốc năm."
+          },
+          {
+            "show": 3,
+            "text": "Từ năm đến sáu, A đã sẵn sàng nhưng chưa chạy. Tại sáu nó mới nhận bộ xử lý. Khi nhìn biểu đồ, tên tác vụ nằm trên thanh cho biết ai đang chạy; nó không cho biết mọi tác vụ còn lại đều đang chờ thiết bị."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "modes",
+    "title": "Trung bình 6 ms, vì sao vẫn trễ hạn?",
+    "source": "Chương II · trang 32, 38–41",
+    "scenes": [
+      {
+        "title": "Một bộ điều khiển, ba lần phản hồi",
+        "kind": "bars",
+        "labels": [
+          "Lần 1",
+          "Lần 2",
+          "Lần 3"
+        ],
+        "values": [
+          3,
+          4,
+          11
+        ],
+        "max": 12,
+        "threshold": 8,
+        "unit": "ms",
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một bộ điều khiển phải phản hồi trong tám mili giây ở mỗi lần kích hoạt. Ba lần đo lần lượt mất ba, bốn và mười một mili giây."
+          },
+          {
+            "show": 3,
+            "text": "Vẽ mỗi lần thành một cột rồi đặt đường ngang ở tám. Cột cuối vượt qua đường hạn; hai cột đầu còn nằm bên dưới."
+          }
+        ]
+      },
+      {
+        "title": "Hai phép tính trả lời hai câu hỏi",
+        "kind": "math",
+        "labels": [
+          "Trung bình = (3 + 4 + 11) / 3 = 6 ms",
+          "Lần chậm nhất = 11 ms",
+          "Trễ = 11 − 8 = 3 ms"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Lấy trung bình cho kết quả sáu mili giây. Kết quả này mô tả các lần đo gộp lại."
+          },
+          {
+            "show": 3,
+            "text": "Đề lại yêu cầu mọi lần đều đúng hạn. Chỉ riêng lần mười một mili giây đã vi phạm ba mili giây. Trường hợp này đủ bác bỏ kết luận rằng hệ luôn đáp ứng hạn tám."
+          }
+        ]
+      },
+      {
+        "title": "Khi đổi yêu cầu của hệ thống",
+        "kind": "flow",
+        "labels": [
+          "Yêu cầu ứng dụng",
+          "Hậu quả khi trễ",
+          "Tiêu chí đánh giá"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu đây là giao diện hiển thị và đôi lúc chậm một khung hình vẫn chấp nhận được, hậu quả của trễ hạn sẽ khác."
+          },
+          {
+            "show": 3,
+            "text": "Khi làm bài, viết rõ hạn cứng hay mềm, đại lượng được đo và điều kiện tải. Chia lát giúp các tác vụ có lượt chạy, nhưng chỉ riêng việc chia lượt chưa chứng minh bất kỳ hạn cứng nào."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "cpu-models",
+    "title": "Hai tác vụ có thật sự chạy cùng lúc?",
+    "source": "Chương II · trang 30–37",
+    "scenes": [
+      {
+        "title": "Một lõi và hai tác vụ sẵn sàng",
+        "kind": "timeline",
+        "labels": [
+          "A",
+          "B",
+          "A",
+          "B"
+        ],
+        "values": [
+          1,
+          1,
+          1,
+          1
+        ],
+        "unit": "t",
+        "palette": [
+          0,
+          1,
+          0,
+          1
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Ta dùng ví dụ đơn giản. A và B cùng sẵn sàng, mỗi tác vụ cần hai đơn vị tính toán. Trên một lõi, cho mỗi tác vụ luân phiên một đơn vị."
+          },
+          {
+            "show": 4,
+            "text": "Đọc trục thời gian. Công việc của hai tác vụ xen kẽ, nhưng tại mỗi thời điểm trong mô hình này chỉ một tác vụ dùng lõi. Cả hai kết thúc sau bốn đơn vị nếu bỏ qua chi phí đổi lượt."
+          }
+        ]
+      },
+      {
+        "title": "Hai lõi độc lập",
+        "kind": "table",
+        "labels": [
+          "Khoảng thời gian",
+          "Lõi 1",
+          "Lõi 2"
+        ],
+        "rows": [
+          [
+            "[0,1)",
+            "A",
+            "B"
+          ],
+          [
+            "[1,2)",
+            "A",
+            "B"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giờ có hai lõi và hai công việc độc lập. Trong khoảng từ không tới một, mỗi lõi có thể xử lý một tác vụ."
+          },
+          {
+            "show": 2,
+            "text": "Trong khoảng tiếp theo chúng tiếp tục. Hai công việc có thể cùng kết thúc ở mốc hai. Lợi ích này phụ thuộc việc có đủ công việc độc lập để chạy."
+          }
+        ]
+      },
+      {
+        "title": "Hai máy có bộ nhớ riêng",
+        "kind": "flow",
+        "labels": [
+          "Nút A tính",
+          "Gửi thông điệp",
+          "Nút B nhận"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu A và B lại nằm trên hai máy khác nhau, một kết quả cần truyền sang bên kia để tiếp tục tính."
+          },
+          {
+            "show": 3,
+            "text": "Thời gian truyền thông lúc đó cũng ảnh hưởng đến kết quả cuối. Khi so sánh ba mô hình, hãy hỏi có bao nhiêu lõi khả dụng, có dùng chung bộ nhớ hay phải trao đổi thông điệp."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "boot",
+    "title": "Kernel đã chạy, vì sao chưa thấy shell?",
+    "source": "Chương III phần 2 · trang 23–24, 34–42",
+    "scenes": [
+      {
+        "title": "Nhìn thông báo cuối cùng",
+        "kind": "flow",
+        "labels": [
+          "U-Boot",
+          "Kernel + DTB",
+          "Kernel chạy"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bo đã in ra thông báo của nhân Linux nhưng không đưa bạn đến dòng lệnh. Nhìn dòng cuối của nhật ký là cách khoanh vùng bước đang hỏng."
+          },
+          {
+            "show": 3,
+            "text": "Trong ví dụ của bài, bộ nạp khởi động đưa nhân và cây thiết bị vào bộ nhớ. Nếu đã thấy thông báo do nhân in ra, nhân đã bắt đầu chạy."
+          }
+        ]
+      },
+      {
+        "title": "Bước nối tiếp sau kernel",
+        "kind": "flow",
+        "labels": [
+          "Nhận thiết bị",
+          "Gắn rootfs",
+          "Chạy init",
+          "Mở shell"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Nhân cần tìm thiết bị chứa hệ thống tệp gốc, đọc được định dạng tệp và gắn nó. Tham số root trên dòng lệnh nhân chỉ đích cần gắn."
+          },
+          {
+            "show": 4,
+            "text": "Sau khi có hệ thống tệp gốc, nhân mới có thể tìm và chạy chương trình khởi tạo ở đó. Trình khởi tạo và các dịch vụ tiếp theo mới đưa người dùng đến môi trường làm việc."
+          }
+        ]
+      },
+      {
+        "title": "Đọc một tình huống lỗi",
+        "kind": "code",
+        "labels": [
+          "Kernel log đã xuất hiện",
+          "VFS: Unable to mount root fs …",
+          "Đối chiếu root=, phân vùng, driver và hệ tệp"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Giả sử thông báo cuối nói không gắn được hệ thống tệp gốc. Nếu được sửa một chỗ trước tiên, bạn sẽ kiểm tra bước nào?"
+          },
+          {
+            "show": 3,
+            "text": "Hãy đối chiếu tham số chỉ phân vùng, sự hiện diện của thiết bị và khả năng đọc hệ thống tệp. Chưa đến lúc kiểm tra chương trình ứng dụng. Vẽ lại bốn bước để giải thích vì sao."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "fork",
+    "title": "Một lần fork, vì sao in hai dòng?",
+    "source": "Chương III phần 2 · trang 17–20",
+    "scenes": [
+      {
+        "title": "Chương trình đến dòng fork",
+        "kind": "code",
+        "labels": [
+          "pid_t k = fork();",
+          "if (k == 0)  /* nhánh con */",
+          "if (k > 0)   /* nhánh cha */"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Đang có một tiến trình. Nó gọi lệnh tạo tiến trình con đúng một lần và lời gọi thành công. Có bao nhiêu tiến trình đi tiếp từ dòng kế tiếp?"
+          },
+          {
+            "show": 3,
+            "text": "Có hai. Hai tiến trình tiếp tục cùng đoạn mã nhưng nhận hai giá trị trả về khác nhau. Điều kiện trong chương trình phân chúng vào hai nhánh."
+          }
+        ]
+      },
+      {
+        "title": "So sánh giá trị ở hai phía",
+        "kind": "table",
+        "labels": [
+          "Tiến trình",
+          "fork() trả về",
+          "getpid()"
+        ],
+        "rows": [
+          [
+            "Cha",
+            "421",
+            "400"
+          ],
+          [
+            "Con",
+            "0",
+            "421"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Ví dụ cha có mã số bốn trăm, con có mã số bốn trăm hai mươi mốt. Ở phía cha, kết quả của lời gọi tạo con chính là mã số của con."
+          },
+          {
+            "show": 2,
+            "text": "Ở phía con, cùng lời gọi đó trả về không. Nhưng khi con hỏi mã số của chính nó, kết quả là bốn trăm hai mươi mốt. Số không là dấu hiệu nhận diện nhánh con."
+          }
+        ]
+      },
+      {
+        "title": "Dự đoán thứ tự in",
+        "kind": "math",
+        "labels": [
+          "Một cha + một con = hai tiến trình",
+          "Nhánh cha và nhánh con đều có thể in",
+          "Thứ tự phụ thuộc bộ lập lịch"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Nếu cả hai nhánh đều in một dòng, và chưa có lệnh chờ, dòng nào luôn xuất hiện trước?"
+          },
+          {
+            "show": 3,
+            "text": "Thứ tự có thể thay đổi giữa các lần chạy. Khi giải bài, hãy viết hai giá trị trả về trước, rồi mới xét lịch chạy. Nếu lời gọi thất bại, tiến trình gọi nhận giá trị âm và không có tiến trình con mới."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "sync",
+    "title": "Khi cảnh báo phải chờ một khóa",
+    "source": "Chương IV phần 1 · trang 55–58; sách PDF 76–79",
+    "scenes": [
+      {
+        "title": "Một bản tin hay một quyền sử dụng?",
+        "kind": "flow",
+        "labels": [
+          "Task đo",
+          "Hàng đợi",
+          "Task hiển thị"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Một tác vụ đo tạo ra ba số đo liên tiếp. Tác vụ hiển thị cần nhận cả giá trị và thứ tự. Cơ chế nào chuyển được chính dữ liệu?"
+          },
+          {
+            "show": 3,
+            "text": "Dùng hàng đợi thông điệp nếu dung lượng và chính sách khi đầy phù hợp. Còn nếu hai tác vụ cùng sửa một cấu trúc chung, cần bảo vệ vùng găng, chẳng hạn bằng khóa loại trừ tương hỗ."
+          }
+        ]
+      },
+      {
+        "title": "Ba tác vụ tranh bộ xử lý",
+        "kind": "table",
+        "labels": [
+          "Ưu tiên",
+          "Trạng thái trong ví dụ",
+          "Ai giữ khóa?"
+        ],
+        "rows": [
+          [
+            "Thấp",
+            "Có việc trong vùng găng",
+            "Đang giữ"
+          ],
+          [
+            "Cao",
+            "Chờ cùng khóa",
+            "Đang đợi"
+          ],
+          [
+            "Trung bình",
+            "Ready, không cần khóa",
+            "—"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Giả sử tác vụ ưu tiên thấp đang giữ khóa. Tác vụ ưu tiên cao xuất hiện, cần đúng khóa đó, nên phải chờ."
+          },
+          {
+            "show": 3,
+            "text": "Bây giờ một tác vụ ưu tiên trung bình, không cần khóa, lại sẵn sàng. Nó có thể chiếm bộ xử lý khiến tác vụ thấp chậm nhả khóa. Tác vụ cao vì thế chờ lâu hơn."
+          }
+        ]
+      },
+      {
+        "title": "Kế thừa ưu tiên để nhả khóa",
+        "kind": "flow",
+        "labels": [
+          "Cao chờ khóa",
+          "Thấp được nâng tạm",
+          "Thấp nhả khóa",
+          "Cao tiếp tục"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Trong giao thức thừa kế ưu tiên, tác vụ đang giữ khóa có thể tạm nhận ưu tiên của tác vụ cao đang chờ nó."
+          },
+          {
+            "show": 4,
+            "text": "Nhờ đó tác vụ trung bình không kéo dài thêm thời gian chờ trong ví dụ. Sau khi chủ khóa hoàn tất vùng găng và nhả khóa, tác vụ cao có thể tiếp tục. Khi vẽ lịch, ghi cả ai dùng bộ xử lý và ai giữ khóa."
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "id": "async-io",
+    "title": "Thiết bị bận, CPU có phải ngồi chờ?",
+    "source": "Chương IV phần 1 · trang 59–63",
+    "scenes": [
+      {
+        "title": "Tách hai dòng thời gian",
+        "kind": "table",
+        "labels": [
+          "Khoảng",
+          "Thiết bị lưu trữ",
+          "CPU"
+        ],
+        "rows": [
+          [
+            "Gửi yêu cầu",
+            "Bắt đầu ghi",
+            "A gửi"
+          ],
+          [
+            "Đang ghi",
+            "Tiếp tục ghi",
+            "B có thể chạy"
+          ]
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "A gửi một yêu cầu ghi rồi bị chặn. Có người kết luận rằng bộ xử lý cũng phải rỗi tới khi ghi xong. Hãy kiểm tra kết luận ấy."
+          },
+          {
+            "show": 2,
+            "text": "Giả sử B đã sẵn sàng, có việc tính độc lập. Trong khi thiết bị tiếp tục ghi, bộ lập lịch có thể cấp bộ xử lý cho B. Trạng thái đang chờ thuộc về A."
+          }
+        ]
+      },
+      {
+        "title": "Gửi xong chưa phải hoàn tất",
+        "kind": "flow",
+        "labels": [
+          "Gửi yêu cầu",
+          "Nhận xác nhận",
+          "Thông báo hoàn tất",
+          "Dùng dữ liệu"
+        ],
+        "cues": [
+          {
+            "show": 2,
+            "text": "Với thao tác đọc bất đồng bộ, lời gọi có thể trả về sau khi yêu cầu được chấp nhận. Tác vụ được tiếp tục công việc nào không phụ thuộc vào kết quả."
+          },
+          {
+            "show": 4,
+            "text": "Để sử dụng dữ liệu đọc, vẫn phải xác nhận thao tác đã hoàn tất thành công. Nếu dùng vùng đệm quá sớm, dữ liệu có thể chưa sẵn sàng."
+          }
+        ]
+      },
+      {
+        "title": "Tự xét trường hợp còn lại",
+        "kind": "math",
+        "labels": [
+          "A chờ I/O; B đang Ready → B có thể chạy",
+          "A chờ I/O; mọi task khác đều chờ → CPU có thể rỗi"
+        ],
+        "cues": [
+          {
+            "show": 1,
+            "text": "Bạn thử đổi một giả thiết. Điều gì xảy ra nếu B cũng phải đợi kết quả mà A đang đọc?"
+          },
+          {
+            "show": 2,
+            "text": "Nếu mọi tác vụ còn lại đều đang chờ, bộ xử lý có thể rỗi. Muốn giải thích sự chồng lấn giữa tính toán và vào ra, phải chỉ ra cụ thể tác vụ nào sẵn sàng và có công việc độc lập để chạy."
+          }
+        ]
+      }
+    ]
+  }
+]

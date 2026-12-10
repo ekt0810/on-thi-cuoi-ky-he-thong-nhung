@@ -1,0 +1,55 @@
+WEBVTT
+
+00:00:00.240 --> 00:00:11.293
+Số liệu giả định dùng để luyện tính tổng chi phí.
+
+00:00:11.513 --> 00:00:20.220
+ASIC có chi phí ban đầu cao hơn 60.000.
+
+00:00:20.440 --> 00:00:26.326
+C(N) = chi phí ban đầu + chi phí mỗi chiếc × N.
+
+00:00:26.796 --> 00:00:32.462
+Tổng chi phí cho N chiếc FPGA.
+
+00:00:32.682 --> 00:00:41.413
+Chi phí ban đầu chênh 60.000; chi phí mỗi chiếc chênh 12.
+
+00:00:41.633 --> 00:00:49.423
+Tìm sản lượng bằng chi phí, rồi xét dấu nhỏ hơn.
+
+00:00:54.893 --> 00:01:03.066
+FPGA: xuất phát ở 6 nghìn; tại 10.000 chiếc đạt 186 nghìn.
+
+00:01:03.286 --> 00:01:11.042
+ASIC: xuất phát ở 66 nghìn; tại 10.000 chiếc đạt 126 nghìn.
+
+00:01:11.262 --> 00:01:20.631
+N = 5.000: bằng nhau. ASIC rẻ hơn khi N ≥ 5.001.
+
+00:01:21.101 --> 00:01:28.950
+3.000 nhỏ hơn ngưỡng 5.000.
+
+00:01:29.170 --> 00:01:37.238
+Chi phí bằng nhau chưa quyết định mọi yêu cầu kỹ thuật.
+
+00:01:37.458 --> 00:01:45.214
+10.000 lớn hơn ngưỡng 5.000.
+
+00:01:45.684 --> 00:01:54.635
+Biến thể chỉ thay đúng một khoản chi phí cố định.
+
+00:01:54.855 --> 00:02:00.916
+Tổng mới của ASIC = 66.000 + 24.000 + 6 × 6.000.
+
+00:02:01.136 --> 00:02:05.513
+Chi phí ban đầu của ASIC tăng thành 90.000.
+
+00:02:10.983 --> 00:02:16.288
+Ngưỡng mới tăng từ 5.000 lên 7.000.
+
+00:02:16.508 --> 00:02:20.758
+ASIC mới: 126.000 tại N = 6.000.
+
+00:02:20.978 --> 00:02:31.264
+Kết luận theo bộ giả thiết của đề và sản lượng 6.000.
