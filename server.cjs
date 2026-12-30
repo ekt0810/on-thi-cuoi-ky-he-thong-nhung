@@ -10,7 +10,7 @@ http.createServer((req,res)=>{
   let url;
   try{url=decodeURIComponent(new URL(req.url,"http://127.0.0.1").pathname);}catch{res.writeHead(400).end();return;}
   if(url==="/")url="/index.html";
-  if(!/^\/(?:index\.html|he-dieu-hanh-nhung\.maic\.zip|(?:classroom|sources|media)\/[^/\\:\x00]+)$/.test(url)){res.writeHead(404).end();return;}
+  if(!/^\/(?:index\.html|output\/pdf\/On-thi-He-dieu-hanh-nhung\.(?:html|pdf)|he-dieu-hanh-nhung\.maic\.zip|(?:classroom|sources|media)\/[^/\\:\x00]+)$/.test(url)){res.writeHead(404).end();return;}
   const target=path.resolve(root,"."+url);
   fs.stat(target,(err,stat)=>{
     if(err||!stat.isFile()){res.writeHead(404).end();return;}
